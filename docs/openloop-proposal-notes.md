@@ -135,3 +135,29 @@ Source: PDF "Velacore Q's" attached to Jordan Narlock's email of Nov 24 2026, 3:
 17. The proposal holds the full catalog with forms, prices and states. Every program in it is available to us except one, named in the PDF; that name is not written here. No add-on or setup fee was mentioned.
 
 Still open after this: the 503A answer, video visit cost on three programs, how a part-used prepaid plan is refunded, plan names on the intake, and the MSA, Order Form and BAA themselves.
+
+## Service Agreement draft, Nov 25 2026, not signed
+
+Source: "VelacoreHealth_AgileDH_ServiceAgreement.pdf", 50 pages, a Zoho Sign document from OpenLoop Healthcare Partners, PC to First Venture Group LLC DBA Velacore Health. The PDF stays in Downloads and out of the repo. The fee column paid to Velacore is left out here, as before. Read by Vale Nov 25 2026; the reply asking for changes is drafted in docs/openloop-email-draft.md for Dourado to send.
+
+What the draft says:
+- 12 month term, renews yearly. Either side may end it at any time on 60 days' written notice, without penalty.
+- Implementation is a small one-time technology fee plus a one-time launch playbook fee, and no monthly fee. This replaces the much larger implementation and monthly minimum fees of the Nov 2 proposal.
+- OpenLoop bills patients, runs the merchant account, pays for medication, base weight-loss labs at Quest or Labcorp, clinical consults and 24/7/365 patient support, carries malpractice cover, and indemnifies Velacore for claims about patient treatment.
+- Velacore is OpenLoop's Business Associate under an attached BAA: HIPAA safeguards, breach report within 10 days.
+- Velacore must carry general liability and cyber liability, each $1,000,000 per occurrence and $3,000,000 aggregate; the cyber cover runs two years past the end.
+- Liability cap $1,000,000 each, indemnity outside the cap. Delaware law, mediation then JAMS arbitration in Wilmington, no jury or class action.
+- All patient-facing materials need OpenLoop's approval before use, with the compounded-medication disclosures.
+- Schedule A: MD, DO and NP in all 50 states, 7am to 7pm Central, all days, no holidays. Jordan's Nov 24 answer said Monday to Friday; asked again.
+- Schedule E patient prices match the site for all six programs: month to month and 12-week plan amounts are the same as tools/build_programs.py.
+- NAD+, Sermorelin and Glutathione, page 40: a 24-week first prescription, refill reviews every 12 or 24 weeks, video consult on request at no additional cost to the patient. The site still describes the Nov 2 proposal's 4-week first prescription; asked which is right before changing it.
+- The draft also lists other catalog lines we do not sell. Section 3 (iii) says nothing activates without mutual written agreement, so signing does not switch them on. Their names are not written here.
+
+Conflicts with what OpenLoop wrote earlier, raised in the reply:
+- Refund cut-off on page 23 says ordered; the Nov 24 written answer and the site say shipped.
+- Section 2 and page 23 put the patient intake system, data collection and card entry on Velacore. The site plan, and the rule that patient data never touches our servers, assume OpenLoop's hosted intake and portal.
+- Page 17 says no tracking pixels; Johnny's Nov 20 email allowed standard tags on our public pages.
+- No 503A wording and no fixed-price wording in the agreement; section 15.6 makes the agreement replace all earlier answers.
+- The Order Form it refers to is not attached.
+
+Blanks Dourado fills: the LLC's business address, the effective date, the notice address, and the approved contacts for Schedule amendments by email.
