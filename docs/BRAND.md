@@ -61,6 +61,9 @@ Program colors, picked from the logo gradient. Each program owns one, used as it
 | Sermorelin | Helix violet | #8A6BC9 |
 | Sexual Health, hidden until launch | Helix blue | #3E5FC0 |
 | Women's HRT, hidden until launch | Logo plum | #7E2A7B |
+| B12 MIC, hidden until launch, added Nov 25 2026 | Helix violet | #8A6BC9 |
+| L-Carnitine and Lipo-C, hidden until launch, added Nov 25 2026 | Helix violet | #8A6BC9 |
+| Hair for men and for women, hidden until launch, added Nov 25 2026 | Jade | #0C8F72 |
 
 Logo gradient, read from the designer's SVG on Nov 6: three stops, mint green #78CBA9 at 0, blue #3A8EC6 at 0.36, magenta #DD25DA at 1, running from the upper right of the helix to the lower left. The site's program colors, helix blue #3E5FC0 and helix violet #8A6BC9, are mid-tones picked from that gradient for stripes and caps; they are not the stops themselves. Keep both: the stops for anything that reproduces the logo, the mid-tones for program colors.
 

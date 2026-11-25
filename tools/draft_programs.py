@@ -118,5 +118,205 @@ DRAFTS = [
     },
 ]
 
+# Nov 25 2026: B12 MIC, L-Carnitine and Lipo-C, and hair for men and for women, approved by Dourado from OpenLoop's
+# Service Agreement draft, which prices each in writing. Copy by vc-copy, checked by Vale. Vitality pages use the live
+# template lines, 503A and shipping included, as the live Glutathione page does. Hair keeps the refund line, which the
+# agreement's refund terms cover, and swaps out 503A and shipping until OpenLoop confirms them for hair.
+NEW_SAFETY = "Important safety information for every medication on this page will come from OpenLoop's clinical team, approved in writing, before the page goes live."
+
+NEW_DRAFTS = [
+    {
+        "slug": "b12", "name": "B12 MIC", "cat": "Vitality", "group": "Vitality", "image": "products/b12.webp",
+        "title": "B12 MIC Injection, Online Visit",
+        "meta": "B12 MIC injection, vitamin B12 with methionine, inositol and choline. A licensed clinician decides. $145 every 4 weeks. Prescription required.",
+        "lede": "Vitamin B12 combined with methionine, inositol and choline, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
+        "plans": [
+            {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
+            {"id": "12week", "label": "12-week plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
+        ],
+        "what_h": "What B12 MIC is",
+        "what": [
+            "B12 MIC is one injection that combines vitamin B12 with methionine, inositol and choline. MIC stands for those three added ingredients. Your clinician sets the dose, and a licensed 503A compounding pharmacy prepares it to that prescription.",
+            "Velacore coordinates the visit, an independent licensed clinician decides whether to prescribe, and the pharmacy fills the prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether B12 MIC is appropriate for you is the clinician's decision.",
+        ],
+        "facts": ["Vitamin B12 with methionine, inositol and choline", "Injection, with the dose set by your clinician", "Injection supplies and written instructions included", "Clinician review before refills", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
+        "journey": [
+            ("Online intake", "You answer questions about your health and history. A licensed clinician in your state reviews it, usually without a live appointment, or at a scheduled video visit. A video visit is required for the first prescription in some states."),
+            ("First prescription", "If appropriate, the clinician prescribes for 24 weeks. Medication ships every 4 weeks."),
+            ("Refill review at 24 weeks", "You update a short refill intake and the clinician reviews it before writing a 12-week refill."),
+            ("Ongoing", "You can ask patient support for a video visit at any step, at no additional cost. For changes or to cancel, message patient support."),
+        ],
+        "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
+        "faq": [
+            ("What is in a B12 MIC injection?", "Vitamin B12 combined with methionine, inositol and choline, prepared as one injection by a licensed 503A compounding pharmacy. Your clinician sets the dose from your intake. Your written instructions cover how to use it."),
+            ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
+            ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
+            ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
+            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+        ],
+        "safety": NEW_SAFETY,
+        "open_items": [
+            "Whether B12 MIC is in the signed Agile order. The Order Form the agreement refers to is not attached.",
+            "Important safety information for B12 MIC, written or approved in writing by OpenLoop's clinical team.",
+            "The B12 MIC ingredient list and strengths, in writing from OpenLoop. The agreement says only B12 MIC injection; the page uses the usual meaning, B12 with methionine, inositol and choline, which matches OpenLoop's own microdosing list but is not confirmed for this product. Cannot launch without it.",
+            "The dose per injection and how often it is given. The agreement does not state it, so the page says only that the clinician sets the dose.",
+            "OpenLoop's written confirmation that a 503A pharmacy fills this program. The page says 503A on Dourado's decision of Nov 24 2026, as the live pages do.",
+            "First prescription length. The agreement says 24 weeks, then a refill review at 24 weeks with 12-week refills; the Nov 2 proposal said 12-week prescriptions. The page follows the agreement.",
+            "Clinician days. The agreement says every day, the live site says Monday to Friday from Jordan's Nov 24 answer. The page states hours only.",
+            "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
+            "Product image products/b12.webp is not made yet.",
+        ],
+    },
+    {
+        "slug": "l-carnitine", "name": "L-Carnitine", "cat": "Vitality", "group": "Vitality", "image": "products/l-carnitine.webp",
+        "title": "L-Carnitine Injection, Online Visit",
+        "meta": "L-carnitine injection by online visit. A licensed clinician decides. $145 every 4 weeks. Injection supplies included. Prescription required.",
+        "lede": "L-carnitine, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
+        "plans": [
+            {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
+            {"id": "12week", "label": "12-week plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
+        ],
+        "what_h": "What L-carnitine is",
+        "what": [
+            "L-carnitine is an amino acid derivative the body makes. Your clinician sets the dose, and a licensed 503A compounding pharmacy prepares it to that prescription.",
+            "Velacore coordinates the visit, an independent licensed clinician decides whether to prescribe, and the pharmacy fills the prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether L-carnitine is appropriate for you is the clinician's decision.",
+        ],
+        "facts": ["L-carnitine injection", "Dose set by your clinician", "Injection supplies and written instructions included", "Clinician review before refills", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
+        "journey": [
+            ("Online intake", "You answer questions about your health and history. A licensed clinician in your state reviews it, usually without a live appointment, or at a scheduled video visit. A video visit is required for the first prescription in some states."),
+            ("First prescription", "If appropriate, the clinician prescribes for 24 weeks. Medication ships every 4 weeks."),
+            ("Refill review at 24 weeks", "You update a short refill intake and the clinician reviews it before writing a 12-week refill."),
+            ("Ongoing", "You can ask patient support for a video visit at any step, at no additional cost. For changes or to cancel, message patient support."),
+        ],
+        "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
+        "faq": [
+            ("Who sets the dose?", "Your clinician sets the dose from your intake. The injection is prepared by a licensed 503A compounding pharmacy, and your written instructions cover how to use it."),
+            ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
+            ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
+            ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
+            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+        ],
+        "safety": NEW_SAFETY,
+        "open_items": [
+            "Whether L-carnitine is in the signed Agile order. The Order Form the agreement refers to is not attached.",
+            "Important safety information for L-carnitine, written or approved in writing by OpenLoop's clinical team.",
+            "Lipo-C, approved by Dourado Nov 25 2026, is held off this page. vc-reviewer ruled the name reads as fat loss, which COMPLIANCE.md bars on Vitality pages. It returns only once OpenLoop gives its ingredients in writing, described by those ingredients, and the attorney decides whether its name may appear at all.",
+            "The dose per injection and how often it is given, The agreement does not state it.",
+            "OpenLoop's written confirmation that a 503A pharmacy fills this program. The page says 503A on Dourado's decision of Nov 24 2026, as the live pages do.",
+            "First prescription length. The page follows the agreement, 24 weeks then 12-week refills, the same as B12 MIC. The live Glutathione page, which the agreement gives the same journey, still says 4 weeks; settle both together.",
+            "Clinician days. The agreement says every day, the live site says Monday to Friday. The page states hours only.",
+            "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
+            "Product image products/l-carnitine.webp is not made yet.",
+        ],
+    },
+    {
+        "slug": "hair-men", "name": "Men's Hair Loss", "cat": "Hair", "group": "Hair", "image": "products/hair-men.webp",
+        "title": "Hair Loss Online Visit for Men",
+        "meta": "Hair loss online visit for men. Topical or oral options, no needle. A licensed clinician decides. From $65 every 4 weeks. Prescription required.",
+        "lede": "An online visit about hair loss, with prescription options in topical forms or taken by mouth, prescribed only when a licensed clinician decides one is appropriate for you.",
+        "chips": ["Prescription only", "Topical or oral, no needle", "Ships every 4 weeks"],
+        "plans": [
+            {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "From $65. Options are $65, $75, $85 or $120 every 4 weeks, depending on what your clinician prescribes. Cancel any time."},
+            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "From $62. Options are $62, $72, $82 or $110 per 4 weeks, charged up front as $186, $216, $246 or $330 and shipped every 4 weeks."},
+        ],
+        "what_h": "What the men's hair loss program is",
+        "what": [
+            "The program is a clinician review for hair loss in men. If the clinician decides to prescribe, the options include minoxidil or dutasteride on their own, and combinations of minoxidil with finasteride or dutasteride, some with tretinoin, fluocinolone, biotin or added nutrients. They come in topical forms, including a foam spray, or are taken by mouth. There is no injection.",
+            "Velacore coordinates the visit, an independent licensed clinician decides whether to prescribe, and a licensed pharmacy fills the prescription. Some options are compounded. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether any option is appropriate for you is the clinician's decision.",
+        ],
+        "facts": ["Topical options, including a foam spray", "Options taken by mouth", "No injection", "Option and strength set by your clinician", "Clinician review every 24 weeks at refill", "Patient support 24 hours a day"],
+        "journey": [
+            ("Online intake", "You answer questions about your health and history. A licensed clinician in your state reviews it, usually without a live appointment, or at a scheduled video visit when one is required. A video visit is required for the first prescription in some states."),
+            ("Prescription", "If appropriate, the clinician chooses the option and strength and sends the prescription to a licensed pharmacy. Medication ships every 4 weeks."),
+            ("Refill reviews every 24 weeks", "Every 24 weeks you update a short refill intake and the clinician reviews it before the next prescription. A video visit is available on request when it is merited. For changes or to cancel, message patient support."),
+        ],
+        "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
+        "faq": [
+            ("Which options are offered, and what do they cost?", "$120 every 4 weeks, or $110 per 4 weeks on the 12-week plan, $330 up front, the liposomal formulas: topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01% and tretinoin 0.005%; topical minoxidil 5%, finasteride 0.25% and biotin 1%; oral minoxidil 2.5 mg, finasteride 1 mg and biotin 2.5 mg. $85, or $82 and $246 up front: topical finasteride 0.1%, minoxidil 7% and tretinoin 0.025%; topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%; minoxidil 5% foam spray with oral finasteride 1 mg; oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg and nutrients 100 mg. $75, or $72 and $216 up front: minoxidil 5% foam spray. $65, or $62 and $186 up front: oral minoxidil 2.5 mg; oral dutasteride 0.5 mg. A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks. Your clinician decides which, if any, is appropriate."),
+            ("How am I billed?", "Month to month is charged every 4 weeks. The 12-week plan is charged up front and ships every 4 weeks. Your price depends on the option your clinician prescribes."),
+            ("Who chooses the option and strength?", "Your clinician decides the option, the form and the strength from your intake."),
+            ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
+            ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
+            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+        ],
+        "safety": NEW_SAFETY,
+        "open_items": [
+            "Whether men's hair loss is in the signed Agile order. The Order Form the agreement refers to is not attached.",
+            "Which options are compounded and which are FDA-approved generics used off label. The page says only that some options are compounded and makes no FDA claim for hair.",
+            "The pharmacy that fills each option, its state licenses, and whether it is 503A.",
+            "Important safety information from OpenLoop's clinical team, including the pregnancy warnings for finasteride and dutasteride and how biotin can interfere with some lab tests.",
+            "Eligibility age. The page uses 18 and over from our Terms of Service; confirm OpenLoop sets no other age for this program.",
+            "Whether a video visit costs anything. The agreement says video as merited and does not state a cost.",
+            "Whether options can be combined, for example a topical with an oral option, and how that is priced.",
+            "What nutrients 100 mg contains.",
+            "Whether the biotin supplement is sold on its own or only with a prescription option. If it is sold on its own, the lowest price is $35, not $65, and the price box must change. A supplement may also need its own wording on a prescription-only page.",
+            "Whether the minoxidil 5% foam spray is a prescription item or an over-the-counter product filled through the program.",
+            "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
+            "Product image products/hair-men.webp is not made yet.",
+        ],
+    },
+    {
+        "slug": "hair-women", "name": "Women's Hair Loss", "cat": "Hair", "group": "Hair", "image": "products/hair-women.webp",
+        "title": "Hair Loss Online Visit for Women",
+        "meta": "Hair loss online visit for women. Topical or oral options, no needle. A licensed clinician decides. From $65 every 4 weeks. Prescription required.",
+        "lede": "An online visit about hair loss, with prescription options in topical forms or taken by mouth, prescribed only when a licensed clinician decides one is appropriate for you.",
+        "chips": ["Prescription only", "Topical or oral, no needle", "Ships every 4 weeks"],
+        "plans": [
+            {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "From $65. Options are $65, $75, $85 or $120 every 4 weeks, depending on what your clinician prescribes. Cancel any time."},
+            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "From $62. Options are $62, $72, $82 or $110 per 4 weeks, charged up front as $186, $216, $246 or $330 and shipped every 4 weeks."},
+        ],
+        "what_h": "What the women's hair loss program is",
+        "what": [
+            "The program is a clinician review for hair loss in women. If the clinician decides to prescribe, the options include minoxidil on its own or combined with tretinoin, fluocinolone, biotin or added nutrients, a topical combination with dutasteride, and spironolactone taken by mouth. They come in topical forms, including a foam spray, or are taken by mouth. There is no injection.",
+            "Velacore coordinates the visit, an independent licensed clinician decides whether to prescribe, and a licensed pharmacy fills the prescription. Some options are compounded. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether any option is appropriate for you is the clinician's decision.",
+        ],
+        "facts": ["Topical options, including a foam spray", "Options taken by mouth", "No injection", "Option and strength set by your clinician", "Clinician review every 24 weeks at refill", "Patient support 24 hours a day"],
+        "journey": [
+            ("Online intake", "You answer questions about your health and history. A licensed clinician in your state reviews it, usually without a live appointment, or at a scheduled video visit when one is required. A video visit is required for the first prescription in some states."),
+            ("Prescription", "If appropriate, the clinician chooses the option and strength and sends the prescription to a licensed pharmacy. Medication ships every 4 weeks."),
+            ("Refill reviews every 24 weeks", "Every 24 weeks you update a short refill intake and the clinician reviews it before the next prescription. A video visit is available on request when it is merited. For changes or to cancel, message patient support."),
+        ],
+        "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
+        "faq": [
+            ("Which options are offered, and what do they cost?", "$120 every 4 weeks, or $110 per 4 weeks on the 12-week plan, $330 up front, the liposomal formulas: topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; oral minoxidil 2.5 mg and biotin 2.5 mg. $85, or $82 and $246 up front: topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%. $75, or $72 and $216 up front: minoxidil 5% foam spray; oral minoxidil 1 mg, biotin 25 mg and nutrients 100 mg. $65, or $62 and $186 up front: oral minoxidil 2.5 mg; oral spironolactone 50 mg or 100 mg. A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks. Your clinician decides which, if any, is appropriate."),
+            ("How am I billed?", "Month to month is charged every 4 weeks. The 12-week plan is charged up front and ships every 4 weeks. Your price depends on the option your clinician prescribes."),
+            ("Who chooses the option and strength?", "Your clinician decides the option, the form and the strength from your intake."),
+            ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
+            ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
+            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+        ],
+        "safety": NEW_SAFETY,
+        "open_items": [
+            "Whether women's hair loss is in the signed Agile order. The Order Form the agreement refers to is not attached.",
+            "Which options are compounded and which are FDA-approved generics used off label, including oral spironolactone. The page says only that some options are compounded and makes no FDA claim for hair.",
+            "The pharmacy that fills each option, its state licenses, and whether it is 503A.",
+            "Important safety information from OpenLoop's clinical team, including the pregnancy warnings for spironolactone and dutasteride and how biotin can interfere with some lab tests.",
+            "Eligibility age. The page uses 18 and over from our Terms of Service; confirm OpenLoop sets no other age for this program.",
+            "Whether a video visit costs anything. The agreement says video as merited and does not state a cost.",
+            "Whether options can be combined, for example a topical with an oral option, and how that is priced.",
+            "What sets the liposomal formulas at $120 apart from the standard topical at $85, in plain words for the page.",
+            "What nutrients 100 mg contains.",
+            "Whether the biotin supplement is sold on its own or only with a prescription option. If it is sold on its own, the lowest price is $35, not $65, and the price box must change.",
+            "Whether the minoxidil 5% foam spray is a prescription item or an over-the-counter product filled through the program.",
+            "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
+            "Product image products/hair-women.webp is not made yet.",
+        ],
+    },
+]
+
+HAIR_SWAPS = [s for s in SWAPS if "efund" not in s[0]] + [
+    ("a licensed 503A pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
+     "a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full."),
+]
+for _d in NEW_DRAFTS:
+    _d["swaps"] = HAIR_SWAPS if _d["group"] == "Hair" else []
+DRAFTS += NEW_DRAFTS
+
 for _d in DRAFTS:
-    _d["swaps"] = SWAPS
+    _d.setdefault("swaps", SWAPS)

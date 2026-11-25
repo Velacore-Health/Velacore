@@ -35,6 +35,9 @@ STYLE = """  <style>
     .draft-bar{background:#FFF4D6;color:#5A4300;text-align:center;font-weight:600;padding:10px 16px;font-size:.95rem}
     .draft-open ul{margin:12px 0 0;padding-left:20px}
     .draft-open li{margin:6px 0}
+    /* Nov 25 2026: hair carries jade, BRAND.md section 2. Moves into public/styles.css on launch day. */
+    body.prog-hair-men,body.prog-hair-women{--cap:var(--cap-jade)}
+    body.prog-hair-men .tcard-cat::before,body.prog-hair-women .tcard-cat::before{background:var(--cap-jade)}
   </style>
 """
 

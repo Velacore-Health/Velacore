@@ -59,6 +59,17 @@ HRT labs paid by the patient. Other catalog categories he raised
 the same day are not decided and stay off the site, unnamed here, until OpenLoop confirms them in
 writing and Dourado decides.
 
+Nov 25 2026, Dourado's decision in chat, from OpenLoop's Service Agreement draft, which lists each
+form and price in writing: add **B12 MIC injection**, **L-carnitine and Lipo-C injections**, and **hair
+loss programs for men and for women**. B12 MIC, L-carnitine and Lipo-C are $145 every 4 weeks, 12-week
+plan $129 per 4 weeks, in the Vitality group; nothing on those pages may speak of fat, weight or
+metabolism. Hair options run $65 to $120 every 4 weeks, with a $35 biotin supplement, in a new Hair
+group; no page may promise regrowth or say a product treats, stops or reverses hair loss, and any
+medication used off label must never read as FDA approved for hair. All four are built as hidden
+drafts in tools/draft_programs.py and launch only after the agreement is signed, OpenLoop answers each
+draft's open items in writing, and vc-reviewer passes the page. Dourado declined methylene blue the
+same day. Later on Nov 25 vc-reviewer ruled that the name Lipo-C may not appear on any public surface, since it reads as fat loss: the page is L-Carnitine only, and Lipo-C returns only when OpenLoop gives its ingredients in writing and the attorney decides on the name. Every other item in the agreement stays unapproved and unnamed here.
+
 Descriptors are deliberately **mechanistic/factual**, not benefit claims (e.g. "GLP-1 receptor
 agonist," not "melts fat"). Keep it that way.
 

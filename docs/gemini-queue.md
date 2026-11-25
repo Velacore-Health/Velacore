@@ -420,3 +420,48 @@ Edit the first attached photo. Keep everything exactly the same: the bottle, the
 
 Replace the label on the bottle with the second attached label artwork, exactly as designed: the dark green panel with the white Velacore Health logo, the thin violet line, the word Semaglutide, the short violet dash, then three lines in small capitals, FOR PRESCRIPTION USE ONLY, PRESCRIPTION COMPOUNDED, 503A COMPOUNDING PHARMACY, and Rx ONLY in its outlined pill. 503A begins with the number five. Do not add, remove or change any word. The label stays sharp and fully readable.
 ```
+
+## Five product images for the Nov 25 2026 programs, hidden until launch
+
+Dourado approved B12 MIC, L-Carnitine and Lipo-C, and hair for men and for women on Nov 25 2026. Each picture edits a finished studio photo, so the set matches: same seamless warm white surface, mint to white background, daylight from the upper left, one soft shadow to the lower right, product about three quarters of the frame height. New chat each time, Images on, aspect ratio 3:4. Save each download in `assets-in/products/studio/` with `_hold-` in front of its name, so the converter skips it until launch. Check every label word for word against its artwork before keeping it.
+
+### L. B12 MIC, save as `_hold-b12`
+
+Attach `assets-in/products/studio/glutathione.jpg` first, then `brand/label/label-b12.png`.
+
+```
+Edit the first attached photo. Keep everything exactly as it is: the clear glass vial, its deep matte pine cap and silver crimp, the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing. The vial stays large, about three quarters of the frame height.
+
+Change only the label. Replace it with the second attached label artwork, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin violet line, the words B12 MIC, the short violet dash, the three lines FOR PRESCRIPTION USE ONLY, PRESCRIPTION COMPOUNDED, 503A COMPOUNDING PHARMACY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the curved glass edge to edge, sharp and fully readable.
+
+Exactly one vial. No other objects, no hands, no syringe, no needle, no water, no sparkles, and no other text anywhere.
+```
+
+### M. L-Carnitine, save as `_hold-l-carnitine`
+
+Same as L, with `brand/label/label-l-carnitine.png` second, and the words L-Carnitine in place of B12 MIC in the prompt.
+
+### N. Lipo-C, save as `_hold-lipo-c`, PAUSED Nov 25 2026
+
+Paused: vc-reviewer ruled the name Lipo-C may not appear on any public surface until OpenLoop gives its ingredients in writing and the attorney decides on the name. Do not make this picture yet.
+
+
+Same as L, with `brand/label/label-lipo-c.png` second, and the words Lipo-C in place of B12 MIC in the prompt.
+
+### O. Hair for Men, save as `_hold-hair-men`
+
+Attach `assets-in/products/studio/nad-oral.jpg` first, the amber dropper bottle, then `brand/label/label-hair-men.png`.
+
+```
+Edit the first attached photo. Keep everything exactly as it is: the amber glass dropper bottle and its dropper cap, the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing. The bottle stays large, about three quarters of the frame height.
+
+Change only the label. Replace it with the second attached label artwork, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Hair for Men, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the front of the bottle, sharp and fully readable.
+
+Exactly one bottle, closed. No hair, no people, no comb, no other objects, no hands, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### P. Hair for Women, save as `_hold-hair-women`
+
+Same as O, with `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
+
+Reject if: any word on the label differs from its artwork, a second product appears, the 5 in 503A is broken, the product is smaller than about three quarters of the frame, or anything shows hair, a person or a before and after.

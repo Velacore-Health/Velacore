@@ -62,3 +62,30 @@ Dourado, Nov 20 2026: when a hidden program launches, every section of the site 
 8. vc-reviewer ship review, then Dourado says push it.
 
 Added Nov 20 2026, from vc-reviewer. Before a Start page is ever built for these two programs, change `start_plans` in `tools/build_programs.py`. As written it would open the Sexual Health Start page with a Choose your plan picker that lists the medication formats, which reads as the patient choosing the medication. On these programs the clinician chooses; the Start page must show the price line only, or a picker of true billing plans if OpenLoop gives any.
+
+## Nov 25 2026: four more programs and the sections
+
+Dourado approved B12 MIC, L-Carnitine and Lipo-C, Hair for men and Hair for women on Nov 25 2026, from OpenLoop's Service Agreement draft, which prices each in writing. They are hidden drafts in `tools/draft_programs.py`, slugs `b12`, `l-carnitine`, `hair-men`, `hair-women`, and launch the same way as the two above, by adding the slug to `LIVE`, after the agreement is signed, each open item is answered in writing and vc-reviewer passes the page.
+
+The sections, Vale's call Nov 25 2026, so a patient finds a program by what it is for:
+
+| Section | Programs |
+|---|---|
+| Weight | Tirzepatide, Semaglutide, Microdosing GLP-1 |
+| Vitality | NAD+, Glutathione, B12 MIC, L-Carnitine; Lipo-C held, see COMPLIANCE.md |
+| Hormone support | Sermorelin |
+| Sexual and women's health | Sexual Health, Women's HRT |
+| Hair | Hair for men, Hair for women |
+| Needle-free | the oral and nasal forms, and every hair option, all topical or oral |
+
+Each draft carries a `group` field. `tools/build_programs.py` puts a launched program into its group in the Treatments dropdown: an existing group such as Vitality gets the program added, and a new group goes to the column set in `NEW_GROUP_COLUMN`, Hair under Weight, Sexual and women's health under Needle-free, so the three columns stay about even. Checked Nov 25 2026: with `LIVE` empty, every builder writes the live site byte for byte as before.
+
+Extra launch-day steps for these four, on top of the list above:
+- `GOALS` and `GOAL_THUMB` in `tools/build_programs.py`: add B12 MIC and L-Carnitine to the Vitality line, and add Hair and Sexual and women's health as goals when they launch.
+- The home chooser in `public/index.html` and `public/script.js`: a goal tile for Hair, and the new slugs in `MAP`, `NOTE` and `TITLE`.
+- `NEEDLE_FREE` in `tools/build_programs.py`: add Hair, topical or oral.
+- Photos: prompts L to P in `docs/gemini-queue.md`; the labels are made, `brand/label/label-b12.png`, `label-l-carnitine.png`, `label-lipo-c.png`, `label-hair-men.png`, `label-hair-women.png`.
+- Every program count in the copy changes again, from six to the new total.
+- Hair's jade stripe lives in the draft style in `tools/build_drafts.py`; on launch day move `body.prog-hair-men,body.prog-hair-women{--cap:var(--cap-jade)}` and the jade chip dot rule beside it into `public/styles.css`, and give the hair menu and pricing cards jade dots the way Microdosing has them.
+- Add the B12, L-Carnitine and hair prices to `.claude/skills/vc-site-audit/audit-config.json` so the audit checks them, and teach the audit that hair prices read From.
+- The hair price lines read From $65, through the `from` flag on the hair plans and `from_` in `tools/build_programs.py`. If OpenLoop says the $35 biotin supplement can be bought on its own, the lowest price changes.

@@ -28,6 +28,14 @@ PROGRAMS = [
     # so their labels carry only the first prescription line. Colors are Vale's pick from the logo family, in BRAND.md.
     ("sexual-health", "Sexual Health", "#3E5FC0", "For prescription use only"),
     ("womens-hrt", "Women's HRT", "#7E2A7B", "For prescription use only"),
+    # Nov 25 2026, approved by Dourado from OpenLoop's Service Agreement draft, hidden until it is signed. B12 MIC,
+    # L-carnitine and Lipo-C are compounded injections in the Vitality group, so they carry the Vitality violet and the
+    # full lines, like Glutathione. Hair mixes compounded blends and plain generics, so only the first line, in jade.
+    ("b12", "B12 MIC", "#8A6BC9"),
+    ("l-carnitine", "L-Carnitine", "#8A6BC9"),
+    ("lipo-c", "Lipo-C", "#8A6BC9"),
+    ("hair-men", "Hair for Men", "#0C8F72", "For prescription use only"),
+    ("hair-women", "Hair for Women", "#0C8F72", "For prescription use only"),
 ]
 LINES = "For prescription use only<br>Prescription compounded<br>503A compounding pharmacy"
 

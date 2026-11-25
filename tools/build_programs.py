@@ -255,8 +255,17 @@ MENU = [
      ("Hormone support", [("sermorelin", "Sermorelin", "images/products/thumbs/sermorelin.webp", "GHRH analog injection")])],
     [("Needle-free", NEEDLE_FREE)],
 ]
-if LIVE_DRAFTS:
-    MENU[2].append(("Sexual and women's health", [(d["slug"], d["name"], f"images/products/thumbs/{d['slug']}.webp", d["chips"][1]) for d in LIVE_DRAFTS]))
+# Nov 25 2026: a launched draft joins its own section. A group already in the menu, such as Vitality, gets the program
+# added to its list; a new group goes to the column in NEW_GROUP_COLUMN, which keeps the three columns about even.
+NEW_GROUP_COLUMN = {"Hair": 0, "Sexual and women's health": 2}
+for d in LIVE_DRAFTS:
+    item = (d["slug"], d["name"], f"images/products/thumbs/{d['slug']}.webp", d["chips"][1])
+    group = d.get("group", "Sexual and women's health")
+    found = [items for column in MENU for name, items in column if name == group]
+    if found:
+        found[0].append(item)
+    else:
+        MENU[NEW_GROUP_COLUMN[group]].append((group, [item]))
 
 
 # Billing period, Nov 20 2026. The partner's prices are per 4 weeks: a 12-week plan is 3 charges' worth and a 52-week plan 13,
@@ -274,12 +283,19 @@ def monthly_price(p):
     return next(x for x in p["plans"] if x["id"] == "monthly")["price"]
 
 
+def from_(p):
+    """Nov 25 2026: a program whose month to month price depends on the option prescribed, such as hair, marks its plans
+    with "from", and every price line then reads From $65. Returns the word with its space, or nothing."""
+    m = next((x for x in p["plans"] if x["id"] == "monthly"), None)
+    return "From " if m and m.get("from") else ""
+
+
 def price_line(p):
     """One short price line for menus and cards, read from the plan data so no price is typed twice. Monthly programs
     show the month to month price. A single plan billed every few weeks shows the month and the charge, per vc-reviewer
     Nov 18 2026. Programs sold by the pack show the lowest pack price."""
     if any(x["id"] == "monthly" for x in p["plans"]):
-        return f"{monthly_price(p)} {PERIOD}"
+        return f"{from_(p)}{monthly_price(p)} {PERIOD}"
     first = p["plans"][0]
     m = re.match(r"^(\$\d+) charged every (\d+ weeks)", first["note"])
     if len(p["plans"]) == 1 and m:
@@ -319,6 +335,8 @@ def plan_note(p, pl):
 def week12_line(p, oral=True):
     """The 12-week plan line on program cards, read from the plan data, plus the oral form price where there is one."""
     w = next(x for x in p["plans"] if x["id"] == "12week")
+    if w.get("from"):
+        return f'12-week plan from {w["price"]} per 4 weeks.'
     up = re.match(r"^(\$\d+) charged up front", w["note"]).group(1)
     return f'12-week plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p)}" if save_line(p) else "") + ("".join(f' Oral form {x["price"]} {PERIOD}.' for x in p["plans"] if x["id"] == "oral") if oral else "")
 
@@ -331,13 +349,13 @@ def injection(p):
 def price_html(p):
     """price_line with the price slash, for the menu cards."""
     if any(x["id"] == "monthly" for x in p["plans"]):
-        return f"{monthly_price(p)} {PERIOD_NB}{injection(p)}"
+        return f"{from_(p)}{monthly_price(p)} {PERIOD_NB}{injection(p)}"
     return price_line(p)
 
 
 def tcard_price(p):
     """The price on a program card, home page and pricing page alike."""
-    return f'<span class="tcard-price">{monthly_price(p)} <small>{PERIOD}{injection(p)}</small></span>'
+    return f'<span class="tcard-price">{from_(p)}{monthly_price(p)} <small>{PERIOD}{injection(p)}</small></span>'
 
 
 def prod_srcset(rel, prefix, sizes):
@@ -538,6 +556,8 @@ def plan_bar(p, pl):
     forms = {plan: label for suffix, label, plan, _ in choices(p) if suffix and plan != p["plans"][0]["id"]}
     if pl["id"] in forms:
         inner = f'<b>{pl["price"]} {PERIOD_NB}</b><small>{p["name"]}, {pl["label"].split(",")[0].lower()} form</small>'
+    elif pl["id"] == "12week" and pl.get("from"):
+        inner = f'<b>From {pl["price"]} per 4&nbsp;weeks</b><small>12-week plan, charged up front</small>'
     elif pl["id"] == "12week" and re.match(r"^(\$\d+) charged up front", pl["note"]):
         up = re.match(r"^(\$\d+) charged up front", pl["note"]).group(1)
         inner = f'<b>{pl["price"]} per 4&nbsp;weeks</b><small>12-week plan, {up} up front</small>'
@@ -560,7 +580,10 @@ def start_plans(p, suffix="", plan_id=None):
 
 
 def plan_row(pl):
-    """The price words and the note for one plan row on a Start page, both read from the plan."""
+    """The price words and the note for one plan row on a Start page, both read from the plan. Nov 25 2026: a plan
+    marked from, such as hair, prints From and keeps its whole note."""
+    if pl.get("from"):
+        return f'From {pl["price"]} {"per 4&nbsp;weeks" if pl["id"] == "12week" else PERIOD_NB}', pl["note"]
     if pl["id"] == "12week" and re.match(r"^\$\d+ charged up front", pl["note"]):
         return f'{pl["price"]} per 4&nbsp;weeks', pl["note"]
     lead = f'{pl["price"]} {PERIOD}. '
@@ -592,8 +615,12 @@ def pb_points(p):
     pts = ["One price with shipping. No consultation fee.",
            "A licensed clinician decides what is appropriate.",
            "Full refund if not prescribed."]
-    if p.get("swaps"):
-        pts = pts[1:2]
+    sw = p.get("swaps") or []
+    # a line drops only when a swap actually removes that wording, vc-reviewer Nov 25 2026
+    if any("hipping" in a and "hipping" not in b for a, b in sw):
+        pts = [x for x in pts if "shipping" not in x]
+    if any("efund" in a and "efund" not in b for a, b in sw):
+        pts = [x for x in pts if "refund" not in x]
     return '<ul class="pb-points">' + "".join(f'<li><span class="check" aria-hidden="true">✓</span> {x}</li>' for x in pts) + "</ul>"
 
 
@@ -606,7 +633,7 @@ def mcta_price(p):
     """Phone bar price: two short lines so the full price always shows."""
     first = p["plans"][0]
     if first["id"] == "monthly":
-        return f'<span class="mcta-price"><b>{first["price"]} {PERIOD_NB}</b><small>{p["name"]}{injection(p)}</small></span>'
+        return f'<span class="mcta-price"><b>{from_(p)}{first["price"]} {PERIOD_NB}</b><small>{p["name"]}{injection(p)}</small></span>'
     line = price_line(p)
     if ", billed " in line:
         a, b = line.split(", ", 1)
@@ -649,8 +676,8 @@ def page(p):
     media = f'<img class="tcard-photo" src="../images/{p["image"]}"{prod_srcset(p["image"], "../", "(max-width:900px) 92vw, 560px")} width="{img_size(p["image"])[0]}" height="{img_size(p["image"])[1]}" alt="Illustration: {p["name"]}" fetchpriority="high" />' if p["image"] and (ROOT / "public" / "images" / p["image"]).exists() else '<img class="brand-tile" src="../logo-mark.svg" alt="" width="119" height="128" />'
     plans = "\n".join(
         f'''          <label class="plan-option">
-            <input type="radio" name="plan" value="{pl["id"]}" data-price="{pl["price"]}" data-unit="{pl["unit"]}" data-note="{plan_note(p, pl)}"{plan_thumb(p, pl)}{plan_start(p, pl)}{plan_bar(p, pl)}{plan_param(p, pl)}{" checked" if i == 0 else ""} />
-            <span class="plan-name">{pl["label"]}</span><span class="plan-amt">{pl["price"]}{pl["unit"]}</span>
+            <input type="radio" name="plan" value="{pl["id"]}" data-price="{"From " if pl.get("from") else ""}{pl["price"]}" data-unit="{pl["unit"]}" data-note="{plan_note(p, pl)}"{plan_thumb(p, pl)}{plan_start(p, pl)}{plan_bar(p, pl)}{plan_param(p, pl)}{" checked" if i == 0 else ""} />
+            <span class="plan-name">{pl["label"]}</span><span class="plan-amt">{"From " if pl.get("from") else ""}{pl["price"]}{pl["unit"]}</span>
           </label>''' for i, pl in enumerate(p["plans"]))
     first = p["plans"][0]
     chips = "".join(f'<li class="chip"><span class="dot"></span> {c}</li>' for c in p["chips"])
@@ -753,7 +780,7 @@ def page(p):
             <div class="price-box" id="priceBox">
               <div class="pb-head">{pb_thumb(p)}<div class="pb-price">
               <div class="price-top">
-                <span class="price-big" id="planPrice">{first["price"]}<small id="planUnit">{first["unit"]}</small></span>
+                <span class="price-big" id="planPrice">{"From " if first.get("from") else ""}{first["price"]}<small id="planUnit">{first["unit"]}</small></span>
                 <span class="tcard-rx">Rx only</span>
               </div>
               <p class="price-note" id="planNote">{first["note"]}</p>
