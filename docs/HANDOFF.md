@@ -479,7 +479,7 @@ transcript were read in a scratch folder only; nothing from them is stored in th
   Bryan is sending it from firstventuregroupllc@gmail.com. Fee negotiation (start the 10-patient
   clock at LegitScript approval, or cap at two months) is deliberately held until the agreement
   arrives.
-- **Shareable comparison for partner Jonathan Moss:** Claude Docs page "Asher vs OpenLoop
+- **Shareable comparison for partner Jonathan Douglass:** Claude Docs page "Asher vs OpenLoop
   Comparison" at https://claude.ai/artifact/SUTyr2Rwr6srVEEa6jUsVX (two tabs: Comparison, Asher
   support exchange). Private until Bryan shares it.
 - **Pricing strategy: volume over price.** Launch prices in `docs/pricing-research.md`: first month
@@ -750,7 +750,7 @@ transcript were read in a scratch folder only; nothing from them is stored in th
 
 ## Open items
 
-1. **OpenLoop call held Nov 2; follow-up demo Wed Nov 4, 12:30 PM CST** (partner Jonathan Moss joins;
+1. **OpenLoop call held Nov 2; follow-up demo Wed Nov 4, 12:30 PM CST** (partner Jonathan Douglass joins;
    OpenLoop to send a proposal + full medication menu first). Findings from the transcript:
    - Two paths. **Launchpad:** 2–4 week launch, white-label branded intake, 3–4 programs, limited API,
      no Meta/Google pixel yet (basic UTM only), limited data export. **Traditional:** 4–8 weeks, only
