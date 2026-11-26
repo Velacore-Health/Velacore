@@ -22,7 +22,7 @@ Home page     ->  pick a goal  ->  Program page  ->  same path
 
 ### 1. Program pages are the landing pages
 
-Ads point at a program page, never the home page. Each program page does one thing: get the visitor to start that program's visit.
+Ads point at a program page or a matched list page, see section 6, never the home page. Each program page does one thing: get the visitor to start that program's visit.
 
 - One primary button, Start your visit, at the top, after the facts, and at the bottom. On a phone a slim bar with the price and the button stays at the bottom of the screen.
 - Order of the page, built to answer the questions people have before they click: what it is and what it costs, how it works in four steps, what is included, who reviews it, the refund promise, questions, then the button again.
@@ -54,6 +54,18 @@ Learn, FAQ, the clinicians section and the legal pages each end with one line an
 - Google Analytics events on: Find your program, each goal tile, each program card, Start your visit, Continue to secure intake.
 - UTM tags from the ad carried through to the Agile link, per OpenLoop's note that Agile tracks UTM only.
 - Any tracking on our pages goes through a health-privacy check first; Start pages name a program, which can be sensitive.
+
+### 6. Ad-matched list pages, added Nov 25 2026
+
+From a Reel Dourado sent Nov 25 2026, by an ad agency owner. His claim, unconfirmed: the wallet brand Ridge runs about 2,400 ads, sends only 2 percent of them to a product page and 77 percent to a list page such as "6 reasons Ridge makes the perfect gift". Each ad speaks to one buyer or one product, and the list page it opens repeats that same angle. His other point: a list page asked from a chatbot in one line does not convert.
+
+Our version, for when ads start after LegitScript:
+
+- One list page per ad angle, matched word for word to the ad's promise. Example angles: no insurance needed, the price every 4 weeks, a physician reviews every request, a full refund if not prescribed.
+- The list is about the service, never the drug. "5 things to know before you start a GLP-1 program with Velacore" works. "5 reasons tirzepatide works" is an outcome claim and is never written.
+- Each item is a plain fact the site already states: the price, who reviews, the pharmacy, shipping, the refund, how to cancel. The page ends on the same Start button as the program page.
+- These pages are noindex, so they never compete with the program pages in search.
+- vc-ads plans the angles, vc-copy writes them, vc-reviewer passes them, and Meta and Google review the page with the ad. Program pages stay the default landing page until a list page beats it in a test.
 
 ## Images this plan needs
 
