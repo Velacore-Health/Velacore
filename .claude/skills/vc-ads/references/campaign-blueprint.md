@@ -8,9 +8,9 @@ The first 10 paying patients fast, because the $3,000 monthly OpenLoop fee stops
 
 ## Offer
 
-- Lead offer: $149 first month of semaglutide, then $229 a month, cancel any time. Tirzepatide $199 first month, then $279.
-- Entry tier: microdosing GLP-1 at $179 a month for price-sensitive buyers.
-- Default plan on the landing page: the 12-week plan, $199 or $249 a month, charged up front.
+- Prices are the partner's fixed prices, settled Nov 20 2026. Read them from the program data in `tools/build_programs.py`, checked by `.claude/skills/vc-site-audit/audit-config.json`. Never type a price into an ad by hand.
+- Every price reads every 4 weeks, never a month. No first month price and no illustrative line.
+- The headline price in an ad must be one a patient can pay without prepaying for a longer plan.
 - Confirm all prices against the signed agreement before any ad runs.
 
 ## Structure
@@ -19,6 +19,7 @@ Meta, one ad account, one pixel on velacorehealth.com only.
 
 - Campaign 1, Prospecting, broad US 18 to 74, objective traffic optimized to the Start visit click until a real conversion event exists. Three ad sets by creative angle, not by audience: how it works, price and plan, the physician review.
 - Campaign 2, Microdosing entry tier, same shape, its own landing page.
+- Each creative angle gets its matched list page, tested against the program page, per `docs/strategy-ad-list-pages.md`.
 - No retargeting campaign until the policy page is rechecked for the category.
 
 Google, one account.

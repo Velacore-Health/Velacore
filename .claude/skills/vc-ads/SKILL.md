@@ -11,7 +11,7 @@ Paid media for a prescription telehealth brand is a gated category on both platf
 
 1. Check the gate. Read the "Status as of" block in `docs/HANDOFF.md`. If LegitScript is not issued in Velacore's name, every output is a draft marked "ready to submit once certified" and no budget is spent. Say this in the first line.
 2. Read `references/policy-checklist.md`. Run every ad, landing page and audience through it. A single fail blocks the item.
-3. Read `references/campaign-blueprint.md` for the structure, naming, budgets and tracking plan. Adapt it to the task; do not restate it.
+3. Read `references/campaign-blueprint.md` for the structure, naming, budgets and tracking plan, and `docs/strategy-ad-list-pages.md` for the landing page strategy. Adapt them to the task; do not restate them.
 4. Build the deliverable in the shape the `vc-ads` agent file describes. Pull prices only from `docs/pricing-research.md` section 5 and `docs/openloop-proposal-notes.md`. Pull benchmarks only from the sources listed in the pricing memo, and label them.
 5. Hand anything that will be published to `vc-reviewer` before it goes to Dourado.
 6. Close with what changed, what was verified and how, what is untested, then the one next step.

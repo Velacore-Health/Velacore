@@ -57,15 +57,7 @@ Learn, FAQ, the clinicians section and the legal pages each end with one line an
 
 ### 6. Ad-matched list pages, added Nov 25 2026
 
-From a Reel Dourado sent Nov 25 2026, by an ad agency owner. His claim, unconfirmed: the wallet brand Ridge runs about 2,400 ads, sends only 2 percent of them to a product page and 77 percent to a list page such as "6 reasons Ridge makes the perfect gift". Each ad speaks to one buyer or one product, and the list page it opens repeats that same angle. His other point: a list page asked from a chatbot in one line does not convert.
-
-Our version, for when ads start after LegitScript:
-
-- One list page per ad angle, matched word for word to the ad's promise. Example angles: no insurance needed, the price every 4 weeks, a physician reviews every request, a full refund if not prescribed.
-- The list is about the service, never the drug. "5 things to know before you start a GLP-1 program with Velacore" works. "5 reasons tirzepatide works" is an outcome claim and is never written.
-- Each item is a plain fact the site already states: the price, who reviews, the pharmacy, shipping, the refund, how to cancel. The page ends on the same Start button as the program page.
-- These pages are noindex, so they never compete with the program pages in search.
-- vc-ads plans the angles, vc-copy writes them, vc-reviewer passes them, and Meta and Google review the page with the ad. Program pages stay the default landing page until a list page beats it in a test.
+Each ad can open a short list page that keeps the ad's one promise, made of service facts only, then ends on Start your visit. The full strategy, its rules and the test plan are in `docs/strategy-ad-list-pages.md`.
 
 ## Images this plan needs
 
