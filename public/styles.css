@@ -1410,3 +1410,38 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 /* Goal tile names, later Nov 30 2026: Dourado was not sold on capitals here. Back to sentence case like the headline
    at the top of the page, but large: one size for all three, set by the longest word, the feet behind the caps. */
 .goals-grid .goal-tile>h3,.goals-grid .goal-tile[data-goal]>h3{height:18.6cqw;font-size:18.5cqw;text-transform:none;letter-spacing:-.035em;text-indent:0}
+
+/* Why headline behind the couple, Nov 30 2026, Dourado's ask. The two people are a cut-out laid over the photo, from
+   tools/make_why_hero.py, and the headline sits between, larger now, the heads reaching into the foot of the letters. */
+.why-stage h2{z-index:1;top:auto;bottom:84%;font-size:clamp(1.5rem,5.3vw,5.9rem);line-height:1}
+.why-stage .why-front{z-index:2}
+@media (max-width:700px){.why-stage h2{font-size:clamp(1.4rem,7.6vw,3rem);bottom:85.5%;line-height:1.02}}
+
+/* Program page forms section, Nov 30 2026, the layered style: one picture end to end, the forms side by side, the
+   heading behind them, a line of text under each. --a and --b are the empty share left and right of the row. */
+.prog-forms .pforms{margin:0 clamp(8px,1vw,14px);border-radius:28px;overflow:hidden;background:#F7F2EC}
+.pforms-stage{position:relative;aspect-ratio:1600/696}
+.pforms-stage picture,.pforms-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pforms-stage img{object-fit:cover}
+.pforms h2{position:absolute;left:0;right:0;top:10.5%;margin:0;padding:0 3%;text-align:center;font-size:clamp(2.2rem,6.6vw,7rem);line-height:1.02;letter-spacing:-.035em;color:var(--ink)}
+.prog-forms .pforms .pforms-list{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0;max-width:none;margin:0;padding:6px var(--b) 0 var(--a)}
+.pforms .pforms-list li{background:none;border:0}
+.pforms .pforms-list a{display:block;background:none;border:0;border-radius:14px;overflow:visible;text-align:center;padding:6px 10px 14px;height:100%}
+.pforms .pforms-list a:hover b{color:var(--jade-dark)}
+.pforms .pforms-list img{display:none}
+.pforms .pforms-list b{padding:0 0 4px;font-size:1.22rem}
+.pforms .pforms-list p{padding:0;font-size:.95rem;color:var(--ink-soft)}
+.pforms-sub{margin:10px auto 0;padding:0 20px 38px;max-width:52ch;text-align:center}
+@media (max-width:700px){
+  .prog-forms .pforms{border-radius:22px}
+  .pforms-stage{aspect-ratio:auto}
+  .pforms-stage picture:first-child,.pforms-stage picture:first-child img{position:static;height:auto}
+  .pforms h2{font-size:clamp(2rem,11.5vw,4.2rem);top:6.5%}
+  .pforms h2 span{display:block}
+  .prog-forms .pforms .pforms-list{padding:4px 3% 0}
+  .pforms .pforms-list li,.pforms .pforms-list a{display:block}
+  .pforms .pforms-list a{padding:4px 4px 10px}
+  .pforms .pforms-list b{font-size:1.02rem}
+  .pforms .pforms-list p{font-size:.86rem}
+  .pforms-sub{padding-bottom:26px}
+}

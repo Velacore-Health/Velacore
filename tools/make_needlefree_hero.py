@@ -109,13 +109,15 @@ def backdrop(height, horizon, wall, table, soft=70):
     return wall_col * (1 - t) + table * t
 
 
-def compose(items, height, base_y, horizon, wall, table):
+def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None):
+    margin = MARGIN if margin is None else margin
+    pitch = PITCH if pitch is None else pitch
     """items: list of (ratio, mask, cx, base). Returns the picture and the product mask on one canvas."""
-    width = MARGIN * 2 + PITCH * len(items)
+    width = margin * 2 + pitch * len(items)
     fac = np.ones((height, width, 3), np.float32)
     msk = np.zeros((height, width), np.float32)
     for i, (ratio, mask, cx, base) in enumerate(items):
-        ccx = MARGIN + PITCH // 2 + i * PITCH
+        ccx = margin + pitch // 2 + i * pitch
         dx, dy = ccx - cx, base_y - base
         x0s, x1s = max(0, -dx), min(W, width - dx)
         y0s, y1s = max(0, -dy), min(H, height - dy)
@@ -139,15 +141,40 @@ def save(arr, path, width, alpha=None):
     print("wrote", path.relative_to(ROOT).as_posix(), f"{width} by {oh}")
 
 
+# The forms of one program, side by side, for the Forms section of its program page. Added late Nov 30 2026 when
+# Dourado asked for that section in the same style: forms-<slug>-1600 wide for desktop, forms-<slug>-phone-800.
+FORM_SETS = {"semaglutide": ["semaglutide", "semaglutide-oral"], "nad": ["nad", "nad-nasal", "nad-oral"]}
+
+
+def build_forms(parts_by_name, wall, table):
+    for slug, names in FORM_SETS.items():
+        sel = [parts_by_name[n] for n in names]
+        tallest = max(p[6] - p[5] for p in sel)
+        # desktop: a wide stage, the forms set well apart so a line of text fits under each; phones: shoulder to shoulder
+        for suffix, ratio, pitch, top_share, tall_share, tail, wd in (("", 2.3, 1150, 0.27, 0.64, 0.09, 1600), ("-phone", None, PITCH, 0.30, 0.62, 0.08, 800)):
+            height = int(round(tallest / tall_share))
+            base_y = int(round(top_share * height + tallest))
+            height = base_y + int(round(tail * height))
+            margin = MARGIN // 2 if ratio is None else max(MARGIN, int((height * ratio - pitch * len(sel)) / 2))
+            pic, m = compose([(p[2], p[3], p[4], p[6]) for p in sel], height, base_y, base_y - int(tallest * 0.56), wall, table, margin, pitch)
+            save(pic, OUT / f"forms-{slug}{suffix}-{wd}.webp", wd)
+            save(pic, OUT / f"forms-{slug}{suffix}-{wd}-front.webp", wd, alpha=m)
+            print(f"  {slug}{suffix}: products span {100 * margin / pic.shape[1]:.2f}% to {100 * (margin + pitch * len(sel)) / pic.shape[1]:.2f}% of the width")
+
+
 def main():
     parts = []
-    for n in NAMES:
+    extra = [n for names in FORM_SETS.values() for n in names if n not in NAMES]
+    for n in NAMES + extra:
         bg, ratio, mask, cx, top, base = analyse(load(SRC / f"{n}.jpg"))
         parts.append((n, bg, ratio, mask.astype(np.float32), cx, top, base))
         print(n, "centre", cx, "top", top, "base", base, "height", base - top)
+    every = {p[0]: p for p in parts}
+    parts = parts[:len(NAMES)]
     wall = np.median(np.stack([p[1][120] for p in parts]), 0)
     table = np.median(np.stack([p[1][2300] for p in parts]), 0)
     print("panel colour under the picture:", "#%02X%02X%02X" % tuple(int(round(v)) for v in table))
+    build_forms(every, wall, table)
     tallest = max(p[6] - p[5] for p in parts)
 
     def build(sel, top_share, tall_share, tail):

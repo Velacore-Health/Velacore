@@ -679,6 +679,11 @@ def render_start(p, choice=None):
 HERO_W = {"tirzepatide": 6.01, "semaglutide": 6.97, "microdosing": 10.68, "nad": 2.81, "glutathione": 6.92, "sermorelin": 6.46}
 
 
+# Forms picture per program: where the row of products starts and ends, in percent of the width, and the height of
+# the phone picture, all printed by tools/make_needlefree_hero.py.
+FORMS_SPAN = {"semaglutide": (29.42, 70.58, 1320), "nad": (22.40, 77.60, 1016)}
+
+
 def hero_stage(p):
     slug = p["slug"]
     img = ROOT / "public" / "images" / "products"
@@ -722,7 +727,7 @@ def page(p):
             f'<li><a href="../start/{start_slug(p, FORM_CHOICES[p["slug"]][name][0])}.html" data-start="{p["slug"]}" data-form-pick>'
             f'<img {tile_img(img, "../", TILE_SIZES_WIDE)} alt="Illustration: {p["name"]} {name.lower()}" loading="lazy" /><div><b>{name}</b><p>{line}</p></div></a></li>'
             for name, img, line in p["forms"] if (ROOT / "public" / "images" / img).exists())
-        forms = f'''
+        forms_old = f'''
     <!-- Forms, Nov 17 2026: one card, one photo per form. Shown only where the program data lists forms. -->
     <section class="section blk prog-forms" id="forms">
       <div class="container">
@@ -736,6 +741,32 @@ def page(p):
       </div>
     </section>
 '''
+        # Nov 30 2026, Dourado: this section in the layered style, edge to edge like the home page. One picture with the
+        # forms side by side, the heading behind them, a line of text under each. Pictures and the spans, where the row
+        # of products starts and ends across the picture, come from tools/make_needlefree_hero.py.
+        span = FORMS_SPAN.get(p["slug"])
+        if span and (ROOT / "public" / "images" / "products" / f'forms-{p["slug"]}-1600-front.webp').exists():
+            count = {2: "Two", 3: "Three", 4: "Four"}.get(len(p["forms"]), str(len(p["forms"])))
+            names = ", ".join(f'{p["name"]} {n.lower()}' for n, _, _ in p["forms"])
+            def fpic(suffix, alt, extra):
+                return (f'<picture{extra}><source media="(max-width:700px)" srcset="../images/products/forms-{p["slug"]}-phone-800{suffix}.webp" width="800" height="{span[2]}" />'
+                        f'<img src="../images/products/forms-{p["slug"]}-1600{suffix}.webp" width="1600" height="696" alt="{alt}" loading="lazy" decoding="async" /></picture>')
+            forms = f'''
+    <!-- Forms, Nov 30 2026: one picture end to end, the forms side by side, the heading behind them. -->
+    <section class="section prog-forms" id="forms">
+      <div class="pforms" style="--a:{span[0]}%;--b:{100 - span[1]:.2f}%;--n:{len(p["forms"])}">
+        <div class="pforms-stage">
+          {fpic("", "Illustration: " + names, "")}
+          <h2>{count} forms <span>one program</span></h2>
+          {fpic("-front", "", ' aria-hidden="true"')}
+        </div>
+        <ul class="form-tiles form-tiles-links pforms-list">{tiles}</ul>
+        <p class="section-sub pforms-sub">Choose the form you prefer to start your visit with. An independent, licensed clinician reviews your intake and decides whether to prescribe, and the form and the dose.</p>
+      </div>
+    </section>
+'''
+        else:
+            forms = forms_old
     faq_ld = ",".join('{"@type":"Question","name":"%s","acceptedAnswer":{"@type":"Answer","text":"%s"}}' % (q.replace('"', "'"), a.replace('"', "'")) for q, a in p["faq"])
     return f"""<!DOCTYPE html>
 <html lang="en">

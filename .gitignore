@@ -20,3 +20,4 @@ assets-in/
 
 # Private working notes with vendor file names, never committed
 _private/
+_models/
