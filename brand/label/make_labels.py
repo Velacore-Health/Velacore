@@ -3,7 +3,7 @@
 Run from the repo root:  python -I brand/label/make_labels.py   or name slugs to make only those labels.
 Output: brand/label/label-<slug>.png, 1200 x 1600 px.
 Style A, pine band, chosen by Dourado Nov 11 2026: the designer's logo reversed out in white on a
-pine panel, a fine line in the program color, the program name in Fraunces, the three
+pine panel, a fine line in the program color, the program name in Fraunces, the two
 prescription lines and Rx ONLY in an outlined pill. Follows docs/BRAND.md section 6.
 These files are attached to the Gemini vial prompts so the label comes out exact.
 """
@@ -24,7 +24,7 @@ PROGRAMS = [
     ("nad", "NAD+", "#8A6BC9"),
     ("glutathione", "Glutathione", "#8A6BC9"),
     ("sermorelin", "Sermorelin", "#8A6BC9"),
-    # Nov 18 2026, hidden programs: whether these items are compounded or 503A filled is not confirmed by OpenLoop,
+    # Nov 18 2026, hidden programs: whether these items are compounded is not confirmed by OpenLoop,
     # so their labels carry only the first prescription line. Colors are Vale's pick from the logo family, in BRAND.md.
     ("sexual-health", "Sexual Health", "#3E5FC0", "For prescription use only"),
     ("womens-hrt", "Women's HRT", "#7E2A7B", "For prescription use only"),
@@ -37,7 +37,8 @@ PROGRAMS = [
     ("hair-men", "Hair for Men", "#0C8F72", "For prescription use only"),
     ("hair-women", "Hair for Women", "#0C8F72", "For prescription use only"),
 ]
-LINES = "For prescription use only<br>Prescription compounded<br>503A compounding pharmacy"
+# Nov 30 2026: the 503A line is gone. OpenLoop would not confirm 503A in writing and advised against the claim.
+LINES = "For prescription use only<br>Prescription compounded"
 
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8">

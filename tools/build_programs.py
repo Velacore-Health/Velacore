@@ -34,7 +34,7 @@ PROGRAMS = [
         "slug": "tirzepatide", "name": "Tirzepatide", "cat": "Weight", "image": "products/tirzepatide.webp",
         "title": "Compounded Tirzepatide, Online Visit",
         "meta": "Compounded tirzepatide injection. A licensed clinician decides. $249 every 4 weeks. Shipping included. Prescription required.",
-        "lede": "A dual GIP and GLP-1 receptor agonist, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "A dual GIP and GLP-1 receptor agonist, prepared as an injection by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection, 5 dose levels", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$249", "unit": "/4 wks", "note": "$249 every 4 weeks. Cancel any time."},
@@ -43,7 +43,7 @@ PROGRAMS = [
         "what_h": "What tirzepatide is",
         "what": [
             "Tirzepatide is a peptide that acts on two receptors, GIP and GLP-1, both involved in blood sugar regulation and appetite signaling. It is given as a small injection under the skin.",
-            "The compounded version is prepared by a licensed 503A compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
+            "The compounded version is prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
         ],
         "facts": ["Dual GIP and GLP-1 receptor agonist", "Five dose levels, 8.5 mg to 44.5 mg per 4-week cycle", "Injection supplies and written instructions included", "Clinician review before every dose change", "Baseline labs included when your clinician orders them", "Optional nausea medication, if prescribed, paid for at your local pharmacy"],
         "journey": [
@@ -54,7 +54,7 @@ PROGRAMS = [
         ],
         "eligibility": "Adults 18 to 74 with a body mass index of 27 or above, or 25 or above with a related health condition. The clinician makes the final decision on every intake.",
         "faq": [
-            ("Is this the same as a brand-name medication?", "No. This is a compounded medication prepared by a licensed 503A pharmacy to your clinician's prescription. Compounded medications are not FDA approved. Your clinician will discuss what that means for you."),
+            ("Is this the same as a brand-name medication?", "No. This is a compounded medication prepared by a licensed pharmacy to your clinician's prescription. Compounded medications are not FDA approved. Your clinician will discuss what that means for you."),
             ("How is the dose decided?", "Your clinician sets your starting level and reviews a short update from you each month before any increase. There are five levels. You never move up without a review."),
             ("What does the price include?", "The medication, injection supplies, clinician reviews, baseline labs at a national laboratory when your clinician orders them, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
@@ -65,7 +65,7 @@ PROGRAMS = [
         "slug": "semaglutide", "name": "Semaglutide", "cat": "Weight", "image": "products/semaglutide.webp",
         "title": "Compounded Semaglutide, Online Visit",
         "meta": "Compounded semaglutide. A licensed clinician decides. Injection $209 every 4 weeks; oral $259 every 4 weeks. Prescription required.",
-        "lede": "A GLP-1 receptor agonist, prepared as an injection or an oral form by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "A GLP-1 receptor agonist, prepared as an injection or an oral form by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection or oral", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Injection, month to month", "price": "$209", "unit": "/4 wks", "note": "$209 every 4 weeks. Cancel any time."},
@@ -75,7 +75,7 @@ PROGRAMS = [
         "what_h": "What semaglutide is",
         "what": [
             "Semaglutide is a peptide that acts on the GLP-1 receptor, a pathway involved in blood sugar regulation and appetite signaling. It is given as a small injection under the skin, or taken by mouth daily in the oral form.",
-            "The compounded version is prepared by a licensed 503A compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
+            "The compounded version is prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
         ],
         "facts": ["GLP-1 receptor agonist", "Injection: five dose levels, 0.8 mg to 8.96 mg per 4 weeks", "Oral: 5 mg or 10 mg a day", "Clinician review before every dose change", "Baseline labs included when your clinician orders them", "Optional nausea medication, if prescribed, paid for at your local pharmacy"],
         "forms": [("Injection", "products/semaglutide.webp", "A small self-injection under the skin. Supplies included. $209 every 4 weeks."),
@@ -88,7 +88,7 @@ PROGRAMS = [
         ],
         "eligibility": "Adults 18 to 74 with a body mass index of 27 or above, or 25 or above with a related health condition. The clinician makes the final decision on every intake.",
         "faq": [
-            ("Is this the same as a brand-name medication?", "No. This is a compounded medication prepared by a licensed 503A pharmacy to your clinician's prescription. Compounded medications are not FDA approved. Your clinician will discuss what that means for you."),
+            ("Is this the same as a brand-name medication?", "No. This is a compounded medication prepared by a licensed pharmacy to your clinician's prescription. Compounded medications are not FDA approved. Your clinician will discuss what that means for you."),
             ("How is the dose decided?", "Your clinician sets your starting level and reviews a short update from you each month before any increase. The injection has five levels and the oral form two daily doses. You never move up without a review."),
             ("What does the price include?", "The medication, any supplies your form needs, clinician reviews, baseline labs at a national laboratory when your clinician orders them, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
@@ -108,7 +108,7 @@ PROGRAMS = [
         "what_h": "What the microdosing program is",
         "what": [
             "The program uses a GLP-1 medication at a lower dose than the standard weight programs, combined in one preparation with ingredients such as NAD+, B12, L-carnitine, inositol, methionine, choline, magnesium or L-theanine. There are seven formulations, in oral or injectable form, and your clinician picks the one that fits your intake.",
-            "Each preparation is compounded by a licensed 503A pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Ingredient availability can vary by state and pharmacy.",
+            "Each preparation is compounded by a licensed pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Ingredient availability can vary by state and pharmacy.",
         ],
         "facts": ["Low-dose GLP-1 plus vitamins or amino acids", "Seven formulations, oral or injection", "Clinician consults, unlimited, at no extra cost", "Async review on a 12-week cycle, video any time", "Supplies and written instructions included", "Patient support 24 hours a day"],
         "journey": [
@@ -130,7 +130,7 @@ PROGRAMS = [
         "slug": "nad", "name": "NAD+", "cat": "Vitality", "image": "products/nad.webp",
         "title": "NAD+ Online Visit: Injection, Nasal, Oral",
         "meta": "NAD+ injection, nasal spray or oral dropper. A licensed clinician decides. $229 every 4 weeks. Shipping included. Prescription required.",
-        "lede": "Nicotinamide adenine dinucleotide, a coenzyme found in every cell, prepared as an injection, nasal spray or oral dropper by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "Nicotinamide adenine dinucleotide, a coenzyme found in every cell, prepared as an injection, nasal spray or oral dropper by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection, nasal or oral", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$229", "unit": "/4 wks", "note": "$229 every 4 weeks. Cancel any time."},
@@ -138,7 +138,7 @@ PROGRAMS = [
         ],
         "what_h": "What NAD+ is",
         "what": [
-            "NAD+ is a coenzyme the body makes and uses in cellular energy metabolism. In this program it is prepared by a licensed 503A compounding pharmacy as an injection, a nasal spray or an oral dropper, at a dose your clinician sets.",
+            "NAD+ is a coenzyme the body makes and uses in cellular energy metabolism. In this program it is prepared by a licensed compounding pharmacy as an injection, a nasal spray or an oral dropper, at a dose your clinician sets.",
             "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether NAD+ is appropriate for you is the clinician's decision.",
         ],
         "facts": ["Injection, nasal spray or oral dropper", "50 mg to 200 mg per dose, set by your clinician", "Supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
@@ -164,7 +164,7 @@ PROGRAMS = [
         "slug": "glutathione", "name": "Glutathione", "cat": "Vitality", "image": "products/glutathione.webp",
         "title": "Compounded Glutathione, Online Visit",
         "meta": "Glutathione injection, a peptide of three amino acids. A licensed clinician decides. $145 every 4 weeks. Shipping included. Prescription required.",
-        "lede": "Glutathione, a peptide made of three amino acids, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "Glutathione, a peptide made of three amino acids, prepared as an injection by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
@@ -172,10 +172,10 @@ PROGRAMS = [
         ],
         "what_h": "What glutathione is",
         "what": [
-            "Glutathione is a peptide made of three amino acids: glutamate, cysteine and glycine. The body makes it and uses it as an antioxidant inside cells. In this program it comes as an injection. Your clinician sets the dose, and a licensed 503A compounding pharmacy prepares it to that prescription.",
+            "Glutathione is a peptide made of three amino acids: glutamate, cysteine and glycine. The body makes it and uses it as an antioxidant inside cells. In this program it comes as an injection. Your clinician sets the dose, and a licensed compounding pharmacy prepares it to that prescription.",
             "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether glutathione is appropriate for you is the clinician's decision.",
         ],
-        "facts": ["A peptide of three amino acids", "Injection, with the dose set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request", "Patient support 24 hours a day"],
+        "facts": ["A peptide of three amino acids", "Injection, with the dose set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
         "journey": [
             ("Online intake", "You answer questions about your health, history and goals. A licensed clinician in your state reviews it, usually without a live appointment. A video visit is available on request and required for the first prescription in a few states."),
             ("First prescription", "If appropriate, the clinician prescribes a 4-week supply."),
@@ -184,7 +184,7 @@ PROGRAMS = [
         ],
         "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
         "faq": [
-            ("What form does it come in?", "An injection. Your clinician sets the dose from your intake, and the licensed 503A pharmacy prepares it to that prescription. Your written instructions cover how to use it."),
+            ("What form does it come in?", "An injection. Your clinician sets the dose from your intake, and the licensed pharmacy prepares it to that prescription. Your written instructions cover how to use it."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
@@ -195,7 +195,7 @@ PROGRAMS = [
         "slug": "sermorelin", "name": "Sermorelin", "cat": "Hormone support", "image": "products/sermorelin.webp",
         "title": "Compounded Sermorelin, Online Visit",
         "meta": "Compounded sermorelin injection. A licensed clinician decides. $229 every 4 weeks. Shipping included. Prescription required.",
-        "lede": "A growth hormone-releasing hormone analog, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "A growth hormone-releasing hormone analog, prepared as an injection by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$229", "unit": "/4 wks", "note": "$229 every 4 weeks. Cancel any time."},
@@ -204,7 +204,7 @@ PROGRAMS = [
         "what_h": "What sermorelin is",
         "what": [
             "Sermorelin is a peptide analog of growth hormone-releasing hormone, the signal the body uses to prompt its own growth hormone release. It is given as a small injection under the skin at a dose your clinician sets.",
-            "The compounded version is prepared by a licensed 503A compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
+            "The compounded version is prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
         ],
         "facts": ["Growth hormone-releasing hormone analog", "500 to 600 mcg per dose, set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
         "journey": [
@@ -385,7 +385,7 @@ def tile_img(rel, prefix, sizes=TILE_SIZES):
             f'sizes="{sizes}" width="600" height="800"')
 
 
-PRODUCT_NOTE = "Product images are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy and may look different."
+PRODUCT_NOTE = "Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different."
 
 
 def art_photo(rel, alt, prefix="", eager=False, note=""):
@@ -493,7 +493,7 @@ GLYPH = """<svg class="node-glyph" style="width:150px;height:150px" viewBox="0 0
 TRUST = """    <div class="trust-bar">
       <div class="container trust-items">
         <span>Licensed clinicians in all 50 states</span>
-        <span>503A compounding pharmacies</span>
+        <span>Licensed compounding pharmacies</span>
         <span>Secure intake on our partner's platform</span>
         <span>Shipping included, no hidden fees</span>
       </div>
@@ -776,7 +776,7 @@ def page(p):
           </div>
           <div class="prog-side">
             <div class="tcard prog-media"><div class="tcard-media">{media}</div></div>
-            <p class="img-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy and may look different.</p>
+            <p class="img-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
             <div class="price-box" id="priceBox">
               <div class="pb-head">{pb_thumb(p)}<div class="pb-price">
               <div class="price-top">
@@ -809,7 +809,7 @@ def page(p):
         <div class="blk-card blk-card-jade prog-who">
           <h2>Who this program is for</h2>
           <p>{p["eligibility"]}</p>
-          <p>Every program is prescription only. Velacore coordinates access and education; the licensed clinician decides; the 503A pharmacy fills.</p>
+          <p>Every program is prescription only. Velacore coordinates access and education; the licensed clinician decides; a licensed pharmacy fills.</p>
           {start_button(p, "btn btn-primary")}
         </div>
       </div>
@@ -850,7 +850,7 @@ def page(p):
           <ul class="cta-points">
             <li><span class="dot"></span> A licensed clinician makes the prescribing decision</li>
             <li><span class="dot"></span> Refunded in full if not prescribed</li>
-            <li><span class="dot"></span> Filled by a licensed 503A pharmacy, shipping included</li>
+            <li><span class="dot"></span> Filled by a licensed pharmacy, shipping included</li>
             <li><span class="dot"></span> Cancel any time through patient support</li>
           </ul>
         </div>
@@ -864,7 +864,7 @@ def page(p):
 
     <section class="please-note">
       <div class="container">
-        <p><b>Please note:</b> Velacore Health is a telehealth platform. We do not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. Our platform coordinates access to licensed clinicians and 503A compounding pharmacies. All medical decisions are made solely by the independent clinician. All medications are prescription only and require a valid prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.</p>
+        <p><b>Please note:</b> Velacore Health is a telehealth platform. We do not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. Our platform coordinates access to licensed clinicians and compounding pharmacies. All medical decisions are made solely by the independent clinician. All medications are prescription only and require a valid prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.</p>
       </div>
     </section>
   </main>
@@ -873,7 +873,7 @@ def page(p):
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="../index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
-        <p>A telehealth platform coordinating access to licensed clinicians and 503A compounding pharmacies.</p>
+        <p>A telehealth platform coordinating access to licensed clinicians and compounding pharmacies.</p>
       </div>
       <nav class="footer-col" aria-label="Programs"><h4>Programs</h4>
         {"".join(f'<a href="{q["slug"]}.html">{q["name"]}</a>' for q in PROGRAMS)}</nav>
@@ -884,7 +884,7 @@ def page(p):
     </div>
     <div class="container footer-legal">
       <p class="states-served">Velacore Health telehealth services are available in all 50 US states and the District of Columbia. Every prescription requires review by a clinician licensed for your state. Prescription required.</p>
-      <p class="disclaimer"><b>Important:</b> Velacore Health does not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. The platform coordinates access to licensed clinicians and 503A compounding pharmacies; all medical decisions are made solely by the independent clinician. All medications are prescription only. Compounded medications are not FDA approved. Content on this site is for general informational purposes only and is not medical advice. Always consult a qualified healthcare provider.</p>
+      <p class="disclaimer"><b>Important:</b> Velacore Health does not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. The platform coordinates access to licensed clinicians and compounding pharmacies; all medical decisions are made solely by the independent clinician. All medications are prescription only. Compounded medications are not FDA approved. Content on this site is for general informational purposes only and is not medical advice. Always consult a qualified healthcare provider.</p>
       <div class="footer-bottom"><p>© <span id="year"></span> Velacore Health · First Venture Group LLC. All rights reserved.</p>
       <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../telehealth-consent.html">Telehealth consent</a><a href="../refund-policy.html">Refund policy</a></nav></div>
     </div>
@@ -907,7 +907,7 @@ START = {
     "steps": [
         "You fill in a secure online intake. It takes a few minutes.",
         "A licensed clinician in your state reviews it and decides whether {Program} is appropriate for you. In a few states the first review is a live video visit.",
-        "If you are prescribed, a licensed 503A pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
+        "If you are prescribed, a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
     ],
     "handoff": "The next page is our telehealth services partner's secure site, so you will see their name there instead of ours. You choose your plan there, and you may be asked again for other choices you made here.",
     # Nov 20 2026: on a Start page with a plan picker. The partner's intake link cannot carry a choice, so this says
@@ -996,12 +996,12 @@ def start_page(p, choice=None):
         {pending}
         <p class="price-fine">{DISCLAIMER}</p>
       </div>
-      <div class="sp-side"><div class="sp-media" aria-hidden="true">{media}</div><p class="img-note">Illustrative image. Your medication is prepared and labeled by a licensed 503A pharmacy and may look different.</p></div>
+      <div class="sp-side"><div class="sp-media" aria-hidden="true">{media}</div><p class="img-note">Illustrative image. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>
     </div>
   </main>
   <footer class="site-footer sp-footer">
     <div class="container footer-legal">
-      <p class="disclaimer"><b>Important:</b> Velacore Health does not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. The platform coordinates access to licensed clinicians and 503A compounding pharmacies; all medical decisions are made solely by the independent clinician. All medications are prescription only. Compounded medications are not FDA approved.</p>
+      <p class="disclaimer"><b>Important:</b> Velacore Health does not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. The platform coordinates access to licensed clinicians and compounding pharmacies; all medical decisions are made solely by the independent clinician. All medications are prescription only. Compounded medications are not FDA approved.</p>
       <div class="footer-bottom"><p>© <span id="year"></span> Velacore Health, First Venture Group LLC.</p>
       <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../telehealth-consent.html">Telehealth consent</a><a href="../refund-policy.html">Refund policy</a></nav></div>
     </div>

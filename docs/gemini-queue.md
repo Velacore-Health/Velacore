@@ -1,5 +1,7 @@
 # Image and video queue, Nov 16 2026
 
+Nov 30 2026: the label no longer carries 503A COMPOUNDING PHARMACY. Every prompt below that names 503A is history; new label prompts come from docs/image-brief.md and the label artwork in brand/label/.
+
 The running list of what still has to be made or changed, in the order we will do it. Dourado runs Gemini; Vale picks up each download from the Downloads folder, checks it and files it. One item at a time. Tick an item off here when it passes.
 
 Gemini video and image credits reset at 9:21 PM on Nov 16. Video gave two clips per window last time, so the two clips go first.

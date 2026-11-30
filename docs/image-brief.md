@@ -4,7 +4,7 @@ Written Nov 6 2026. One prompt per program, all in the same motif as the site so
 
 ## The motif, in one paragraph
 
-White pharmacy label on clear glass, one colored cap per program, soft studio light, a pale mint backdrop. No people, no hands, no marble, no plants, no text other than the label. The label carries the jade helix mark small at the top, then reads exactly: VELACORE HEALTH on the first line, the program name on the second, and under it in small type: FOR PRESCRIPTION USE ONLY, PRESCRIPTION COMPOUNDED, 503A COMPOUNDING PHARMACY, Rx ONLY. Nothing else on the label. No "FDA approved", no benefit words, no stars, no badges.
+White pharmacy label on clear glass, one colored cap per program, soft studio light, a pale mint backdrop. No people, no hands, no marble, no plants, no text other than the label. The label carries the jade helix mark small at the top, then reads exactly: VELACORE HEALTH on the first line, the program name on the second, and under it in small type: FOR PRESCRIPTION USE ONLY, PRESCRIPTION COMPOUNDED, Rx ONLY. Nothing else on the label. No "FDA approved", no benefit words, no stars, no badges.
 
 Cap colors, the same ones the site uses for each program's stripe:
 - Tirzepatide: royal blue, hex 3E5FC0
@@ -29,19 +29,19 @@ Product photograph for a telehealth pharmacy brand. A single clear glass medical
 ## Product lines, paste one after the style block
 
 Tirzepatide, file `tirzepatide.png`
-A 10 ml multi-dose injection vial with a royal blue flip-off cap, hex 3E5FC0, and silver crimp. Label text must read exactly: VELACORE HEALTH / TIRZEPATIDE / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / 503A COMPOUNDING PHARMACY / Rx ONLY.
+A 10 ml multi-dose injection vial with a royal blue flip-off cap, hex 3E5FC0, and silver crimp. Label text must read exactly: VELACORE HEALTH / TIRZEPATIDE / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / Rx ONLY.
 
 Semaglutide, file `semaglutide.png`
-A 10 ml multi-dose injection vial with a violet flip-off cap, hex 8A6BC9, and silver crimp. Label text must read exactly: VELACORE HEALTH / SEMAGLUTIDE / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / 503A COMPOUNDING PHARMACY / Rx ONLY.
+A 10 ml multi-dose injection vial with a violet flip-off cap, hex 8A6BC9, and silver crimp. Label text must read exactly: VELACORE HEALTH / SEMAGLUTIDE / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / Rx ONLY.
 
 Microdosing GLP-1, file `microdosing.png`
-A small amber-tinted glass dropper bottle with a jade green cap, hex 0C8F72, standing beside a small 5 ml injection vial with the same jade cap, the two touching, bottle slightly in front. Label text on both must read exactly: VELACORE HEALTH / MICRODOSING GLP-1 / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / 503A COMPOUNDING PHARMACY / Rx ONLY.
+A small amber-tinted glass dropper bottle with a jade green cap, hex 0C8F72, standing beside a small 5 ml injection vial with the same jade cap, the two touching, bottle slightly in front. Label text on both must read exactly: VELACORE HEALTH / MICRODOSING GLP-1 / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / Rx ONLY.
 
 NAD+, file `nad.png`
-A 5 ml injection vial with a violet flip-off cap, hex 8A6BC9, centered, with a slim white nasal spray bottle with a violet cap standing just behind it to the right, slightly out of focus. Label text on the vial must read exactly: VELACORE HEALTH / NAD+ / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / 503A COMPOUNDING PHARMACY / Rx ONLY.
+A 5 ml injection vial with a violet flip-off cap, hex 8A6BC9, centered, with a slim white nasal spray bottle with a violet cap standing just behind it to the right, slightly out of focus. Label text on the vial must read exactly: VELACORE HEALTH / NAD+ / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / Rx ONLY.
 
 Sermorelin, file `sermorelin.png`
-A 5 ml injection vial with a violet flip-off cap, hex 8A6BC9, and silver crimp. Label text must read exactly: VELACORE HEALTH / SERMORELIN / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / 503A COMPOUNDING PHARMACY / Rx ONLY.
+A 5 ml injection vial with a violet flip-off cap, hex 8A6BC9, and silver crimp. Label text must read exactly: VELACORE HEALTH / SERMORELIN / FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / Rx ONLY.
 
 ## Optional, for later
 

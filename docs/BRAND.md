@@ -101,7 +101,7 @@ Both web fonts load from Google Fonts. Desktop files for Canva or print: downloa
 
 ## 4. Voice
 
-Plain, calm, specific. Velacore coordinates; the licensed clinician decides; the 503A pharmacy fills, always in that order. No outcome promises, no weight numbers, no brand-name drug comparisons, no coaching language, no "FDA approved" near a compounded medication. Sentence case. No em dashes, no parentheses, no emojis, no exclamation marks. Full rules live in `COMPLIANCE.md` and in the `vc-copy` agent.
+Plain, calm, specific. Velacore coordinates; the licensed clinician decides; a licensed pharmacy fills, always in that order. Never write 503A: OpenLoop would not confirm it in writing and advised Nov 30 2026 that LegitScript flags the claim. No outcome promises, no weight numbers, no brand-name drug comparisons, no coaching language, no "FDA approved" near a compounded medication. Sentence case. No em dashes, no parentheses, no emojis, no exclamation marks. Full rules live in `COMPLIANCE.md` and in the `vc-copy` agent.
 
 ## 5. Images
 
@@ -129,7 +129,7 @@ Top panel, pine, the upper 44 percent: the designer's full logo, mark above the 
 A fine line in the program color under the panel
 The program name in the label serif as printed, pine, title case, as large as fits. The label artwork keeps its own serif; the site font change of Nov 17 2026 does not reach the label.
 A short dash in the program color
-Small, pine, wide spaced capitals: FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED / 503A COMPOUNDING PHARMACY
+Small, pine, wide spaced capitals: FOR PRESCRIPTION USE ONLY / PRESCRIPTION COMPOUNDED. The 503A line was removed Nov 30 2026, since OpenLoop would not confirm 503A in writing
 Rx ONLY in a thin pine outlined pill
 
 The approved artwork is `brand/label/label-<program>.png`, made by `brand/label/make_labels.py`. Image prompts attach it so the label text comes out exact. Never let an image tool write its own label: on Nov 11 2026 Gemini replaced a label with research-use wording, which is never acceptable on a Velacore vial.

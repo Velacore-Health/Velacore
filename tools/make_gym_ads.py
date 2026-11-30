@@ -29,7 +29,7 @@ FINE_NO_PHOTO = ("Prescription required. For adults 18 and over. An independent 
                  "appropriate for you. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.")
 FINE = ("Prescription required. For adults 18 and over. An independent licensed clinician decides whether a program is "
         "appropriate for you. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or "
-        "efficacy. Product images are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy "
+        "efficacy. Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy "
         "and may look different.")
 
 # Nov 30 2026, fourth set. Dourado rejected the service jokes and the dark green. vc-reviewer blocked his GPS idea, and any

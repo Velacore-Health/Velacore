@@ -12,7 +12,7 @@ ARTICLES = [
         "h1": "What is a 503A compounding pharmacy, and how is it different from 503B?",
         "topic": "Pharmacy",
         "published": "2026-11-13",
-        "reviewed": "2026-11-20",
+        "reviewed": "2026-11-30",
         "answer": "A 503A compounding pharmacy is a state-licensed pharmacy that prepares a medication for one named patient after it receives a valid prescription for that patient. A 503B outsourcing facility is a different category that registers with the FDA and follows manufacturing rules. The two are named after sections 503A and 503B of the Federal Food, Drug, and Cosmetic Act.",
         "sections": [
             ("What 503A means", [
@@ -23,8 +23,7 @@ ARTICLES = [
             ("What patient-specific prescription means", [
                 "The central condition of 503A is the prescription. The FDA states that drugs under this section must be compounded based on the receipt of valid patient-specific prescriptions.",
                 "In plain terms, the pharmacy prepares the medication for one named person, after a licensed prescriber has written a prescription for that person. A 503A pharmacy does not make a batch for general sale and then look for buyers.",
-                "This is why the order of events matters. The clinician reviews the patient and decides first. The pharmacy fills second.",
-            ]),
+                           ]),
             ("What a 503B outsourcing facility is", [
                 "Section 503B was added in 2013 by the Drug Quality and Security Act. It created a voluntary category of compounder called an outsourcing facility.",
                 "The law defines an outsourcing facility as a facility at one geographic location or address that is engaged in the compounding of sterile drugs and has chosen to register with the FDA.",
@@ -42,8 +41,8 @@ ARTICLES = [
                 "Outsourcing facilities registered under 503B are overseen primarily by the FDA, which inspects them on a risk-based schedule.",
                 "So the short answer to who regulates a 503A pharmacy is the state first, with the FDA in a supporting role. For a 503B outsourcing facility, it is the FDA first.",
             ]),
-            ("Where a 503A pharmacy fits at Velacore", [
-                "Velacore Health is a telehealth platform. Velacore coordinates access and education, the independent licensed clinician makes the prescribing decision, and a licensed 503A compounding pharmacy fills the prescription.",
+            ("Where the pharmacy fits at Velacore", [
+                "Velacore Health is a telehealth platform. Velacore coordinates access and education, the independent licensed clinician makes the prescribing decision, and a licensed compounding pharmacy fills the prescription.",
                 "Every program is prescription only. You complete an online intake, a clinician licensed in your state reviews it, and medication is prepared only if that clinician prescribes. If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
                 'The steps are set out on the <a href="../how-it-works.html">how it works page</a>.',
             ]),
@@ -52,7 +51,7 @@ ARTICLES = [
             ("Is a 503A pharmacy regulated by the FDA?", "Mostly by its state. State boards of pharmacy have primary responsibility for day-to-day oversight, and the FDA carries out surveillance and for-cause inspections."),
             ("Does a 503A pharmacy need a prescription for each patient?", "Yes. Drugs under section 503A must be compounded based on a valid patient-specific prescription."),
             ("Are medications from a 503B facility FDA approved?", "No. The FDA states that compounded drugs are not FDA approved, and that covers both categories."),
-            ("Which type of pharmacy fills Velacore prescriptions?", "Prescriptions written by the independent clinicians are filled by licensed 503A compounding pharmacies. Every program is prescription only."),
+            ("Who fills Velacore prescriptions?", "Prescriptions written by the independent clinicians are filled by licensed compounding pharmacies. Every program is prescription only."),
         ],
         "program": None,
         "sources": [
@@ -94,7 +93,7 @@ ARTICLES = [
                 "- In our programs both come as an injection under the skin, and Semaglutide also has an oral form. The clinician writes the schedule on your prescription.\n"
                 "- Both are prescription only.\n"
                 "- In our programs, the program price for both includes shipping, clinician reviews and baseline labs at a national laboratory when the clinician orders them.",
-                "The compounded versions in our programs are prepared by a licensed 503A compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
+                "The compounded versions in our programs are prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
             ]),
             ("What this article does not compare", [
                 "This article covers mechanism only. It does not say which medication is better, and it does not compare how people respond to them. Acting on two receptors is a description of how a medication works. It is not a statement that one is stronger or more suitable than the other.",
@@ -144,7 +143,7 @@ ARTICLES = [
             ]),
             ("How our program describes it", [
                 'The <a href="../programs/microdosing.html">Microdosing GLP-1 program</a> uses a GLP-1 medication at a lower dose than the standard weight programs. It is combined in one preparation with ingredients such as NAD+, B12, L-carnitine, inositol, methionine, choline, magnesium or L-theanine.',
-                "There are seven formulations, in oral or injectable form. Your clinician picks the one that fits your intake. Each preparation is compounded by a licensed 503A pharmacy to your clinician's prescription, and ingredient availability can vary by state and pharmacy.",
+                "There are seven formulations, in oral or injectable form. Your clinician picks the one that fits your intake. Each preparation is compounded by a licensed pharmacy to your clinician's prescription, and ingredient availability can vary by state and pharmacy.",
             ]),
             ("How a microdose program differs from a standard dose program", [
                 "On our site, the differences are these.",
@@ -182,7 +181,7 @@ ARTICLES = [
         "slug": "how-to-get-a-glp-1-prescription-online",
         "hero": ("lifestyle/learn-glp1-online", "Hands holding a phone over a kitchen table"),
         "title": "How to Get a GLP-1 Prescription Online",
-        "meta": "The steps: an online intake, review by a licensed clinician, a video visit in some states, then a 503A pharmacy fills. A prescription is not guaranteed.",
+        "meta": "The steps: an online intake, review by a licensed clinician, a video visit in some states, then a pharmacy fills. A prescription is not guaranteed.",
         "h1": "How getting a GLP-1 prescription online works",
         "topic": "Telehealth",
         "published": "2026-11-13",
@@ -206,7 +205,7 @@ ARTICLES = [
                 "Everywhere else, a video visit is optional. You can ask patient support for one at any time.",
             ]),
             ("A pharmacy fills the prescription", [
-                "If the clinician prescribes, a licensed 503A compounding pharmacy prepares your medication and ships it to your door. Shipping is included, and ongoing plans ship every four weeks.",
+                "If the clinician prescribes, a licensed compounding pharmacy prepares your medication and ships it to your door. Shipping is included, and ongoing plans ship every four weeks.",
                 "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
                 "Labs are not required before your first prescription. The clinician orders them only if they decide labs are needed. For the semaglutide and tirzepatide programs, baseline labs the clinician orders are done through a national laboratory at no cost to you, and the clinician reviews the results at your next check-in.",
                 "After that, the clinician reviews your progress each month until your dose is steady, then quarterly.",

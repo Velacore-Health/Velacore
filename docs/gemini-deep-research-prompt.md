@@ -4,7 +4,7 @@ Paste everything between the two lines into Gemini with Deep Research switched o
 
 ----------------------------------------------------------------------
 
-I run a telehealth brand called Velacore Health. Independent licensed clinicians prescribe and 503A compounding pharmacies fill compounded prescription medications: tirzepatide, semaglutide, a low-dose GLP-1 program, NAD+ and sermorelin. I am designing the product images for my website: vials, dropper bottles and nasal sprays with a Velacore Health label, photographed in a clean studio style. The first images I generated look generic. I need them to look official, premium and trustworthy to a first-time customer, the way a real pharmacy product does.
+I run a telehealth brand called Velacore Health. Independent licensed clinicians prescribe and licensed compounding pharmacies fill compounded prescription medications: tirzepatide, semaglutide, a low-dose GLP-1 program, NAD+ and sermorelin. I am designing the product images for my website: vials, dropper bottles and nasal sprays with a Velacore Health label, photographed in a clean studio style. The first images I generated look generic. I need them to look official, premium and trustworthy to a first-time customer, the way a real pharmacy product does.
 
 Research and report on these questions, with sources:
 

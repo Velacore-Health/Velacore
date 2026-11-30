@@ -10,9 +10,9 @@ PAGES = [
     {
         "slug": "how-it-works",
         "title": "How It Works: Intake, Review, Pharmacy",
-        "meta": "You answer questions online, a licensed clinician decides whether to prescribe, and a 503A pharmacy fills and ships the order. Prescription required.",
+        "meta": "You answer questions online, a licensed clinician decides whether to prescribe, and a licensed pharmacy fills and ships the order. Prescription required.",
         "h1": "How Velacore works",
-        "lede": "Velacore coordinates. An independent licensed clinician decides. A licensed 503A compounding pharmacy fills. This page sets out each step in order. Prescription required.",
+        "lede": "Velacore coordinates. An independent licensed clinician decides. A licensed compounding pharmacy fills. This page sets out each step in order. Prescription required.",
         # The visual layout, added Nov 16 2026 on Dourado's note that the page read like a worksheet.
         # Short lines only. Every fact here is already in the sections below, which fold under each step by heading.
         "flow": {
@@ -30,7 +30,7 @@ PAGES = [
                  "more": "Clinician review"},
                 {"word": "Delivery", "short": "A pharmacy ships it", "title": "A pharmacy prepares and ships it",
                  "img": "step-delivery", "w": 1600, "h": 1194, "alt": "A dog sniffing a plain shipping box on the front step",
-                 "line": "If you are prescribed, a licensed 503A compounding pharmacy prepares your medication and ships it to you.",
+                 "line": "If you are prescribed, a licensed compounding pharmacy prepares your medication and ships it to you.",
                  "facts": ["Ongoing plans ship every four weeks", "Baseline labs at a national laboratory, at no cost to you when the clinician orders them, on the Semaglutide and Tirzepatide programs"],
                  "note": "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
                  "more": "Pharmacy fulfillment"},
@@ -48,7 +48,7 @@ PAGES = [
             ("The steps at a glance", [
                 "1. <strong>Online intake.</strong> You pick a program and answer questions about your health, history and medications.\n"
                 "2. <strong>Clinician review.</strong> A physician or nurse practitioner licensed in your state reviews your intake and decides whether to prescribe.\n"
-                "3. <strong>Pharmacy fulfillment.</strong> If you are prescribed, a licensed 503A compounding pharmacy prepares your medication and ships it to you.\n"
+                "3. <strong>Pharmacy fulfillment.</strong> If you are prescribed, a licensed compounding pharmacy prepares your medication and ships it to you.\n"
                 "4. <strong>Ongoing reviews and support.</strong> The clinician reviews your intake updates on a set schedule, and patient support is available 24 hours a day, every day.",
                 "Every program is prescription only. Starting a visit is not a guarantee of treatment.",
             ]),
@@ -59,14 +59,14 @@ PAGES = [
             ]),
             ("Clinician review", [
                 "A physician or nurse practitioner licensed in your state reviews your intake. The clinician decides whether to prescribe, based solely on clinical judgment. Velacore has no say in that decision.",
-                "Most reviews happen without a live appointment. A video visit is required for the first prescription in Arkansas, the District of Columbia, Delaware, Kansas, Mississippi, New Mexico, Rhode Island and West Virginia. Everywhere else a video visit is optional, and you can ask patient support for one at any time.",
+                "Most reviews happen without a live appointment. A video visit is required for the first prescription in Arkansas, the District of Columbia, Delaware, Kansas, Mississippi, New Mexico, Rhode Island and West Virginia. Everywhere else a video visit is optional, and you can ask patient support for one at any time, at no extra cost.",
                 'Clinician hours are 7am to 7pm Central Time, Monday to Friday, not including holidays. More about who the clinicians are and how they are credentialed is on the <a href="clinicians.html">clinicians page</a>.',
             ]),
             ("Pharmacy fulfillment", [
-                "If the clinician prescribes, a licensed 503A compounding pharmacy prepares your medication to that prescription and ships it to you. Ongoing plans ship every four weeks.",
+                "If the clinician prescribes, a licensed compounding pharmacy prepares your medication to that prescription and ships it to you. Ongoing plans ship every four weeks.",
                 "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
                 "For the Semaglutide, Tirzepatide and Microdosing GLP-1 programs, labs are not required before your first prescription. The clinician orders them only if they decide labs are needed. For the Semaglutide and Tirzepatide programs, baseline labs the clinician orders are done at a national laboratory at no cost to you. For other programs the clinician will tell you if labs are recommended.",
-                'A 503A pharmacy prepares medication for one named patient from a valid prescription. Our article on <a href="learn/what-is-a-503a-compounding-pharmacy.html">what a 503A compounding pharmacy is</a> explains the term.',
+                'A compounding pharmacy prepares a medication to a valid prescription. Our article on <a href="learn/what-is-a-503a-compounding-pharmacy.html">503A and 503B compounding pharmacies</a> explains the two types.',
             ]),
             ("Ongoing reviews and support", [
                 "A prescription is not a one-time event. The clinician reviews your intake updates on a schedule that depends on the program.",
@@ -160,7 +160,7 @@ PAGES = [
                 "- New Mexico\n"
                 "- Rhode Island\n"
                 "- West Virginia",
-                "Everywhere else a video visit is optional. You can ask patient support for one at any time.",
+                "Everywhere else a video visit is optional. You can ask patient support for one at any time, at no extra cost.",
             ]),
             ("What a clinician can decide", [
                 "- Whether to prescribe at all. A prescription is not guaranteed.\n"
@@ -174,7 +174,7 @@ PAGES = [
         ],
         "faq": [
             ("Are the clinicians employed by Velacore?", "No. They are independent providers engaged through our telehealth services partner. Velacore does not direct their decisions."),
-            ("Can I ask for a video visit even if my state does not require one?", "Yes. You can ask patient support for a video visit at any time."),
+            ("Can I ask for a video visit even if my state does not require one?", "Yes. You can ask patient support for a video visit at any time, at no extra cost."),
             ("Can the clinician decide on a different program from the one I picked?", "Yes. You choose the program you want to start with, and the clinician decides which program, if any, is appropriate. If the clinician does not prescribe, your program payment is refunded in full."),
             ("When are clinicians available?", "Clinician hours are 7am to 7pm Central Time, Monday to Friday, not including holidays. Patient support is available 24 hours a day, every day."),
         ],
@@ -191,7 +191,7 @@ PAGES = [
                 "The program price covers the parts of the service that would otherwise be billed one by one.",
                 "- The medication, if the clinician prescribes it.\n"
                 "- The clinician's review of your intake and of each intake update after that.\n"
-                "- A video visit on request, through patient support.\n"
+                "- A video visit on request, through patient support, at no extra cost.\n"
                 "- Patient support 24 hours a day, every day.\n"
                 "- For the Semaglutide and Tirzepatide programs, baseline labs at a national laboratory when the clinician orders them.",
                 "There is no separate consultation fee and no separate physician fee. Each program page lists exactly what its price includes.",
@@ -233,9 +233,9 @@ PAGES = [
     {
         "slug": "about",
         "title": "About Our Telehealth Platform",
-        "meta": "Velacore Health is a telehealth platform operated by First Venture Group LLC. Independent clinicians decide. 503A pharmacies fill. Prescription required.",
+        "meta": "A telehealth platform run by First Venture Group LLC. Independent clinicians decide. Licensed pharmacies fill. Prescription required.",
         "h1": "About Velacore Health",
-        "lede": "Velacore Health is a telehealth coordination platform. We connect adults in the United States with independent licensed clinicians and licensed 503A compounding pharmacies.",
+        "lede": "Velacore Health is a telehealth coordination platform. We connect adults in the United States with independent licensed clinicians and compounding pharmacies.",
         "hero": ("lifestyle/about-hero", "A woman on a sofa reading her phone, a dog asleep beside her"),
         "photos": {"How it works": ("lifestyle/pharmacy-lab", "A pharmacist in a clean room weighing powder on a balance")},
         "sections": [
@@ -246,7 +246,7 @@ PAGES = [
                 "Three parties, three jobs.",
                 "1. <strong>Velacore coordinates.</strong> We run this website, explain the programs and their prices, and point you to the secure intake.\n"
                 "2. <strong>An independent clinician decides.</strong> A physician or nurse practitioner licensed in your state reviews your intake and decides whether a prescription is appropriate. That decision is theirs alone.\n"
-                "3. <strong>A 503A pharmacy fills.</strong> If you are prescribed, a licensed 503A compounding pharmacy prepares your medication and ships it to you.",
+                "3. <strong>A licensed pharmacy fills.</strong> If you are prescribed, a licensed compounding pharmacy prepares your medication and ships it to you.",
                 'The intake, the clinician review, billing and patient support are run by our telehealth services partner on its own secure pages. Each step is set out on the <a href="how-it-works.html">how it works page</a>.',
             ]),
             ("What we offer access to", [
@@ -278,7 +278,7 @@ PAGES = [
             ]),
         ],
         "faq": [
-            ("Is Velacore Health a pharmacy?", "No. Velacore does not make, compound or ship medication. Prescriptions written by the independent clinicians are filled by licensed 503A compounding pharmacies."),
+            ("Is Velacore Health a pharmacy?", "No. Velacore does not make, compound or ship medication. Prescriptions written by the independent clinicians are filled by licensed compounding pharmacies."),
             ("Is Velacore Health a medical practice?", "No. Velacore is a telehealth coordination platform. It does not practice medicine, and every medical decision is made solely by the independent clinician."),
             ("Who owns Velacore Health?", "Velacore Health is operated by First Venture Group LLC."),
         ],
@@ -288,7 +288,7 @@ PAGES = [
         "title": "Contact Us",
         "meta": "Email Velacore Health about programs, pricing and policies. Medical questions go to your clinician. In an emergency call 911. Prescription required.",
         "h1": "Contact us",
-        "lede": "Velacore Health coordinates access to licensed clinicians and 503A pharmacies. Here is who to reach for what.",
+        "lede": "Velacore Health coordinates access to licensed clinicians and compounding pharmacies. Here is who to reach for what.",
         "hero": ("lifestyle/support-phone", "A man reading a message on his phone in a bright kitchen"),
         "sections": [
             ("In an emergency", [
@@ -337,17 +337,17 @@ PAGES = [
             ]),
             ("A licensed clinician decides", [
                 "Velacore Health is a telehealth coordination platform. We are not a provider or a prescriber, and this website does not give medical advice.",
-                "An independent licensed clinician reviews your intake and decides whether to prescribe. If the clinician prescribes, a licensed 503A compounding pharmacy fills the prescription. Prescription required.",
+                "An independent licensed clinician reviews your intake and decides whether to prescribe. If the clinician prescribes, a licensed compounding pharmacy fills the prescription. Prescription required.",
                 "Using this site does not create a clinician and patient relationship with Velacore.",
             ]),
             ("What compounded means", [
-                "In our programs, a compounded medication is prepared by a licensed 503A pharmacy for one named patient, after a clinician writes a prescription for that patient.",
+                "In our programs, a compounded medication is prepared by a licensed compounding pharmacy to a clinician's prescription.",
                 "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
             ]),
             ("What we leave out on purpose", [
                 "- We make no promises about outcomes.\n"
                 "- We do not promise that you will be prescribed anything. The clinician decides.\n"
-                "- Product images are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy and may look different.",
+                "- Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.",
             ]),
             ("Updates and corrections", [
                 "We update a page when a price, a program detail or a fact changes, not on a calendar. Each education article shows the date its text was last updated.",

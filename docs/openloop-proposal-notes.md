@@ -121,11 +121,11 @@ Source: PDF "Velacore Q's" attached to Jordan Narlock's email of Nov 24 2026, 3:
 3. A prepaid plan renews by itself unless the patient switches before the renewal date. The site now says so.
 4. Refunds are only for medication not yet shipped. The site's cut-off changed from ordered to shipped. How a part-used prepaid plan is refunded was not answered beyond this.
 5. Refunds go to the original payment method; programs are not billed to insurance; medication cannot be returned once dispensed. Yes to all three, which the site already said.
-6. 503A: "No, our GLP-1 products do, but others may come from 503A." This reads as GLP-1 programs filled by 503A pharmacies and the others possibly not, but the wording contradicts itself. Not acted on; asked again in writing. Later on Nov 24 Dourado said it is going to be 503A, so the site keeps 503A everywhere. OpenLoop's own written words still say No, so the follow-up asks them to confirm 503A for all six programs in writing.
+6. 503A: "No, our GLP-1 products do, but others may come from 503A." This reads as GLP-1 programs filled by 503A pharmacies and the others possibly not, but the wording contradicts itself. Not acted on; asked again in writing. Later on Nov 24 Dourado said it is going to be 503A, so the site kept 503A everywhere. OpenLoop's own written words still say No, so the follow-up asks them to confirm 503A for all six programs in writing.
 7. Microdosing oral options are offered as in the proposal schedules. First supply not stated beyond answer 8.
 8. Every prescription ships one month at a time.
 9. Labs are not required before the first month and are ordered only when a provider decides they are needed. The site now says so.
-10. A video visit is requested through customer service, since care is async first. Cost for Semaglutide, Tirzepatide and Glutathione was not stated, so the site no longer says no extra cost for those three. Microdosing, NAD+ and Sermorelin keep it from the proposal.
+10. A video visit is requested through customer service, since care is async first. Cost for Semaglutide, Tirzepatide and Glutathione was not stated, so the site no longer said no extra cost for those three. Superseded Nov 30 2026: Jordan confirmed no fee, and the site says no extra cost on all six. Microdosing, NAD+ and Sermorelin keep it from the proposal.
 11. The patient pays for nausea medication, out of pocket or with HSA, FSA or insurance. The site now says the patient pays at the pharmacy.
 12. Injection supplies and written instructions come with every injectable program.
 13. Clinician days are Monday to Friday, 7am to 7pm Central. The site now says so.
@@ -166,7 +166,7 @@ Blanks Dourado fills: the LLC's business address, the effective date, the notice
 
 Jordan answered the three follow-ups from the Nov 24 reply, by email at 1:03 PM. He is leaving on paternity leave soon and wants to finish before a hand-off to another rep.
 
-1. 503A. Asked to confirm in writing that all six programs are filled by 503A pharmacies. Jordan did not confirm. He wrote that he would not make those claims on our website, because LegitScript will flag them, speaking from past experience. Read with the Nov 24 document, which answered No, there is no written basis for 503A on any program. The site, the product labels, COMPLIANCE.md, BRAND.md and the redline's new 15.10 all still say 503A; Dourado decides the change.
+1. 503A. Asked to confirm in writing that all six programs are filled by 503A pharmacies. Jordan did not confirm. He wrote that he would not make those claims on our website, because LegitScript will flag them, speaking from past experience. Read with the Nov 24 document, which answered No, there is no written basis for 503A on any program. Dourado, Nov 30 2026: "Yes, remove 503A". The site now says licensed compounding pharmacy; the product photos still show 503A on the label and must be redone before LegitScript or any ad. The redline's 15.10 is asked to read licensed compounding pharmacies in the Nov 30 reply.
 2. Video visits on Semaglutide, Tirzepatide and Glutathione. No fee. Sync visits are part of the membership and included as needed. All six programs now have video visits at no extra cost, in writing.
 3. Prepaid plan cancelled partway. Yes: the months not yet shipped are refunded at the plan's price per 4 weeks.
 

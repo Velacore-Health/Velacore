@@ -9,19 +9,19 @@ The launch steps are in docs/launch-sexual-health-hrt.md.
 LIVE = []
 
 # Template lines that state facts not yet confirmed for these categories, swapped on the program page and the Start page.
-# vc-reviewer Nov 18 2026: the 503A fill, shipping and the refund if not prescribed are unconfirmed for these categories.
+# vc-reviewer Nov 18 2026: the pharmacy fill, shipping and the refund if not prescribed are unconfirmed for these categories.
 # Remove a swap once OpenLoop confirms the template's own line in writing.
 SWAPS = [
-    ("Filled by a licensed 503A pharmacy, shipping included", "Filled by a licensed pharmacy"),
-    ("prepared and labeled by a licensed 503A pharmacy", "prepared and labeled by a licensed pharmacy"),
-    ("the licensed clinician decides; the 503A pharmacy fills.", "the licensed clinician decides; a licensed pharmacy fills."),
-    ("<span>503A compounding pharmacies</span>", "<span>Licensed pharmacies</span>"),
+    ("Filled by a licensed pharmacy, shipping included", "Filled by a licensed pharmacy"),
+    ("prepared and labeled by a licensed pharmacy", "prepared and labeled by a licensed pharmacy"),
+    ("the licensed clinician decides; a licensed pharmacy fills.", "the licensed clinician decides; a licensed pharmacy fills."),
+    ("<span>Licensed compounding pharmacies</span>", "<span>Licensed pharmacies</span>"),
     ("<span>Shipping included, no hidden fees</span>", "<span>Prescription only</span>"),
     ("<li><span class=\"dot\"></span> Refunded in full if not prescribed</li>", "<li><span class=\"dot\"></span> Refund terms to be confirmed by OpenLoop</li>"),
     # Start page
     ("Full refund if not prescribed. ", ""),
     (" Shipping included.</p>", "</p>"),
-    ("a licensed 503A pharmacy fills your order and ships it to you. If not, your payment is refunded in full.", "a licensed pharmacy fills your order and ships it to you."),
+    ("a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.", "a licensed pharmacy fills your order and ships it to you."),
 ]
 
 DRAFTS = [
@@ -120,8 +120,8 @@ DRAFTS = [
 
 # Nov 25 2026: B12 MIC, L-Carnitine and Lipo-C, and hair for men and for women, approved by Dourado from OpenLoop's
 # Service Agreement draft, which prices each in writing. Copy by vc-copy, checked by Vale. Vitality pages use the live
-# template lines, 503A and shipping included, as the live Glutathione page does. Hair keeps the refund line, which the
-# agreement's refund terms cover, and swaps out 503A and shipping until OpenLoop confirms them for hair.
+# template lines, licensed pharmacy and shipping included, as the live Glutathione page does. Hair keeps the refund line, which the
+# agreement's refund terms cover, and swaps out the pharmacy line and shipping until OpenLoop confirms them for hair.
 NEW_SAFETY = "Important safety information for every medication on this page will come from OpenLoop's clinical team, approved in writing, before the page goes live."
 
 NEW_DRAFTS = [
@@ -129,7 +129,7 @@ NEW_DRAFTS = [
         "slug": "b12", "name": "B12 MIC", "cat": "Vitality", "group": "Vitality", "image": "products/b12.webp",
         "title": "B12 MIC Injection, Online Visit",
         "meta": "B12 MIC injection, vitamin B12 with methionine, inositol and choline. A licensed clinician decides. $145 every 4 weeks. Prescription required.",
-        "lede": "Vitamin B12 combined with methionine, inositol and choline, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "Vitamin B12 combined with methionine, inositol and choline, prepared as an injection by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
@@ -137,7 +137,7 @@ NEW_DRAFTS = [
         ],
         "what_h": "What B12 MIC is",
         "what": [
-            "B12 MIC is one injection that combines vitamin B12 with methionine, inositol and choline. MIC stands for those three added ingredients. Your clinician sets the dose, and a licensed 503A compounding pharmacy prepares it to that prescription.",
+            "B12 MIC is one injection that combines vitamin B12 with methionine, inositol and choline. MIC stands for those three added ingredients. Your clinician sets the dose, and a licensed compounding pharmacy prepares it to that prescription.",
             "Velacore coordinates the visit, an independent licensed clinician decides whether to prescribe, and the pharmacy fills the prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether B12 MIC is appropriate for you is the clinician's decision.",
         ],
         "facts": ["Vitamin B12 with methionine, inositol and choline", "Injection, with the dose set by your clinician", "Injection supplies and written instructions included", "Clinician review before refills", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
@@ -149,7 +149,7 @@ NEW_DRAFTS = [
         ],
         "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
         "faq": [
-            ("What is in a B12 MIC injection?", "Vitamin B12 combined with methionine, inositol and choline, prepared as one injection by a licensed 503A compounding pharmacy. Your clinician sets the dose from your intake. Your written instructions cover how to use it."),
+            ("What is in a B12 MIC injection?", "Vitamin B12 combined with methionine, inositol and choline, prepared as one injection by a licensed compounding pharmacy. Your clinician sets the dose from your intake. Your written instructions cover how to use it."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
@@ -162,7 +162,7 @@ NEW_DRAFTS = [
             "Important safety information for B12 MIC, written or approved in writing by OpenLoop's clinical team.",
             "The B12 MIC ingredient list and strengths, in writing from OpenLoop. The agreement says only B12 MIC injection; the page uses the usual meaning, B12 with methionine, inositol and choline, which matches OpenLoop's own microdosing list but is not confirmed for this product. Cannot launch without it.",
             "The dose per injection and how often it is given. The agreement does not state it, so the page says only that the clinician sets the dose.",
-            "OpenLoop's written confirmation that a 503A pharmacy fills this program. The page says 503A on Dourado's decision of Nov 24 2026, as the live pages do.",
+            "The pharmacy that fills this program and its state licenses, in writing. The page says licensed compounding pharmacy, as the live pages do since Nov 30 2026, when OpenLoop advised against naming 503A.",
             "First prescription length. The agreement says 24 weeks, then a refill review at 24 weeks with 12-week refills; the Nov 2 proposal said 12-week prescriptions. The page follows the agreement.",
             "Clinician days. The agreement says every day, the live site says Monday to Friday from Jordan's Nov 24 answer. The page states hours only.",
             "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
@@ -173,7 +173,7 @@ NEW_DRAFTS = [
         "slug": "l-carnitine", "name": "L-Carnitine", "cat": "Vitality", "group": "Vitality", "image": "products/l-carnitine.webp",
         "title": "L-Carnitine Injection, Online Visit",
         "meta": "L-carnitine injection by online visit. A licensed clinician decides. $145 every 4 weeks. Injection supplies included. Prescription required.",
-        "lede": "L-carnitine, prepared as an injection by a licensed 503A compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
+        "lede": "L-carnitine, prepared as an injection by a licensed compounding pharmacy and prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
@@ -181,7 +181,7 @@ NEW_DRAFTS = [
         ],
         "what_h": "What L-carnitine is",
         "what": [
-            "L-carnitine is an amino acid derivative the body makes. Your clinician sets the dose, and a licensed 503A compounding pharmacy prepares it to that prescription.",
+            "L-carnitine is an amino acid derivative the body makes. Your clinician sets the dose, and a licensed compounding pharmacy prepares it to that prescription.",
             "Velacore coordinates the visit, an independent licensed clinician decides whether to prescribe, and the pharmacy fills the prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether L-carnitine is appropriate for you is the clinician's decision.",
         ],
         "facts": ["L-carnitine injection", "Dose set by your clinician", "Injection supplies and written instructions included", "Clinician review before refills", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
@@ -193,7 +193,7 @@ NEW_DRAFTS = [
         ],
         "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
         "faq": [
-            ("Who sets the dose?", "Your clinician sets the dose from your intake. The injection is prepared by a licensed 503A compounding pharmacy, and your written instructions cover how to use it."),
+            ("Who sets the dose?", "Your clinician sets the dose from your intake. The injection is prepared by a licensed compounding pharmacy, and your written instructions cover how to use it."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
@@ -206,7 +206,7 @@ NEW_DRAFTS = [
             "Important safety information for L-carnitine, written or approved in writing by OpenLoop's clinical team.",
             "Lipo-C, approved by Dourado Nov 25 2026, is held off this page. vc-reviewer ruled the name reads as fat loss, which COMPLIANCE.md bars on Vitality pages. It returns only once OpenLoop gives its ingredients in writing, described by those ingredients, and the attorney decides whether its name may appear at all.",
             "The dose per injection and how often it is given, The agreement does not state it.",
-            "OpenLoop's written confirmation that a 503A pharmacy fills this program. The page says 503A on Dourado's decision of Nov 24 2026, as the live pages do.",
+            "The pharmacy that fills this program and its state licenses, in writing. The page says licensed compounding pharmacy, as the live pages do since Nov 30 2026, when OpenLoop advised against naming 503A.",
             "First prescription length. The page follows the agreement, 24 weeks then 12-week refills, the same as B12 MIC. The live Glutathione page, which the agreement gives the same journey, still says 4 weeks; settle both together.",
             "Clinician days. The agreement says every day, the live site says Monday to Friday. The page states hours only.",
             "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
@@ -248,7 +248,7 @@ NEW_DRAFTS = [
         "open_items": [
             "Whether men's hair loss is in the signed Agile order. The Order Form the agreement refers to is not attached.",
             "Which options are compounded and which are FDA-approved generics used off label. The page says only that some options are compounded and makes no FDA claim for hair.",
-            "The pharmacy that fills each option, its state licenses, and whether it is 503A.",
+            "The pharmacy that fills each option and its state licenses.",
             "Important safety information from OpenLoop's clinical team, including the pregnancy warnings for finasteride and dutasteride and how biotin can interfere with some lab tests.",
             "Eligibility age. The page uses 18 and over from our Terms of Service; confirm OpenLoop sets no other age for this program.",
             "Whether a video visit costs anything. The agreement says video as merited and does not state a cost.",
@@ -295,7 +295,7 @@ NEW_DRAFTS = [
         "open_items": [
             "Whether women's hair loss is in the signed Agile order. The Order Form the agreement refers to is not attached.",
             "Which options are compounded and which are FDA-approved generics used off label, including oral spironolactone. The page says only that some options are compounded and makes no FDA claim for hair.",
-            "The pharmacy that fills each option, its state licenses, and whether it is 503A.",
+            "The pharmacy that fills each option and its state licenses.",
             "Important safety information from OpenLoop's clinical team, including the pregnancy warnings for spironolactone and dutasteride and how biotin can interfere with some lab tests.",
             "Eligibility age. The page uses 18 and over from our Terms of Service; confirm OpenLoop sets no other age for this program.",
             "Whether a video visit costs anything. The agreement says video as merited and does not state a cost.",
@@ -311,7 +311,7 @@ NEW_DRAFTS = [
 ]
 
 HAIR_SWAPS = [s for s in SWAPS if "efund" not in s[0]] + [
-    ("a licensed 503A pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
+    ("a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
      "a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full."),
 ]
 for _d in NEW_DRAFTS:

@@ -13,7 +13,7 @@ At the end of any session that changes a decision or finishes a piece of work, u
 
 ## What Velacore is
 
-A direct-to-consumer telehealth brand for physician-prescribed peptides and GLP-1s, owned by First Venture Group LLC, run by Bryan Dourado with partner Jonathan Douglass. The public site presents Velacore only as a telehealth coordination platform that connects patients to independent licensed physicians and 503A compounding pharmacies. It is never a provider, prescriber, or coach.
+A direct-to-consumer telehealth brand for physician-prescribed peptides and GLP-1s, owned by First Venture Group LLC, run by Bryan Dourado with partner Jonathan Douglass. The public site presents Velacore only as a telehealth coordination platform that connects patients to independent licensed physicians and licensed compounding pharmacies. Never claim 503A on the site: OpenLoop would not confirm it and advised against it Nov 30 2026. It is never a provider, prescriber, or coach.
 
 ## Hard rules, never break these
 

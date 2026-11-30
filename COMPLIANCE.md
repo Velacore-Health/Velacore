@@ -8,13 +8,13 @@ Consulting) and have a healthcare attorney review before submitting. Reference:
 ## Positioning model (the core rule)
 
 Velacore is presented **only** as a **telehealth platform** that **coordinates access** to
-**independent, licensed physicians** and **503A compounding pharmacies**. It is **not** a provider,
+**independent, licensed physicians** and **licensed compounding pharmacies**. Never write 503A: OpenLoop would not confirm it in writing and advised on Nov 30 2026 that LegitScript flags the claim. The Learn article on 503A and 503B stays as general education only. It is **not** a provider,
 prescriber, medical practice, or "wellness/health coaching" company. **All prescribing decisions are
 made solely by the independent physician.** All treatments are **prescription only** and this is
 stated throughout ("Prescription required").
 
 Coaching / "wellness coaching" language has been removed entirely and the site leans fully into
-telehealth (online visit → independent physician review → 503A pharmacy fulfillment → refund if not
+telehealth (online visit → independent physician review → licensed pharmacy fulfillment → refund if not
 prescribed).
 
 ## Public treatments — the ONLY products named on the scannable site

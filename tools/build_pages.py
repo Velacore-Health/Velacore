@@ -359,7 +359,7 @@ def pricing_main(a, faq_html):
       <div class="container">
         <div class="section-head center"><h2>Programs and prices</h2><p class="section-sub">Pay month to month or choose a 12-week plan. A licensed clinician decides whether a program is appropriate for you.</p></div>
         {price_cards()}
-        <p class="treat-note">{sec["Programs and prices"][1]} Product images are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy and may look different.</p>
+        <p class="treat-note">{sec["Programs and prices"][1]} Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
       </div>
     </section>
     <section class="section on-cream">
@@ -497,7 +497,7 @@ def page(a):
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
-        <p>A telehealth platform coordinating access to licensed clinicians and 503A compounding pharmacies.</p>
+        <p>A telehealth platform coordinating access to licensed clinicians and compounding pharmacies.</p>
       </div>
       <nav class="footer-col" aria-label="Programs"><h4>Programs</h4>
         {programs}</nav>
@@ -508,7 +508,7 @@ def page(a):
     </div>
     <div class="container footer-legal">
       <p class="states-served">Velacore Health telehealth services are available in all 50 US states and the District of Columbia. Every prescription requires review by a clinician licensed for your state. Prescription required.</p>
-      <p class="disclaimer"><b>Important:</b> Velacore Health does not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. The platform coordinates access to licensed clinicians and 503A compounding pharmacies; all medical decisions are made solely by the independent clinician. All medications are prescription only. Compounded medications are not FDA approved. Content on this site is for general informational purposes only and is not medical advice. Always consult a qualified healthcare provider.</p>
+      <p class="disclaimer"><b>Important:</b> Velacore Health does not provide, guarantee, or facilitate any medical services, prescriptions, or treatments. The platform coordinates access to licensed clinicians and compounding pharmacies; all medical decisions are made solely by the independent clinician. All medications are prescription only. Compounded medications are not FDA approved. Content on this site is for general informational purposes only and is not medical advice. Always consult a qualified healthcare provider.</p>
       <div class="footer-bottom"><p>© <span id="year"></span> Velacore Health, First Venture Group LLC. All rights reserved.</p>
       <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="telehealth-consent.html">Telehealth consent</a><a href="refund-policy.html">Refund policy</a></nav></div>
     </div>
