@@ -47,6 +47,8 @@ Bryan is non-technical: explain steps plainly and don't assume knowledge.
 
 ## Status as of Nov 13, 2026 (newest; read first)
 
+Nov 30 2026, evening, nineteenth push, on Dourado's "go ahead and push the new stuff to the site": 21 commits, 92cbbf1 to a13fef6, the 503A text and photo batches, video visits at no extra cost, the home button labels and the centered weight photo. vc-reviewer ship review PASS; both checks at baseline before the push. Checked live within a minute: the program pages carry the new wording, 12 key pages return 200, the 404 page returns 404, the live video and Tirzepatide photo are byte for byte the committed files, the full live audit shows 1 fail, the nine Start placeholders, 19 pass, and the live home page fits at 375 with no broken image. Not checked: a real phone, Safari.
+
 Nov 30 2026, end of session handoff, read this first. Where things stand and what waits on Dourado:
 
 - Gym ads, Crunch: Dourado took the signed forms to EJ himself; ask him if it is done and whether the free month was confirmed in writing. Four ad sets were made; he rejected the first three and did not warm to the fourth, six type-led posters in plum and mint. He found "Searched GLP-1s. Asked nobody." confusing. He wants clever, clear at a glance, and something that makes a hesitant beginner feel understood. Next: he runs docs/gemini-gym-ads-research-prompt.md in Gemini Deep Research and pastes back its FOR VALE section; build the next set from that. Builder: tools/make_gym_ads.py, output in _private/crunch/ads. Every line, ruling and banned claim is in docs/plan-crunch-gym-screens.md; competitors and how the app crops and tags an ad are in docs/competitors-crunch-app.md.
