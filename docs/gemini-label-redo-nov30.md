@@ -1,5 +1,7 @@
 # Gemini label redo, Nov 30 2026
 
+Done without Gemini, Nov 30 2026, on Dourado's ask. Vale removed the line by script from all 17 photos, then rebuilt every copy made from them: the product sizes, tiles, squares, thumbnails, the square home picture, the share picture, the Learn cards, the gym ads and the Learn video end card. vc-reviewer PASS after three rounds. The old versions are kept as _prev-<name>-503a.jpg beside each source, and the old video as 03-edits/peptides-video/peptides-explained-503a-backup.mp4. The new sources are backed up in the business Drive with names ending -no503a-nov30. The prompts below stay only as a fallback.
+
 Why: OpenLoop would not confirm 503A in writing, and Dourado said on Nov 30 2026 to remove it. The site text is fixed. Every product photo still prints a third line on the label, 503A COMPOUNDING PHARMACY. These prompts take that one line off and keep everything else the same. vc-reviewer says the photos must be replaced before the LegitScript application and before any vial picture runs in an ad or at Crunch.
 
 The new label reads, top to bottom: the Velacore Health logo on the dark green panel, the thin colored line, the program name, the short colored dash, FOR PRESCRIPTION USE ONLY, PRESCRIPTION COMPOUNDED, then Rx ONLY in its outlined pill. The artwork for each program is in `brand/label/`, already updated.
@@ -73,4 +75,4 @@ Keeps the old file as `_prev-<name>-503a.jpg` next to it, saves the new one unde
 
 ## Ticked off
 
-None yet.
+All 17, by script, Nov 30 2026.
