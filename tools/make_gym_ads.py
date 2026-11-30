@@ -47,10 +47,11 @@ ONLINE = "GLP-1 programs online. A licensed clinician decides."
 # there." His decision as owner, made after seeing vc-reviewer's ruling against a labelled vial on gym screens and the
 # FDA letters behind it. So every poster carries the vial trio card, with the illustration note in the fine print.
 VERSIONS = [
-    ("easier-to-type", "Some questions are easier to type.", "GLP-1 programs online.", "poster tv vials mint"),
-    ("first-question", "The first question is the hardest.", "GLP-1 programs online.", "poster tv vials mint"),
-    ("price-tag", "Everyone checks the price tag first.", "GLP-1 programs online.", "poster tv vials mint"),
-    ("for-a-friend", "Asking for a friend?", "GLP-1 programs online.", "poster tv vials mint"),
+    # Sixth set, Nov 30 2026: vc-copy's top four from docs/gym-ads-taglines-nov30.md, 28 characters or fewer each.
+    ("price-first", "You checked the price first.", "GLP-1 programs online.", "poster tv vials mint"),
+    ("just-look", "It's okay to just look.", "GLP-1 programs online.", "poster tv vials mint"),
+    ("no-dumb-questions", "There are no dumb questions.", "GLP-1 programs online.", "poster tv vials mint"),
+    ("step-one", "Step one fits on your phone.", "GLP-1 programs online.", "poster tv vials mint"),
 ]
 NO_VIAL_SET = [
     ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster phone mint"),
@@ -142,15 +143,15 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .tv .copy{left:90px;right:90px;top:44px;width:auto}
 .tv .lockup img{height:60px}.tv .lockup span{font-size:44px}
 .tv h1{font-size:210px;line-height:.96;letter-spacing:-7px;margin-top:26px;max-width:1110px;font-weight:700}
-.tv .sub{font-size:58px;line-height:1.15;margin-top:22px;max-width:1110px;font-weight:600}
+.tv .sub{font-size:58px;line-height:1.15;margin-top:38px;max-width:1110px;font-weight:600}
 .tv .sub:empty{display:none}
 .tv .pricepill{display:inline-block;align-self:flex-start;margin-top:30px;padding:16px 40px 20px;border-radius:70px;background:#15302A;color:#fff;
   font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:86px;letter-spacing:-2px;line-height:1.05;white-space:nowrap}
 .tv .scan{position:absolute;left:0;right:0;bottom:0;height:132px;margin:0!important;display:flex;align-items:center;justify-content:center;gap:0;
   background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(21,48,42,.22)}
 .tv .scan .code{position:absolute;right:0;bottom:150px;width:330px;height:330px;border-radius:26px;box-shadow:0 18px 50px rgba(21,48,42,.22)}
-.tv .scan p{font-size:62px;font-weight:600;color:#15302A!important;white-space:nowrap}
-.tv .scan p small{display:inline;font-family:'Plus Jakarta Sans',sans-serif;font-size:72px;font-weight:700;letter-spacing:-1px;color:#0A6B55!important;margin:0 0 0 22px}
+.tv .scan p{font-size:70px;font-weight:600;color:#15302A!important;white-space:nowrap}
+.tv .scan p small{display:inline;font-family:'Plus Jakarta Sans',sans-serif;font-size:88px;font-weight:700;letter-spacing:-1px;color:#0A6B55!important;margin:0 0 0 22px}
 .tv.vials .photo{display:block;top:44px;right:90px;width:600px;height:390px;border-radius:34px;background-size:auto 800px;background-position:50% 46%;
   box-shadow:0 18px 50px rgba(21,48,42,.22)}
 .tv.vials .photo::before,.tv.vials .photo::after{display:none}
@@ -189,7 +190,7 @@ def main():
         for slug, head, sub, *theme in VERSIONS:
             th = theme[0] if theme else ""
             fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
-            html = base.replace("{{CTA}}", "Scan the code or go to" if "tv" in th else "Scan to see how it works")
+            html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
             html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(PHOTO, "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
