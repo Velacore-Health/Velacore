@@ -43,15 +43,21 @@ PRICED = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. A clinician decides."
 # out any Velacore-labelled vial on a gym screen. Pictures as ruled: a plain phone outline holding the QR code, and a
 # paper price tag that reads the whole price line, no sale styling. Mint, since a competitor's ad on the screens is purple.
 ONLINE = "GLP-1 programs online. A licensed clinician decides."
+PRICED_PLAIN = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}."
+PRICED_APP = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. velacorehealth.com/gym"
 # Nov 30 2026, Dourado: "I'd like to put our vials on these images for the gyms. I don't think we have any problems
 # there." His decision as owner, made after seeing vc-reviewer's ruling against a labelled vial on gym screens and the
 # FDA letters behind it. So every poster carries the vial trio card, with the illustration note in the fine print.
 VERSIONS = [
-    # Sixth set, Nov 30 2026: vc-copy's top four from docs/gym-ads-taglines-nov30.md, 28 characters or fewer each.
-    ("price-first", "You checked the price first.", "GLP-1 programs online.", "poster tv vials mint"),
-    ("just-look", "It's okay to just look.", "GLP-1 programs online.", "poster tv vials mint"),
-    ("no-dumb-questions", "There are no dumb questions.", "GLP-1 programs online.", "poster tv vials mint"),
-    ("step-one", "Step one fits on your phone.", "GLP-1 programs online.", "poster tv vials mint"),
+    # Seventh set, Nov 30 2026: the clean layout, one photograph and one line, and an app strip of each.
+    ("price-first", "You checked the price first.", PRICED_PLAIN, "poster clean vials"),
+    ("price-first-app", "You checked the price first.", PRICED_APP, "poster clean app vials"),
+    ("just-look", "It's okay to just look.", PRICED_PLAIN, "poster clean vials"),
+    ("just-look-app", "It's okay to just look.", PRICED_APP, "poster clean app vials"),
+    ("no-dumb-questions", "There are no dumb questions.", PRICED_PLAIN, "poster clean vials"),
+    ("no-dumb-questions-app", "There are no dumb questions.", PRICED_APP, "poster clean app vials"),
+    ("step-one", "Step one fits on your phone.", PRICED_PLAIN, "poster clean vials"),
+    ("step-one-app", "Step one fits on your phone.", PRICED_APP, "poster clean app vials"),
 ]
 NO_VIAL_SET = [
     ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster phone mint"),
@@ -139,7 +145,62 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
    limit. So the headline letters stand 3 inches or more, the price and the action line over 1 inch, and nothing else
    competes. A QR code cannot be scanned from 30 feet at any size that fits, so the web address is the action at
    distance and the code serves people who walk up. The fine print is legal text and is not meant for 30 feet. */
-.pricepill{display:none}
+.pricepill{display:none}.burst{display:none}
+/* Pop layout, Nov 30 2026, Dourado: it must stand out in a sea of ads and pull people closer; scanning from afar does
+   not matter; about 10 seconds on screen. So: the vials large in a full-height photo panel, a huge headline, and the
+   price in a round plum badge, the one accent, from the logo's magenta end. The app version, .app, is the 2.5 to 1
+   strip the Crunch app cuts, with the words clear of the app's three corner tags and the fine print inside the strip. */
+.pop .photo{display:block;top:0;right:0;width:800px;height:950px;border-radius:0 0 0 90px;background-color:#EAF5EF;background-size:auto 1300px;
+  background-position:-470px 0}
+.pop .photo::before,.pop .photo::after{display:none}
+.pop .copy{left:80px;top:40px;width:1000px}
+.pop .lockup img{height:60px}.pop .lockup span{font-size:44px}
+.pop h1{font-size:200px;line-height:.95;letter-spacing:-7px;margin-top:24px;font-weight:700}
+.pop .sub{font-size:60px;line-height:1.12;margin-top:34px;font-weight:600}
+.pop .burst{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;right:28px;top:24px;width:290px;height:290px;
+  border-radius:50%;background:linear-gradient(150deg,#C22FBF,#7E2A7B);color:#fff;text-align:center;transform:rotate(8deg);
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;box-shadow:0 20px 50px rgba(94,26,92,.45)}
+.pop .burst i{font-style:normal;font-size:38px;line-height:1.05}
+.pop .burst b{font-size:112px;line-height:.95;letter-spacing:-4px}
+.pop .scan{gap:30px}
+.pop .scan .code{width:230px;height:230px;border-radius:20px;box-shadow:none}
+.pop .scan p{font-size:50px;font-weight:600}
+.pop .scan p small{font-family:'Plus Jakarta Sans',sans-serif;font-size:60px;font-weight:700;letter-spacing:-1px;color:#15302A!important;margin-top:6px;
+  background:#fff;border-radius:22px;padding:10px 22px 14px;display:inline-block;white-space:nowrap}
+.pop .fine{height:130px;left:80px;right:80px}
+/* Clean layout, Nov 30 2026. Dourado on the pill, card, bar and badge versions: too busy, the eye goes everywhere,
+   it looks machine made. So one photograph fills the screen, the vials on the right in their own studio light, and the
+   words sit straight on its empty backdrop: one huge line, one sentence with the price, one address. No boxes, no
+   pills, no shadows, no second color field. The picture is composed by compose_bg() below. */
+.poster.clean .photo{display:block;top:0;left:0;right:auto;width:100%;height:100%;border-radius:0;background-size:100% 100%;background-position:0 0;box-shadow:none}
+.poster.clean .fine{height:118px}
+.poster.clean .photo::before,.poster.clean .photo::after{display:none}
+.poster.clean .copy{left:96px;top:60px;width:1080px}
+.poster.clean .lockup img{height:54px;background:none;padding:0}.poster.clean .lockup span{font-size:40px}
+.poster.clean h1{font-size:200px;line-height:.93;letter-spacing:-8px;margin-top:64px;font-weight:700;color:#15302A}
+.poster.clean .sub{font-size:50px;line-height:1.15;font-weight:600;margin-top:44px;color:#15302A;white-space:nowrap}
+.poster.clean .scan{gap:30px;align-items:flex-end}
+.poster.clean .scan .code{width:168px;height:168px;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
+.poster.clean .scan p{font-size:38px;font-weight:600;line-height:1.1;color:#15302A}
+.poster.clean .scan p small{font-family:'Plus Jakarta Sans',sans-serif;font-size:70px;font-weight:700;letter-spacing:-2px;color:#0A6B55!important;margin-top:4px}
+.poster.clean .fine{left:96px;right:96px;height:118px;font-size:26px;color:#4F625B;background:transparent}
+.ad.app{height:768px}
+.poster.clean.app .copy{top:150px;left:150px;width:1000px}
+.poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
+.poster.clean.app h1{font-size:140px;margin-top:26px;letter-spacing:-5px}
+.poster.clean.app .sub{font-size:44px;margin-top:24px}
+.poster.clean.app .scan{display:none}
+.poster.clean.app .fine{left:420px;right:560px;height:92px;font-size:17px;line-height:1.2;align-items:center;padding:0}
+.app .photo{width:690px;height:768px;border-radius:0;background-size:auto 1100px;background-position:-392px -70px}
+.app .copy{top:120px;left:90px;width:1090px}
+.app .lockup{position:absolute;left:330px;top:-92px}.app .lockup img{height:48px}.app .lockup span{font-size:36px}
+.app h1{font-size:150px;margin-top:0;letter-spacing:-5px}
+.app .sub{font-size:48px;margin-top:22px}
+.app .burst{width:230px;height:230px;right:20px;top:90px}
+.app .burst i{font-size:30px}.app .burst b{font-size:88px}
+.app .scan .code{display:none}
+.app .scan p{font-size:44px}.app .scan p small{font-size:50px;display:inline-block;margin:0 0 0 16px}
+.app .fine{left:400px;right:720px;height:112px;font-size:19px;line-height:1.22;align-items:flex-end;padding-bottom:12px;box-sizing:border-box}
 .tv .copy{left:90px;right:90px;top:44px;width:auto}
 .tv .lockup img{height:60px}.tv .lockup span{font-size:44px}
 .tv h1{font-size:210px;line-height:.96;letter-spacing:-7px;margin-top:26px;max-width:1110px;font-weight:700}
@@ -163,7 +224,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
   box-shadow:inset 0 3px 6px rgba(21,48,42,.25)}
 .tagged .tag::after{content:"";position:absolute;bottom:calc(100% - 58px);left:50%;width:5px;height:420px;margin-left:-2px;background:#15302A;border-radius:3px}
 </style></head><body>
-<div class="ad {{THEME}}"><div class="photo"></div><div class="tag">{{PRICE}}</div>
+<div class="ad {{THEME}}"><div class="photo"></div><div class="tag">{{PRICE}}</div><div class="burst"><i>From</i><b>{{DOLLARS}}</b><i>every 4 weeks</i></div>
 <p class="fine">{{FINE}}</p>
 <div class="copy">
   <div class="lockup"><img src="{{MARK}}" alt=""><span>Velacore <b>Health</b></span></div>
@@ -175,6 +236,17 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 </body></html>"""
 
 
+def compose_bg(out, w, h, photo_h, x, y):
+    """One full-bleed picture: the studio photo scaled to photo_h tall, its top left corner placed at x, y on a w by h
+    canvas, and the plain backdrop at the photo's left edge smeared out to fill the space where the words go."""
+    import subprocess
+    pw = round(2400 * photo_h / 1792 / 2) * 2
+    vf = (f"scale={pw}:{photo_h}:flags=lanczos,crop={w - x}:{h}:0:{-y},pad={w}:{h}:{x}:0,"
+          f"fillborders=left={x}:right=0:top=0:bottom=0:mode=smear,gblur=sigma=0.6:steps=1")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(PHOTO), "-vf", vf, "-q:v", "2", str(out)], check=True)
+    return out
+
+
 def data_uri(path, mime):
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
@@ -183,16 +255,18 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     code = qr.svg(URL, module=1)
     # Text first, pictures last, so no placeholder can ever match inside the encoded picture data.
-    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE)
+    bg_tv = compose_bg(OUT / "_bg-tv.jpg", 1920, 1080, 1300, 640, -70)
+    bg_app = compose_bg(OUT / "_bg-app.jpg", 1920, 768, 1000, 820, -90)
+    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
         for slug, head, sub, *theme in VERSIONS:
             th = theme[0] if theme else ""
             fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
-            html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th else "Scan to see how it works")
+            html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(PHOTO, "image/jpeg"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg_app if "clean" in th and "app" in th else bg_tv if "clean" in th else PHOTO, "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
