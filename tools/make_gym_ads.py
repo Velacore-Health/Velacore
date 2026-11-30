@@ -47,10 +47,10 @@ ONLINE = "GLP-1 programs online. A licensed clinician decides."
 # there." His decision as owner, made after seeing vc-reviewer's ruling against a labelled vial on gym screens and the
 # FDA letters behind it. So every poster carries the vial trio card, with the illustration note in the fine print.
 VERSIONS = [
-    ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster vials mint"),
-    ("first-question", "The first question is the hardest.", "So it starts with a short online form.", "poster vials mint"),
-    ("price-tag", "Everyone checks the price tag first.", f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}.", "poster vials mint"),
-    ("for-a-friend", "Asking for a friend? Scan here.", ONLINE, "poster vials mint"),
+    ("easier-to-type", "Some questions are easier to type.", "GLP-1 programs online.", "poster tv vials mint"),
+    ("first-question", "The first question is the hardest.", "GLP-1 programs online.", "poster tv vials mint"),
+    ("price-tag", "Everyone checks the price tag first.", "GLP-1 programs online.", "poster tv vials mint"),
+    ("for-a-friend", "Asking for a friend?", "GLP-1 programs online.", "poster tv vials mint"),
 ]
 NO_VIAL_SET = [
     ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster phone mint"),
@@ -133,6 +133,28 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .phone .scan .code{border-radius:0;flex:none}
 .phone .scan p{font-size:40px}.phone .scan p small{font-size:30px;color:#0A7A61!important}
 .tag{display:none}
+/* TV layout, Nov 30 2026, Dourado: a 55 inch TV read from about 30 feet. A 55 inch screen is about 27 inches tall, so
+   40 px is one inch. Sign makers allow about 10 feet of comfortable reading per inch of letter height, 30 feet at the
+   limit. So the headline letters stand 3 inches or more, the price and the action line over 1 inch, and nothing else
+   competes. A QR code cannot be scanned from 30 feet at any size that fits, so the web address is the action at
+   distance and the code serves people who walk up. The fine print is legal text and is not meant for 30 feet. */
+.pricepill{display:none}
+.tv .copy{left:90px;right:90px;top:44px;width:auto}
+.tv .lockup img{height:60px}.tv .lockup span{font-size:44px}
+.tv h1{font-size:210px;line-height:.96;letter-spacing:-7px;margin-top:26px;max-width:1110px;font-weight:700}
+.tv .sub{font-size:58px;line-height:1.15;margin-top:22px;max-width:1110px;font-weight:600}
+.tv .sub:empty{display:none}
+.tv .pricepill{display:inline-block;align-self:flex-start;margin-top:30px;padding:16px 40px 20px;border-radius:70px;background:#15302A;color:#fff;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:86px;letter-spacing:-2px;line-height:1.05;white-space:nowrap}
+.tv .scan{position:absolute;left:0;right:0;bottom:0;height:132px;margin:0!important;display:flex;align-items:center;justify-content:center;gap:0;
+  background:#fff;border-radius:34px;box-shadow:0 18px 50px rgba(21,48,42,.22)}
+.tv .scan .code{position:absolute;right:0;bottom:150px;width:330px;height:330px;border-radius:26px;box-shadow:0 18px 50px rgba(21,48,42,.22)}
+.tv .scan p{font-size:62px;font-weight:600;color:#15302A!important;white-space:nowrap}
+.tv .scan p small{display:inline;font-family:'Plus Jakarta Sans',sans-serif;font-size:72px;font-weight:700;letter-spacing:-1px;color:#0A6B55!important;margin:0 0 0 22px}
+.tv.vials .photo{display:block;top:44px;right:90px;width:600px;height:390px;border-radius:34px;background-size:auto 800px;background-position:50% 46%;
+  box-shadow:0 18px 50px rgba(21,48,42,.22)}
+.tv.vials .photo::before,.tv.vials .photo::after{display:none}
+.tv.vials .copy{width:auto}.tv.vials h1{font-size:210px}
 .tagged .tag{display:block;position:absolute;right:90px;top:330px;width:430px;padding:120px 50px 56px;background:#fff;border-radius:26px;
   transform:rotate(7deg);transform-origin:50% 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:80px;line-height:1.04;
   letter-spacing:-2px;color:#15302A;box-shadow:0 26px 60px rgba(21,48,42,.28)}
@@ -146,7 +168,8 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
   <div class="lockup"><img src="{{MARK}}" alt=""><span>Velacore <b>Health</b></span></div>
   <h1>{{HEAD}}</h1>
   <p class="sub">{{SUB}}</p>
-  <div class="scan"><div class="code">{{QRSVG}}</div><p>Scan to see how it works<small>{{URLTEXT}}</small></p></div>
+  <div class="pricepill">{{PRICE}}</div>
+  <div class="scan"><div class="code">{{QRSVG}}</div><p>{{CTA}}<small>{{URLTEXT}}</small></p></div>
 </div></div>
 </body></html>"""
 
@@ -166,7 +189,8 @@ def main():
         for slug, head, sub, *theme in VERSIONS:
             th = theme[0] if theme else ""
             fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
-            html = base.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
+            html = base.replace("{{CTA}}", "Scan the code or go to" if "tv" in th else "Scan to see how it works")
+            html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
             html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(PHOTO, "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
@@ -175,8 +199,11 @@ def main():
                 lim = document.querySelector('.fine').getBoundingClientRect().top - 14;
                 let px = parseFloat(getComputedStyle(h).fontSize);
                 const c = document.querySelector('.copy'); c.style.height = 'auto';
-                const fit = () => s.getBoundingClientRect().bottom <= lim && document.querySelector('.sub').getBoundingClientRect().bottom <= lim - 20;
+                const pp = document.querySelector('.pricepill'), tv = getComputedStyle(pp).display !== 'none';
+                const fit = () => s.getBoundingClientRect().bottom <= lim && document.querySelector('.sub').getBoundingClientRect().bottom <= lim - 20
+                    && (!tv || pp.getBoundingClientRect().bottom <= s.getBoundingClientRect().top - 26);
                 s.style.marginTop = '40px';
+                if (tv) c.style.height = (lim - c.getBoundingClientRect().top) + 'px';
                 while (!fit() && px > 60) { px -= 2; h.style.fontSize = px + 'px'; }
                 c.style.height = (lim - c.getBoundingClientRect().top) + 'px'; s.style.marginTop = 'auto';
                 return px; }""")
