@@ -1195,7 +1195,7 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 @media (min-width:1001px) and (max-width:1299px){.hub-card{grid-template-columns:1fr min(48%,288px)}}
 @media (min-width:701px) and (max-width:1299px){.hub-card img{object-position:50% 50%}}
 @media (min-width:1300px){.hub-weight img{object-position:50% 50%}}
-/* Nov 20 2026, Dourado: the three-vial photo uses the closer goal-weight-hub cut in the weight section on phones, and on the Weight goal card at every width except 421 to 580 px, where its own square cut is served */
+/* Nov 20 2026, Dourado: the three-vial photo uses a closer cut in the weight section on phones and on the Weight goal card at every width except 421 to 580 px, where its own square cut is served. Nov 30 2026: those two use the centered goal-weight-trio cut; goal-weight-hub, which leans right, stays on the big desktop card beside its text */
 .wband-photo picture{display:block}
 /* Nov 20 2026, Dourado, no cut vials: on phones each goal photo fills the card's photo box and is placed so every vial shows whole */
 @media (max-width:420px){.goal-media{position:relative}.goal-media img{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;object-position:50% 50%}.goal-tile[data-goal="vitality"] .goal-media img{object-position:50% 44%}.goal-tile[data-goal="hormone"] .goal-media img{object-position:50% 40%}}

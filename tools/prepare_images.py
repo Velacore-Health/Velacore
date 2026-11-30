@@ -107,6 +107,14 @@ def home_weight_card():
                         f"crop=1590:1120:325:345,scale={w}:{h}:flags=lanczos,unsharp=5:5:0.5:5:5:0", "-c:v", "libwebp",
                         "-quality", "90", str(out / f"goal-weight-hub-{w}.webp")], capture_output=True, text=True)
     print("wrote goal-weight-hub-800 and -1200 from " + gsrc.relative_to(ROOT).as_posix())
+    # Nov 30 2026, Dourado on his phone: in the weight section the trio sat right of center, because the hub cut leans right
+    # for the desktop card text. The vials span x 755 to 1640 in the source, centered on 1200, so this same-size cut from
+    # x 405 centers them. Used where the photo has no text beside it: the weight section on phones and the Weight goal tile.
+    for w, h in ((800, 564), (1200, 845)):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(gsrc), "-vf",
+                        f"crop=1590:1120:405:345,scale={w}:{h}:flags=lanczos,unsharp=5:5:0.5:5:5:0", "-c:v", "libwebp",
+                        "-quality", "90", str(out / f"goal-weight-trio-{w}.webp")], capture_output=True, text=True)
+    print("wrote goal-weight-trio-800 and -1200, centered, from " + gsrc.relative_to(ROOT).as_posix())
     # Nov 20 2026, Dourado, no cut vials and nothing overlapping: the home program cards show a square photo box with the
     # category label in its top left corner. These square cuts hold the whole vial with its cap below the label: the
     # 1792 by 2400 studio shot gets 204 px of plain margin on each side and 95 px of plain wall above, filled by repeating the
