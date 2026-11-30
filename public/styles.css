@@ -1366,6 +1366,11 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .why-stage h2{font-size:clamp(1.5rem,7.8vw,3rem);top:3.5%;text-wrap:balance}
 }
 
-/* Goal tile names, Nov 30 2026, Dourado: too small to sit behind the vials. Now capitals sized to the tile, so the caps of the vials cut into the letters. */
+/* Goal tile names, Nov 30 2026. Dourado: the name must fill the tile, not hide behind the picture. A single word
+   that sits behind a product is set in capitals at one size and spaced out so it runs edge to edge; sentences
+   everywhere else stay sentence case. Spacing comes from the measured width of each word at this size. A sentence
+   case version sized per word was tried and dropped: three different heights, and Weight was half hidden. */
 .goals-grid .goal-tile{container-type:inline-size}
-.goals-grid .goal-tile>h3{top:3.5%;padding:0;font-size:17.5cqw;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.goals-grid .goal-tile>h3{top:0;height:19cqw;padding:0;display:flex;align-items:flex-end;justify-content:center;font-size:16.5cqw;line-height:.8;text-transform:uppercase;letter-spacing:.25em;text-indent:.25em}
+.goals-grid .goal-tile[data-goal="vitality"]>h3{letter-spacing:.165em;text-indent:.165em}
+.goals-grid .goal-tile[data-goal="hormone"]>h3{letter-spacing:0;text-indent:0}
