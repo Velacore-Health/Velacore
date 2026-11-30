@@ -28,7 +28,7 @@ W, H = 2400, 1792
 # A cut is name: (stage width over height, share of the stage height the products take, where their top sits,
 # output widths, and optionally the left and right limits to keep, everything outside painted out).
 # The three goal tiles in the chooser: a tall card, the goal's name behind the caps.
-TILE = (0.74, 0.5, 0.11, (720,), None)
+TILE = (0.74, 0.5, 0.125, (720,), None)
 JOBS = [
     {"src": "goal-weight.jpg", "box": (754, 1645, 525, 1277), "side": 520, "cuts": {
         "wband": (1.6, 0.64, 0.315, (1280, 2000), None),          # desktop and tablet
