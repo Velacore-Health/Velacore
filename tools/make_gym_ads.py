@@ -173,24 +173,24 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
    words sit straight on its empty backdrop: one huge line, one sentence with the price, one address. No boxes, no
    pills, no shadows, no second color field. The picture is composed by compose_bg() below. */
 .poster.clean .photo{display:block;top:0;left:0;right:auto;width:100%;height:100%;border-radius:0;background-size:100% 100%;background-position:0 0;box-shadow:none}
-.poster.clean .fine{height:118px}
+.poster.clean .fine{height:176px}
 .poster.clean .photo::before,.poster.clean .photo::after{display:none}
-.poster.clean .copy{left:96px;top:60px;width:1080px}
+.poster.clean .copy{left:96px;top:60px;width:980px}
 .poster.clean .lockup img{height:54px;background:none;padding:0}.poster.clean .lockup span{font-size:40px}
 .poster.clean h1{font-size:200px;line-height:.93;letter-spacing:-8px;margin-top:64px;font-weight:700;color:#15302A}
 .poster.clean .sub{font-size:50px;line-height:1.15;font-weight:600;margin-top:44px;color:#15302A;white-space:nowrap}
 .poster.clean .scan{gap:30px;align-items:flex-end}
 .poster.clean .scan .code{width:168px;height:168px;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
 .poster.clean .scan p{font-size:38px;font-weight:600;line-height:1.1;color:#15302A}
-.poster.clean .scan p small{font-family:'Plus Jakarta Sans',sans-serif;font-size:70px;font-weight:700;letter-spacing:-2px;color:#0A6B55!important;margin-top:4px}
-.poster.clean .fine{left:96px;right:96px;height:118px;font-size:26px;color:#4F625B;background:transparent}
+.poster.clean .scan p small{font-family:'Plus Jakarta Sans',sans-serif;font-size:64px;font-weight:700;letter-spacing:-2px;color:#0A6B55!important;margin-top:4px}
+.poster.clean .fine{left:96px;right:auto;width:960px;height:176px;font-size:25px;line-height:1.28;color:#4F625B;background:transparent}
 .ad.app{height:768px}
-.poster.clean.app .copy{top:150px;left:150px;width:1000px}
+.poster.clean.app .copy{top:140px;left:150px;width:1000px}.poster.clean.app h1,.poster.clean.app .sub{max-width:800px}
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
 .poster.clean.app h1{font-size:140px;margin-top:26px;letter-spacing:-5px}
-.poster.clean.app .sub{font-size:44px;margin-top:24px}
+.poster.clean.app .sub{font-size:42px;margin-top:22px;white-space:normal}
 .poster.clean.app .scan{display:none}
-.poster.clean.app .fine{left:420px;right:560px;height:92px;font-size:17px;line-height:1.2;align-items:center;padding:0}
+.poster.clean.app .fine{left:420px;right:700px;width:auto;height:98px;font-size:17px;line-height:1.2;align-items:center;padding:0}
 .app .photo{width:690px;height:768px;border-radius:0;background-size:auto 1100px;background-position:-392px -70px}
 .app .copy{top:120px;left:90px;width:1090px}
 .app .lockup{position:absolute;left:330px;top:-92px}.app .lockup img{height:48px}.app .lockup span{font-size:36px}
@@ -255,8 +255,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     code = qr.svg(URL, module=1)
     # Text first, pictures last, so no placeholder can ever match inside the encoded picture data.
-    bg_tv = compose_bg(OUT / "_bg-tv.jpg", 1920, 1080, 1300, 640, -70)
-    bg_app = compose_bg(OUT / "_bg-app.jpg", 1920, 768, 1000, 820, -90)
+    bg_tv = compose_bg(OUT / "_bg-tv.jpg", 1920, 1080, 1900, 284, -287)  # Dourado, Nov 30: bigger vials. They fill the height and run off the right edge.
+    bg_app = compose_bg(OUT / "_bg-app.jpg", 1920, 768, 1300, 699, -183)
     base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
