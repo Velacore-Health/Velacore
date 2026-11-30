@@ -43,7 +43,16 @@ PRICED = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. A clinician decides."
 # out any Velacore-labelled vial on a gym screen. Pictures as ruled: a plain phone outline holding the QR code, and a
 # paper price tag that reads the whole price line, no sale styling. Mint, since a competitor's ad on the screens is purple.
 ONLINE = "GLP-1 programs online. A licensed clinician decides."
+# Nov 30 2026, Dourado: "I'd like to put our vials on these images for the gyms. I don't think we have any problems
+# there." His decision as owner, made after seeing vc-reviewer's ruling against a labelled vial on gym screens and the
+# FDA letters behind it. So every poster carries the vial trio card, with the illustration note in the fine print.
 VERSIONS = [
+    ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster vials mint"),
+    ("first-question", "The first question is the hardest.", "So it starts with a short online form.", "poster vials mint"),
+    ("price-tag", "Everyone checks the price tag first.", f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}.", "poster vials mint"),
+    ("for-a-friend", "Asking for a friend? Scan here.", ONLINE, "poster vials mint"),
+]
+NO_VIAL_SET = [
     ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster phone mint"),
     ("first-question", "The first question is the hardest.", "So it starts with a short online form.", "poster phone mint"),
     ("price-tag", "Everyone checks the price tag first.", f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}.", "poster tagged mint"),
