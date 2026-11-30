@@ -434,7 +434,7 @@ Attach `assets-in/products/studio/glutathione.jpg` first, then `brand/label/labe
 ```
 Edit the first attached photo. Keep everything exactly as it is: the clear glass vial, its deep matte pine cap and silver crimp, the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing. The vial stays large, about three quarters of the frame height.
 
-Change only the label. Replace it with the second attached label artwork, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin violet line, the words B12 MIC, the short violet dash, the three lines FOR PRESCRIPTION USE ONLY, PRESCRIPTION COMPOUNDED, 503A COMPOUNDING PHARMACY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the curved glass edge to edge, sharp and fully readable.
+Change only the label. Replace it with the second attached label artwork, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin violet line, the words B12 MIC, the short violet dash, the two lines FOR PRESCRIPTION USE ONLY and PRESCRIPTION COMPOUNDED, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the curved glass edge to edge, sharp and fully readable.
 
 Exactly one vial. No other objects, no hands, no syringe, no needle, no water, no sparkles, and no other text anywhere.
 ```
@@ -466,4 +466,4 @@ Exactly one bottle, closed. No hair, no people, no comb, no other objects, no ha
 
 Same as O, with `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
 
-Reject if: any word on the label differs from its artwork, a second product appears, the 5 in 503A is broken, the product is smaller than about three quarters of the frame, or anything shows hair, a person or a before and after.
+Reject if: any word on the label differs from its artwork, a second product appears, 503A appears anywhere, the product is smaller than about three quarters of the frame, or anything shows hair, a person or a before and after.
