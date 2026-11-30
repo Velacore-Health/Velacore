@@ -39,7 +39,17 @@ FINE = ("Prescription required. For adults 18 and over. An independent licensed 
 STATE = "GLP-1 programs. A licensed clinician in your state decides."
 # "A clinician decides" rather than "No consultation fee": the fee line waits for the signed agreement, vc-reviewer.
 PRICED = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. A clinician decides."
+# Nov 30 2026, fifth set, from docs/gym-ads-research-nov30.md. vc-reviewer passed these four lines as copy and ruled
+# out any Velacore-labelled vial on a gym screen. Pictures as ruled: a plain phone outline holding the QR code, and a
+# paper price tag that reads the whole price line, no sale styling. Mint, since a competitor's ad on the screens is purple.
+ONLINE = "GLP-1 programs online. A licensed clinician decides."
 VERSIONS = [
+    ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster phone mint"),
+    ("first-question", "The first question is the hardest.", "So it starts with a short online form.", "poster phone mint"),
+    ("price-tag", "Everyone checks the price tag first.", f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}.", "poster tagged mint"),
+    ("for-a-friend", "Asking for a friend? Scan here.", ONLINE, "poster phone mint"),
+]
+FOURTH_SET = [
     ("searched", "Searched GLP-1s. Asked nobody.", STATE, "poster plum"),
     ("curious", "GLP-1 curious?", STATE, "poster mint"),
     ("price-first", "We'll say the price first.", PRICED, "poster plum"),
@@ -105,8 +115,23 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .mint .lockup span,.mint .lockup b,.mint h1,.mint .sub,.mint .scan p,.mint .scan p small{color:#15302A}
 .mint .fine{color:#1F3F37}
 .mint .lockup img{background:#fff;border-radius:50%;padding:9px;height:70px}
+/* Fifth set, Nov 30 2026. Phone: the QR code sits in a plain phone outline on the right, the words keep the left. */
+.phone h1,.phone .sub{max-width:1090px}.tagged h1,.tagged .sub{max-width:1010px}
+.phone h1,.tagged h1{font-size:150px;letter-spacing:-5px}
+.phone .scan{position:absolute;right:0;top:0;box-sizing:border-box;width:486px;height:800px;margin:0!important;padding:50px 51px 30px;flex-direction:column;justify-content:center;
+  gap:34px;text-align:center;background:#fff;border:12px solid #15302A;border-radius:70px;box-shadow:0 30px 70px rgba(21,48,42,.25)}
+.phone .scan::before{content:"";position:absolute;top:22px;left:50%;width:120px;height:16px;margin-left:-60px;border-radius:8px;background:#15302A}
+.phone .scan .code{border-radius:0;flex:none}
+.phone .scan p{font-size:40px}.phone .scan p small{font-size:30px;color:#0A7A61!important}
+.tag{display:none}
+.tagged .tag{display:block;position:absolute;right:90px;top:330px;width:430px;padding:120px 50px 56px;background:#fff;border-radius:26px;
+  transform:rotate(7deg);transform-origin:50% 0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:80px;line-height:1.04;
+  letter-spacing:-2px;color:#15302A;box-shadow:0 26px 60px rgba(21,48,42,.28)}
+.tagged .tag::before{content:"";position:absolute;top:36px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#7FD3B0;
+  box-shadow:inset 0 3px 6px rgba(21,48,42,.25)}
+.tagged .tag::after{content:"";position:absolute;bottom:calc(100% - 58px);left:50%;width:5px;height:420px;margin-left:-2px;background:#15302A;border-radius:3px}
 </style></head><body>
-<div class="ad {{THEME}}"><div class="photo"></div>
+<div class="ad {{THEME}}"><div class="photo"></div><div class="tag">{{PRICE}}</div>
 <p class="fine">{{FINE}}</p>
 <div class="copy">
   <div class="lockup"><img src="{{MARK}}" alt=""><span>Velacore <b>Health</b></span></div>
@@ -125,7 +150,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     code = qr.svg(URL, module=1)
     # Text first, pictures last, so no placeholder can ever match inside the encoded picture data.
-    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL)
+    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
@@ -141,7 +166,7 @@ def main():
                 lim = document.querySelector('.fine').getBoundingClientRect().top - 14;
                 let px = parseFloat(getComputedStyle(h).fontSize);
                 const c = document.querySelector('.copy'); c.style.height = 'auto';
-                const fit = () => s.getBoundingClientRect().bottom <= lim;
+                const fit = () => s.getBoundingClientRect().bottom <= lim && document.querySelector('.sub').getBoundingClientRect().bottom <= lim - 20;
                 s.style.marginTop = '40px';
                 while (!fit() && px > 60) { px -= 2; h.style.fontSize = px + 'px'; }
                 c.style.height = (lim - c.getBoundingClientRect().top) + 'px'; s.style.marginTop = 'auto';

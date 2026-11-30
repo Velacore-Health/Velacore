@@ -32,7 +32,7 @@ One promise, one picture, one way to act. Static, 1920 by 1080.
 
 - Readable from across a gym floor: a headline of about six words, the price line, the logo, and nothing else.
 - A QR code large enough to scan from a treadmill, a third of the screen height, on the left under the words, plus a short web address beside it for people who will not scan. The photo keeps the right side.
-- Brand look from `docs/BRAND.md`: the vial trio photo, pine and white, one accent.
+- Brand look from `docs/BRAND.md`: type first, one flat color, no vial. Changed Nov 30 2026: vc-ads and vc-reviewer ruled out any Velacore-labelled vial on a gym screen, after FDA letters reported from Feb and Mar 2026 on compounded drugs pictured under a telehealth firm's own name. Pictures allowed: a plain phone outline holding the QR code, a paper price tag reading the full price line, a blank form with no health field.
 - The price exactly as the site shows it, every 4 weeks, from the program data.
 - Fine print on every version, at 28 px so it can be read: prescription required, for adults 18 and over since a gym screen cannot be age-targeted, an independent licensed clinician decides, the site's exact FDA sentence, and the note that product images are illustrations and the pharmacy labels the medication.
 - No "Shipping included" until OpenLoop confirms it in writing.
@@ -54,7 +54,7 @@ Made by `python -I tools/make_gym_ads.py`, written to `_private/crunch/ads/`, ne
 
 Fourth set, Nov 30 2026, waiting on Dourado's pick. He rejected the calm set, then the dark pine set of service jokes, both in git history, and asked for lines that speak to people who are curious and hesitant, in a color that stands out beside the white and blue ads on the screens.
 
-What the research said, industry surveys, not our data: half of people fear a doctor would only say diet and exercise, and 29 percent are embarrassed to bring it up, Tebra; 57 percent do not know where to get it and 52 percent think they cannot afford it, Ro. So the ads answer four hesitations: asking, being brushed off, the price, where to start.
+What the research said, industry surveys, not our data: from Tebra's own page, 60 percent wanted to ask about it and did not, 1 in 2 assume it is too expensive to bring up, and 1 in 4 feared the provider would dismiss the request; an earlier draft of this line gave 29 percent embarrassed and half fearing a diet and exercise answer, which vc-reviewer could not find on Tebra's page on Nov 30 2026, so both were removed; 57 percent do not know where to get it and 52 percent think they cannot afford it, Ro. So the ads answer four hesitations: asking, being brushed off, the price, where to start.
 
 Type-led posters, no photo, plum or mint from the logo family. All passed by vc-reviewer:
 
