@@ -23,14 +23,14 @@ What that means for us:
 | Medi-Weightloss Franklin | National franchise, in-person clinic | $199 one-time new patient visit; programs from $199 a month; compounded semaglutide $99 first month, compounded tirzepatide $199 first month; on the app, a $25 metabolic assessment | "Working out but not seeing the results you want?" |
 | Thrive, Healthspan | Online lab testing and one physician visit | $399 one time for 90 plus lab markers and a 30 minute virtual visit; $50 off on the app | "Feel good. Know more." |
 | Paradigm Wellness | Clinic inside a health store in Brentwood: memberships, IV therapy, labs, body scans, GLP-1s, hormones, peptides | IV therapy from $149; other prices not published; 10 percent off on the app | "Health you can feel. Progress you can measure." |
-| Nof1 Wellness | Looks like a membership primary care practice | Nothing found online; 50 percent off on the app | "Feeling stuck despite your hard work?" |
+| N of 1 Wellness | Functional medicine practice in Brentwood, by appointment. Bills insurance for primary care and sells a membership on top. Its site names GLP-1s, peptides, hormone therapy and IV therapy, with a bariatric surgeon as partner; the owner is from medical device sales. A new patient fills a contact form and books a private consultation | No price, fee or membership cost published anywhere; its site says it is being renovated; 50 percent off on the app, of what is not stated | "Feeling stuck despite your hard work?" On its site: "The science of you." |
 
 ## What it tells us
 
 - All four are built around a visit, a scan or a lab test first. We are the only one that starts online with a form and states a program price on the ad.
 - Two of the four lead with the viewer's frustration about results. Our rules do not allow that, and it leaves the honest lane open: say the price, say who decides, say it starts with a form.
 - Medi-Weightloss wins the first month on price, $99 against our $179. After that its own page says programs start at $199 a month plus the $199 visit. We never name a competitor or compare prices in an ad; the point is only that "We'll say the price first" is a real difference here.
-- Their prices are mostly hidden. Three of four publish no ongoing price.
+- Their prices are mostly hidden. Three of four publish no ongoing price, and N of 1 publishes none at all.
 - Color: Paradigm's ad is purple, Nof1's is navy and gold, Thrive's is white and green, Medi's is white and blue. Plum would sit beside a purple competitor. A solid bright mint field is the one look nobody on that screen has.
 - Every competitor has a discount in the red tag. If OpenLoop allows a promo code, that is worth asking for.
 
@@ -39,6 +39,7 @@ What that means for us:
 - Medi-Weightloss Franklin: https://mediweightloss.com/weight-loss-clinic/franklin/ and https://mediweightloss.com/pricing/
 - Thrive Healthspan: https://thrivebetter.com/healthspan
 - Paradigm Wellness: https://www.nhc.com/pages/paradigm-wellness
+- N of 1 Wellness, read Nov 30 2026: https://nof1wellness.com/ and its membership, team and start pages
 - Franklin market range, a directory's estimate: https://www.glp1clinics.org/glp1-clinics/tennessee/franklin
 
 FOR DOURADO, Velacore Health
