@@ -1406,3 +1406,7 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .hub-stage .hub-vial{left:var(--pl);top:var(--pt);width:var(--pw)}
   .hub-stage .hub-vial-wide{display:none}
 }
+
+/* Goal tile names, later Nov 30 2026: Dourado was not sold on capitals here. Back to sentence case like the headline
+   at the top of the page, but large: one size for all three, set by the longest word, the feet behind the caps. */
+.goals-grid .goal-tile>h3,.goals-grid .goal-tile[data-goal]>h3{height:18.6cqw;font-size:18.5cqw;text-transform:none;letter-spacing:-.035em;text-indent:0}
