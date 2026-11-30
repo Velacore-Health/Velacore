@@ -672,11 +672,13 @@ def render_start(p, choice=None):
     return s
 
 
-# Top of each program page, Nov 30 2026, the layered style Dourado approved: one picture end to end, the program name in
-# spaced capitals between the backdrop and the product. Pictures come from tools/make_program_hero.py. The number is
-# the width of the name in capitals, in ems of the headline font, measured in the browser; the page uses it to size
-# and space the name so it runs across the picture. A program without pictures keeps the older two-column top.
-HERO_W = {"tirzepatide": 6.01, "semaglutide": 6.97, "microdosing": 10.68, "nad": 2.81, "glutathione": 6.92, "sermorelin": 6.46}
+# Top of each program page, Nov 30 2026, the layered style Dourado approved: one picture end to end, the program name
+# between the backdrop and the product. Pictures come from tools/make_program_hero.py. The name is sentence case like
+# every other headline; capitals were tried the same evening and dropped. The number is the width of the name in ems
+# of the headline font at -0.035em spacing, measured in the browser; the page uses it to size the name so the longest
+# ones still fit across the picture. A program without pictures keeps the older two-column top.
+HERO_W = {"tirzepatide": 5.01, "semaglutide": 5.79, "microdosing": 8.60, "nad": 2.67, "glutathione": 5.32, "sermorelin": 4.90}
+PLUS_W = 0.61      # the width of the plus sign of NAD+, which hangs to the right of the centred letters
 
 
 def hero_stage(p):
@@ -689,8 +691,8 @@ def hero_stage(p):
                 f'<img src="../images/products/phero-{slug}-1600{suffix}.webp" width="1600" height="640" alt="{alt}"{extra} /></picture>')
     # NAD+ is centred on its A, so the plus sign hangs to the right; the page balances it with room on the left
     lead = " lead-plus" if p["name"].endswith("+") else ""
-    width = HERO_W[slug] + (0.642 if lead else 0)
-    return (f'<div class="phero{lead}" style="--w:{width:.2f};--n:{len(p["name"]) + (1 if lead else 0)}">'
+    width = HERO_W[slug] + (PLUS_W if lead else 0)
+    return (f'<div class="phero{lead}" style="--w:{width:.2f}">'
             + pic("", f'Illustration: {p["name"]}', ' fetchpriority="high"')
             + f'<h1>{p["name"]}</h1>'
             + pic("-front", "", ' aria-hidden="true"') + '</div>'

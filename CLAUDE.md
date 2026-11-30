@@ -78,7 +78,7 @@ Check every new page, section or effect against this before showing Dourado. Ful
 1. Phone first: design at 375, then widen. Nothing overflows or sits past the edge at 375 or 1280.
 2. Every label fits its longest real text. No clipped words, no three-line pills.
 3. Facts match the source. Prices, plans and options come from the program data or the live system, never typed twice.
-4. One accent color, pine text, fewer words, more white space. No small labels above headings, no all-caps labels except a single word or program name set behind a product picture, approved Nov 30 2026 and described in docs/BRAND.md, no trailing arrows, no middle-dot strings, no decorative numbering unless the content is a sequence.
+4. One accent color, pine text, fewer words, more white space. No small labels above headings, no all-caps labels, no trailing arrows, no middle-dot strings, no decorative numbering unless the content is a sequence.
 5. Contrast 4.5 to 1 on all text, every tap target 44 px, visible focus, reduced motion respected.
 6. Motion is rare and deliberate. One moment per page at most.
 7. The logo is never redrawn. The brand guide wins; if it is wrong, say so and edit the guide.

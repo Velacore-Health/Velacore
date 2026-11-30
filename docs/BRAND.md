@@ -96,7 +96,7 @@ Rules: pine is the only body text color on light grounds. Jade ink is for things
 - Logo wordmark: the logo's own lettering. It is not a web font we have. Do not try to set VELACORE in Plus Jakarta Sans or Hanken; use the logo file. The site header and the video end card set the words Velacore Health in Plus Jakarta Sans beside the mark; Dourado accepted that lockup on Nov 16 2026.
 - Sizes on the site: body 17 px, line length under 80 characters, headlines from 2.2 rem to 3.4 rem.
 - Nothing in all caps except the logo wordmark and the product label. No tracked-out small-caps labels.
-- One exception, approved by Dourado Nov 30 2026: a single word or a program name that sits behind a product picture is set in capitals at one size and spaced out so it runs edge to edge, as on the home goal tiles and the top of each program page. Sentences and every other headline stay sentence case.
+- A single word or program name that sits behind a product picture, as on the home goal tiles and the top of each program page, is sentence case like every other headline, large, with the product touching only the foot of the letters. Spaced capitals and the label serif were both tried on Nov 30 2026 and Dourado dropped them.
 
 Both web fonts load from Google Fonts. Desktop files for Canva or print: download Plus Jakarta Sans and Hanken Grotesk from Google Fonts, both are free under the Open Font License.
 
