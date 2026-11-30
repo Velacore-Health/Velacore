@@ -161,3 +161,13 @@ Conflicts with what OpenLoop wrote earlier, raised in the reply:
 - The Order Form it refers to is not attached.
 
 Blanks Dourado fills: the LLC's business address, the effective date, the notice address, and the approved contacts for Schedule amendments by email.
+
+## Written answers, Jordan Narlock email Nov 30 2026
+
+Jordan answered the three follow-ups from the Nov 24 reply, by email at 1:03 PM. He is leaving on paternity leave soon and wants to finish before a hand-off to another rep.
+
+1. 503A. Asked to confirm in writing that all six programs are filled by 503A pharmacies. Jordan did not confirm. He wrote that he would not make those claims on our website, because LegitScript will flag them, speaking from past experience. Read with the Nov 24 document, which answered No, there is no written basis for 503A on any program. The site, the product labels, COMPLIANCE.md, BRAND.md and the redline's new 15.10 all still say 503A; Dourado decides the change.
+2. Video visits on Semaglutide, Tirzepatide and Glutathione. No fee. Sync visits are part of the membership and included as needed. All six programs now have video visits at no extra cost, in writing.
+3. Prepaid plan cancelled partway. Yes: the months not yet shipped are refunded at the plan's price per 4 weeks.
+
+Also: OpenLoop's legal team could not open our redlined Word file and asked for it again. Vale checked it Nov 30: the file is complete and valid, every part reads; one cleanup made, comment numbers that shared numbers with the original bookmarks now each have their own. The cleaned copy is v2, kept only in the session scratch folder and with Dourado, never in the repo.
