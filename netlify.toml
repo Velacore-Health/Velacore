@@ -56,6 +56,19 @@
   to = "/programs/:slug.html"
   status = 200
 
+# Nov 30 2026: the compounding pharmacy article lost 503A from its address. The old address forwards for good.
+[[redirects]]
+  from = "/learn/what-is-a-503a-compounding-pharmacy"
+  to = "/learn/what-is-a-compounding-pharmacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/learn/what-is-a-503a-compounding-pharmacy.html"
+  to = "/learn/what-is-a-compounding-pharmacy"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/learn/:slug"
   to = "/learn/:slug.html"

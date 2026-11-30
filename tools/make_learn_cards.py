@@ -24,7 +24,9 @@ CARDS = {
     "made": ("lifestyle/pharmacy-lab.jpg", 0.5),
     # Nov 18 2026: the peptides card is a Gemini render with the sphere on the left; the words sit in the space on the right.
     "difference": ("lifestyle/learn-peptides.jpg", 1.0),
-    "article-503a": ("lifestyle/goal-vitality.jpg", 0.35),
+    # Nov 30 2026: the compounding pharmacy article shows the balance and bottles, a closer cut of the pharmacy photo,
+    # so no Velacore vial sits beside the pharmacy types. The third number is the share of the photo width kept.
+    "article-pharmacy": ("lifestyle/pharmacy-lab.jpg", 0.0, 0.6),
     "article-sema-tirz": ("products/learn-sema-tirz.jpg", 0.5),
     "article-microdosing": ("products/learn-microdosing.jpg", 0.5),
     "article-glp1-online": ("lifestyle/learn-glp1-online.jpg", 0.5),
@@ -34,7 +36,7 @@ WIDTHS = (480, 960)
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, (rel, focus) in CARDS.items():
+    for name, (rel, focus, *zoom) in CARDS.items():
         src = ROOT / "assets-in" / rel
         if not src.exists():
             print(f"MISSING {src.relative_to(ROOT).as_posix()}")
@@ -42,6 +44,9 @@ def main():
         # widest 3 by 2 window that fits, slid to the focus point
         crop = (f"crop='min(iw,ih*3/2)':'min(ih,iw*2/3)':"
                 f"'(iw-min(iw,ih*3/2))*{focus}':'(ih-min(ih,iw*2/3))/2'")
+        if zoom:
+            z = zoom[0]
+            crop = f"crop='iw*{z}':'iw*{z}*2/3':'(iw-iw*{z})*{focus}':'(ih-iw*{z}*2/3)*0.6'"
         for w in WIDTHS:
             amount = 0.7 if w == 480 else 0.5
             dst = OUT / f"{name}-{w}.webp"

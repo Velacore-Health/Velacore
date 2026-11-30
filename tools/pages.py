@@ -66,7 +66,7 @@ PAGES = [
                 "If the clinician prescribes, a licensed compounding pharmacy prepares your medication to that prescription and ships it to you. Ongoing plans ship every four weeks.",
                 "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
                 "For the Semaglutide, Tirzepatide and Microdosing GLP-1 programs, labs are not required before your first prescription. The clinician orders them only if they decide labs are needed. For the Semaglutide and Tirzepatide programs, baseline labs the clinician orders are done at a national laboratory at no cost to you. For other programs the clinician will tell you if labs are recommended.",
-                'A compounding pharmacy prepares a medication to a valid prescription. Our article on <a href="learn/what-is-a-503a-compounding-pharmacy.html">503A and 503B compounding pharmacies</a> explains the two types.',
+                'A compounding pharmacy prepares a medication to a valid prescription. Our article on <a href="learn/what-is-a-compounding-pharmacy.html">what a compounding pharmacy is</a> explains the two types.',
             ]),
             ("Ongoing reviews and support", [
                 "A prescription is not a one-time event. The clinician reviews your intake updates on a schedule that depends on the program.",

@@ -5,15 +5,15 @@
 
 ARTICLES = [
     {
-        "slug": "what-is-a-503a-compounding-pharmacy",
+        "slug": "what-is-a-compounding-pharmacy",  # was what-is-a-503a-compounding-pharmacy until Nov 30 2026; netlify.toml forwards the old address
         "hero": ("lifestyle/pharmacy-lab", "A pharmacist in a clean room weighing powder on a balance"),
-        "title": "What Is a 503A Pharmacy? 503A vs 503B",
-        "meta": "A 503A pharmacy compounds medication for one patient from a prescription. How it differs from a 503B outsourcing facility, and who regulates each.",
-        "h1": "What is a 503A compounding pharmacy, and how is it different from 503B?",
+        "title": "What Is a Compounding Pharmacy?",
+        "meta": "A compounding pharmacy prepares a medication to a prescription. The two federal categories, 503A and 503B, how they differ, and who regulates each.",
+        "h1": "What is a compounding pharmacy?",
         "topic": "Pharmacy",
         "published": "2026-11-13",
         "reviewed": "2026-11-30",
-        "answer": "A 503A compounding pharmacy is a state-licensed pharmacy that prepares a medication for one named patient after it receives a valid prescription for that patient. A 503B outsourcing facility is a different category that registers with the FDA and follows manufacturing rules. The two are named after sections 503A and 503B of the Federal Food, Drug, and Cosmetic Act.",
+        "answer": "A compounding pharmacy prepares a medication by combining, mixing or altering ingredients to a prescription. Federal law sets out two categories. A 503A compounding pharmacy is a state-licensed pharmacy that prepares a medication for one named patient after it receives a valid prescription for that patient. A 503B outsourcing facility registers with the FDA and follows manufacturing rules. The two are named after sections 503A and 503B of the Federal Food, Drug, and Cosmetic Act.",
         "sections": [
             ("What 503A means", [
                 "The FDA describes compounding as a practice in which a licensed pharmacist or a licensed physician combines, mixes or alters ingredients of a drug to create a medication tailored to the needs of an individual patient.",

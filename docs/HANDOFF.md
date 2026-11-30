@@ -47,6 +47,8 @@ Bryan is non-technical: explain steps plainly and don't assume knowledge.
 
 ## Status as of Nov 13, 2026 (newest; read first)
 
+Nov 30 2026, evening, twentieth push, on Dourado's "Yes, change and push": he saw the Learn card put our vials under a 503A headline. The article is now What is a compounding pharmacy, address /learn/what-is-a-compounding-pharmacy, the old address forwards by two rules in netlify.toml, and its card shows the pharmacy bench with no vials. vc-reviewer PASS. Also in from vc-ads the same hour: docs/gym-ads-research-nov30.md, twenty headlines and a FOR VALE block; next, vc-reviewer rules on them, then the fifth poster set. vc-ads warns that FDA letters of Mar 3 2026 named compounded drugs shown under a telehealth firm's own brand, so no labelled vial on gym screens, and the same question for the site's product photos goes to the attorney. The Tebra 29 percent figure in the Crunch plan could not be confirmed; recheck or remove.
+
 Nov 30 2026, evening, nineteenth push, on Dourado's "go ahead and push the new stuff to the site": 21 commits, 92cbbf1 to a13fef6, the 503A text and photo batches, video visits at no extra cost, the home button labels and the centered weight photo. vc-reviewer ship review PASS; both checks at baseline before the push. Checked live within a minute: the program pages carry the new wording, 12 key pages return 200, the 404 page returns 404, the live video and Tirzepatide photo are byte for byte the committed files, the full live audit shows 1 fail, the nine Start placeholders, 19 pass, and the live home page fits at 375 with no broken image. Not checked: a real phone, Safari.
 
 Nov 30 2026, end of session handoff, read this first. Where things stand and what waits on Dourado:

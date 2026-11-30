@@ -177,14 +177,14 @@ def page(a):
 
 # Learn hub card photo per article, files in public/images/learn/cards/<name>-480 and -960.
 CARD_PHOTO = {
-    "what-is-a-503a-compounding-pharmacy": "article-503a",
+    "what-is-a-compounding-pharmacy": "article-pharmacy",  # Nov 30 2026, Dourado: no vials on this card, so no product reads as tied to a pharmacy type
     "semaglutide-vs-tirzepatide": "article-sema-tirz",
     "what-is-microdosing-glp-1": "article-microdosing",
     "how-to-get-a-glp-1-prescription-online": "article-glp1-online",
 }
-PRODUCT_CARDS = {"article-503a", "article-sema-tirz", "article-microdosing"}
+PRODUCT_CARDS = {"article-sema-tirz", "article-microdosing"}
 # Phone close-ups of one label, from tools/make_thumbs.py. The phone picture of the GLP-1 online card has no label.
-PHONE_THUMB = {"what-is-a-503a-compounding-pharmacy": "nad", "what-is-microdosing-glp-1": "microdosing"}  # the comparison card keeps both vials so neither drug is singled out
+PHONE_THUMB = {"what-is-microdosing-glp-1": "microdosing"}  # the comparison card keeps both vials so neither drug is singled out
 
 
 def between(text, start, end, new):
