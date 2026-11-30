@@ -11,7 +11,8 @@ Source: assets-in/lifestyle/goal-weight.jpg, 2400 by 1792. Output: public/images
 
 The same evening Dourado asked for the style across the site, so the tool also makes the top of the home page from
 the six-vial photo, assets-in/lifestyle/hero-group.jpg: hub-<size>.webp and hub-phone-800.webp with their fronts.
-On phones six vials would be too small, so the two outer ones are painted out with the backdrop and four remain.
+On phones six vials would be too small, so only the four middle ones are placed. Since late Nov 30 the vials of
+the hub are saved one by one, hub-<name>.webp and hub-phone-<name>.webp, and the hub picture itself is empty backdrop.
 """
 import subprocess
 import sys
@@ -37,7 +38,8 @@ JOBS = [
     }},
     {"src": "goal-vitality.jpg", "box": (705, 1694, 322, 1436), "side": 400, "cuts": {"gtile-vitality": TILE}},
     {"src": "goal-hormone.jpg", "box": (974, 1433, 271, 1437), "side": 400, "cuts": {"gtile-hormone": TILE}},
-    {"src": "hero-group.jpg", "box": (284, 2133, 527, 1297), "side": 200, "cuts": {
+    {"src": "hero-group.jpg", "box": (284, 2133, 527, 1297), "side": 200,
+     "pieces": ["microdosing", "semaglutide", "tirzepatide", "nad", "glutathione", "sermorelin"], "cuts": {
         "hub": (1.9, 0.55, 0.325, (1280, 2000), None),
         "hub-phone": (0.95, 0.5, 0.40, (800,), (588, 1836)),      # the four middle vials
     }},
@@ -125,11 +127,64 @@ def save(arr, path, width, alpha=None):
     print("wrote", path.relative_to(ROOT).as_posix(), f"{width} by {oh}")
 
 
+def split_pieces(img, mask, bgrow, names):
+    """Nov 30 2026, Dourado: each vial at the top of the home page is its own link and comes forward when pointed
+    at. So each vial is saved as its own cut-out and the page lays the six over the picture, exactly where they
+    stand in it. At rest nothing changes; pointed at, one cut-out grows a little from its base and covers its own
+    copy in the picture. Emptying the picture instead was tried and left ghosts, the wall is not even enough.
+    Returns a list of (name, left, right, top, bottom) in source pixels."""
+    solid = mask > 128
+    prof = solid.sum(0).astype(np.float32)
+    cols = np.where(prof > 3)[0]
+    x0, x1 = int(cols[0]), int(cols[-1]) + 1
+    n = len(names); step = (x1 - x0) / n
+    # the vials stand shoulder to shoulder, so each border is the thinnest column near where an even split would fall
+    cuts = [x0]
+    for i in range(1, n):
+        c = int(x0 + i * step); w = int(step * 0.3)
+        cuts.append(c - w + int(np.argmin(prof[c - w:c + w])))
+        print("  border", i, "at", cuts[-1], "mask height there", int(prof[cuts[-1]]))
+    cuts.append(x1)
+    runs = [np.arange(cuts[i], cuts[i + 1]) for i in range(n)]
+    boxes = []
+    for name, r in zip(names, runs):
+        rows = np.where(solid[:, r[0]:r[-1] + 1].sum(1) > 0)[0]
+        boxes.append((name, int(r[0]), int(r[-1]) + 1, int(rows[0]) - 4, int(rows[-1]) + 5))
+    return boxes
+
+
+def stage_origin(box, ratio, share, top):
+    VX0, VX1, VY0, VY1 = box
+    sh = int(round((VY1 - VY0) / share)); sw = int(round(sh * ratio))
+    return int(round((VX0 + VX1) / 2 - sw / 2)), int(round(VY0 - top * sh)), sw, sh
+
+
 def main():
     for job in JOBS:
         img = load(ROOT / "assets-in" / "lifestyle" / job["src"])
         mask = vial_mask(img, job["box"], job["side"])
+        pieces = job.get("pieces")
+        if pieces:
+            bgrow = row_backdrop(img, job["side"])
+            boxes = split_pieces(img, mask, bgrow, pieces)
         for name, (ratio, share, top, widths, keep) in job["cuts"].items():
+            if pieces:
+                pic, _ = (img, mask) if keep is None else paint_out(img, mask, bgrow, keep)
+                rgb, _ = cut(pic, mask, job["box"], ratio, share, top)
+                for wd in widths:
+                    save(rgb, OUT / f"{name}-{wd}.webp", wd)
+                x0, y0, sw, sh = stage_origin(job["box"], ratio, share, top)
+                wd = max(widths)
+                for pname, l, r, t, b in boxes:
+                    if keep and not (keep[0] < (l + r) / 2 < keep[1]):
+                        continue
+                    al = mask[t:b, l:r].astype(np.float32)
+                    edge = np.clip(np.minimum(np.arange(r - l), np.arange(r - l)[::-1]) / 10.0, 0, 1)
+                    al = (al * edge[None, :]).astype(np.uint8)      # soft sides, where a vial meets its neighbour
+                    out = max(2, int(round(wd * (r - l) / sw / 2)) * 2)
+                    save(img[t:b, l:r], OUT / f"{name}-{pname}.webp", out, alpha=al)
+                    print(f"  {name} {pname}: left {100 * (l - x0) / sw:.2f}% top {100 * (t - y0) / sh:.2f}% width {100 * (r - l) / sw:.2f}%")
+                continue
             pic, m = (img, mask) if keep is None else paint_out(img, mask, row_backdrop(img, job["side"]), keep)
             rgb, mm = cut(pic, m, job["box"], ratio, share, top)
             for wd in widths:
