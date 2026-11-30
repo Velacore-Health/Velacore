@@ -836,14 +836,30 @@ body.panel-open{overflow:hidden}
 .hub-small a:hover{background:var(--mint-2)}
 .hub-small img{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block}
 .wband{padding:18px 0 48px}
-.wband-panel{margin:0 clamp(8px,1vw,14px);border-radius:28px;background:var(--mint);padding:clamp(36px,5vw,64px) clamp(16px,4vw,48px) clamp(18px,3vw,32px);text-align:center}
-.wband-copy{max-width:660px;margin:0 auto}
-.wband h2{font-size:clamp(2rem,4.4vw,3.4rem);text-wrap:balance;margin:0 0 14px}
-.wband-copy>p{color:var(--ink-soft);font-size:1.08rem;margin:0 auto 22px;max-width:34rem}
 .wband .hero-price{margin:14px 0 0;font-size:.98rem;color:var(--ink)}
-.wband-photo{margin:28px auto 0;max-width:760px}
-.wband-photo img{width:100%;height:auto;border-radius:20px;display:block}
-.wband-photo figcaption{font-size:.85rem;color:var(--ink-faint);margin-top:10px}
+/* Weight band, Nov 30 2026, Dourado: one picture end to end, the vials the hero and in front of the headline, the way
+   Hims layers product over type. Two pictures from tools/make_weight_hero.py line up exactly; the headline sits
+   between them. Wide screens lay the lede and the button over the foot of the picture, either side of the vials. */
+.wband-panel{position:relative;margin:0 clamp(8px,1vw,14px);border-radius:28px;overflow:hidden;background:#EAF5EF}
+.wband-stage{position:relative;aspect-ratio:1280/800}
+.wband-stage picture,.wband-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wband-stage img{object-fit:cover}
+.wband h2{position:absolute;left:0;right:0;top:5.5%;margin:0;padding:0 3%;text-align:center;font-size:clamp(2.2rem,7.2vw,7.8rem);line-height:.96;letter-spacing:-.035em;color:var(--ink)}
+.wband h2 span{display:block}
+.wband-copy{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 clamp(20px,3.4vw,56px) clamp(20px,3vw,48px);pointer-events:none}
+.wband-copy>*{pointer-events:auto}
+.wband-lede{max-width:15rem;margin:0;text-align:left;color:var(--ink);font-size:1.02rem;line-height:1.45}
+.wband-cta{text-align:right;max-width:20rem}
+.wband .wband-cta .hero-price{margin:12px 0 0;font-size:.95rem;color:var(--ink)}
+@media (max-width:1000px){
+  .wband-copy{position:static;flex-direction:column;align-items:center;gap:18px;padding:22px 20px 28px;text-align:center;background:#FBF6F1}
+  .wband-lede{text-align:center;max-width:32rem}
+  .wband-cta{text-align:center;max-width:none}
+}
+@media (max-width:700px){
+  .wband-stage{aspect-ratio:800/1066}
+  .wband h2{font-size:clamp(2rem,11.2vw,4.4rem);top:5%}
+}
 .wband-foot{padding-top:26px;display:grid;gap:16px;justify-items:center;text-align:center}
 .wband-foot .hero-trust{grid-template-columns:repeat(4,auto);max-width:none;gap:10px 26px}
 @media (max-width:1000px){.hub-small{grid-template-columns:repeat(2,1fr)}.wband-foot .hero-trust{grid-template-columns:1fr 1fr;text-align:left}}
@@ -1196,7 +1212,6 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 @media (min-width:701px) and (max-width:1299px){.hub-card img{object-position:50% 50%}}
 @media (min-width:1300px){.hub-weight img{object-position:50% 50%}}
 /* Nov 20 2026, Dourado: the three-vial photo uses a closer cut in the weight section on phones and on the Weight goal card at every width except 421 to 580 px, where its own square cut is served. Nov 30 2026: those two use the centered goal-weight-trio cut; goal-weight-hub, which leans right, stays on the big desktop card beside its text */
-.wband-photo picture{display:block}
 /* Nov 20 2026, Dourado, no cut vials: on phones each goal photo fills the card's photo box and is placed so every vial shows whole */
 @media (max-width:420px){.goal-media{position:relative}.goal-media img{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;object-position:50% 50%}.goal-tile[data-goal="vitality"] .goal-media img{object-position:50% 44%}.goal-tile[data-goal="hormone"] .goal-media img{object-position:50% 40%}}
 /* Nov 20 2026, Dourado, nothing overlapping: on the taller 4 by 5 program cards the photo shows its full top, so the vial cap sits below the category label */
