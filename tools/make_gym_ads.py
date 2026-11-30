@@ -25,21 +25,28 @@ PHOTO = ROOT / "assets-in" / "lifestyle" / "goal-weight.jpg"
 MARK = ROOT / "public" / "logo-mark.svg"
 # Fine print per vc-reviewer Nov 30 2026: independent clinician, the illustration note from BRAND.md for labeled vials,
 # adults only since a gym screen cannot be age-targeted, and the site's exact FDA sentence.
+FINE_NO_PHOTO = ("Prescription required. For adults 18 and over. An independent licensed clinician decides whether a program is "
+                 "appropriate for you. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.")
 FINE = ("Prescription required. For adults 18 and over. An independent licensed clinician decides whether a program is "
         "appropriate for you. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or "
         "efficacy. Product images are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy "
         "and may look different.")
 
-# Nov 30 2026, Dourado asked for more edge. Headlines by vc-copy, every fact already on the live site; the calm first set
-# is in git history. Dourado's "New year, new you" was ruled out: next to a GLP-1 vial in a gym it reads as a weight promise.
+# Nov 30 2026, fourth set. Dourado rejected the service jokes and the dark green. vc-reviewer blocked his GPS idea, and any
+# "isn't cheating" line, as an implied outcome claim. These answer the four hesitations found in industry surveys:
+# embarrassment about asking, fear of being brushed off, not knowing the price, not knowing where to start. Lines by vc-copy.
+# Not usable, checked against the site and OpenLoop's terms: no blood work, discreet, no pharmacy counter, shipping included.
+STATE = "GLP-1 programs. A licensed clinician in your state decides."
+# "A clinician decides" rather than "No consultation fee": the fee line waits for the signed agreement, vc-reviewer.
+PRICED = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. A clinician decides."
 VERSIONS = [
-    ("spotter", "Your spotter can't prescribe.", f"GLP-1 programs. A licensed clinician in your state decides. {PRICE}.", "dark"),
-    # "Not prescribed" rather than "Clinician says no", vc-reviewer: a later refill decision is not refundable once shipped.
-    ("refund", "Not prescribed? Refunded in full.", f"GLP-1 programs, prescribed online. {PRICE}.", "dark"),
-    ("insurance", "Insurance not invited.", f"GLP-1 programs, paid out of pocket. {PRICE}.", "dark"),
-    # January only, then retired. Replaces "The gym is packed. The visit's online.", blocked by vc-reviewer Nov 30 2026: set
-    # against the gym it implies the medication stands in for the workout, and it knocks the host on its own screens.
-    ("new-year", "New year. Start online with a licensed clinician.", f"GLP-1 programs, prescribed online. {PRICE}.", "dark"),
+    ("searched", "Searched GLP-1s. Asked nobody.", STATE, "poster plum"),
+    ("curious", "GLP-1 curious?", STATE, "poster mint"),
+    ("price-first", "We'll say the price first.", PRICED, "poster plum"),
+    ("just-looking", "Just looking? Scan.", PRICED, "poster mint"),
+    ("boring-form", "Step one is a boring form.", STATE, "poster plum"),
+    ("no-shame", "No shame in asking.", STATE, "poster mint"),
+    ("searched-vials", "Searched GLP-1s. Asked nobody.", STATE, "poster vials plum"),
 ]
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8">
@@ -78,6 +85,26 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .dark .scan .code{box-shadow:none}
 .dark .scan p{color:#fff}.dark .scan p small{color:#C9EEDF}
 .dark .fine{background:transparent;color:#B7CBC4}
+/* Poster versions, Nov 30 2026: Dourado found the dark green too quiet beside the white and blue ads on the gym screens.
+   Type first, one flat strong color from the logo family, no photo unless the theme adds "vials". Plum is the logo's
+   magenta end, mint its green end. Pending his pick; the winner goes into docs/BRAND.md. */
+.poster .photo{display:none}
+.poster .copy{width:1700px}
+.poster h1{font-size:190px;line-height:.98;letter-spacing:-6px;margin-top:40px;font-weight:700}
+.poster .sub{font-size:46px;margin-top:30px}
+.poster .scan .code{box-shadow:none}
+.poster .fine{background:transparent;height:100px}
+.poster.vials .photo{display:block;top:66px;right:96px;width:620px;height:660px;border-radius:40px;background-size:auto 1050px;
+  background-position:-392px -196px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.poster.vials .photo::before,.poster.vials .photo::after{display:none}
+.poster.vials .copy{width:1060px}.poster.vials h1{font-size:150px}.poster.vials .fine{height:130px}
+.plum{color:#fff;background:radial-gradient(1100px 800px at 100% 0%,rgba(221,37,218,.50),rgba(221,37,218,0) 60%),linear-gradient(140deg,#5E1A5C,#8E3489)}
+.plum .lockup span,.plum .lockup b,.plum h1,.plum .scan p{color:#fff}
+.plum .sub{color:#F6E6F5}.plum .scan p small{color:#F6E6F5}.plum .fine{color:#EBD3EA}
+.mint{color:#15302A;background:radial-gradient(1100px 800px at 100% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(140deg,#6FC9A4,#8FDDBD)}
+.mint .lockup span,.mint .lockup b,.mint h1,.mint .sub,.mint .scan p,.mint .scan p small{color:#15302A}
+.mint .fine{color:#1F3F37}
+.mint .lockup img{background:#fff;border-radius:50%;padding:9px;height:70px}
 </style></head><body>
 <div class="ad {{THEME}}"><div class="photo"></div>
 <p class="fine">{{FINE}}</p>
@@ -98,12 +125,14 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     code = qr.svg(URL, module=1)
     # Text first, pictures last, so no placeholder can ever match inside the encoded picture data.
-    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{FINE}}", FINE)
+    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
         for slug, head, sub, *theme in VERSIONS:
-            html = base.replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", theme[0] if theme else "")
+            th = theme[0] if theme else ""
+            fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
+            html = base.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
             html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(PHOTO, "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")

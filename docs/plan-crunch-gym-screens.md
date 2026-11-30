@@ -52,14 +52,24 @@ Never, and doubly so in a gym, where the room itself implies weight results:
 
 Made by `python -I tools/make_gym_ads.py`, written to `_private/crunch/ads/`, never committed. The QR code comes from `tools/qr.py`, written here so nothing had to be installed; scan every file with a phone before it goes to EJ.
 
-Bold set, Nov 30 2026, after Dourado asked for more edge: dark pine panel, huge white type, the vials on a bright card. Headlines by vc-copy, all passed by vc-reviewer.
+Fourth set, Nov 30 2026, waiting on Dourado's pick. He rejected the calm set, then the dark pine set of service jokes, both in git history, and asked for lines that speak to people who are curious and hesitant, in a color that stands out beside the white and blue ads on the screens.
 
-- velacore-gym-spotter: "Your spotter can't prescribe." Show EJ the exact line before it airs.
-- velacore-gym-refund: "Not prescribed? Refunded in full."
-- velacore-gym-insurance: "Insurance not invited."
-- velacore-gym-new-year: "New year. Start online with a licensed clinician." January only, then retired.
+What the research said, industry surveys, not our data: half of people fear a doctor would only say diet and exercise, and 29 percent are embarrassed to bring it up, Tebra; 57 percent do not know where to get it and 52 percent think they cannot afford it, Ro. So the ads answer four hesitations: asking, being brushed off, the price, where to start.
 
-Ruled out: "New year, new you" and "It's never too late to start", which read as a weight promise or a pep talk next to a GLP-1 in a gym; "The gym is packed. The visit's online.", blocked because it sets the medication against the workout and knocks the host. The first calm set is in git history.
+Type-led posters, no photo, plum or mint from the logo family. All passed by vc-reviewer:
+
+- velacore-gym-searched: "Searched GLP-1s. Asked nobody."
+- velacore-gym-curious: "GLP-1 curious?"
+- velacore-gym-price-first: "We'll say the price first."
+- velacore-gym-just-looking: "Just looking? Scan."
+- velacore-gym-boring-form: "Step one is a boring form."
+- velacore-gym-no-shame: "No shame in asking."
+
+Also passed and spare: "Your couch. Clinician's call. Your door." "A clinician decides. Not the comments." "It's a question, not a confession." "Skip the office. Not the clinician." "A clinician reviews what you wrote." "It starts with a form."
+
+Blocked by vc-reviewer, do not re-propose: Dourado's "GPS isn't cheating" idea and every "isn't cheating" or tool line, because a charge of cheating assumes a result, so beside a GLP-1 in a gym it is an implied outcome claim; "It's a prescription", which sounds certain; "Ask a licensed clinician", since the first step is a form; "New year, new you"; "The gym is packed. The visit's online." Not usable as facts: no blood work, discreet, no pharmacy counter, shipping included, and no consultation fee until the signed agreement shows it.
+
+Open: plum is the Women's HRT program color in docs/BRAND.md and program colors are not backgrounds there. If Dourado picks plum, the guide changes first.
 
 Before any file goes to EJ: intake links live, the /gym page built and passed, OpenLoop's written OK on patient-facing material if the signed agreement keeps that clause, the refund clause rechecked in the signed agreement, and a phone scan of each file.
 
