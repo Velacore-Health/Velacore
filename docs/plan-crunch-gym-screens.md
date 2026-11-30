@@ -52,9 +52,14 @@ Never, and doubly so in a gym, where the room itself implies weight results:
 
 Made by `python -I tools/make_gym_ads.py`, written to `_private/crunch/ads/`, never committed. The QR code comes from `tools/qr.py`, written here so nothing had to be installed; scan every file with a phone before it goes to EJ.
 
-- velacore-gym-new-year: "New year. Start online with a licensed clinician." January only, then retired, per vc-reviewer: on a gym floor a new year line can read as a weight resolution.
-- velacore-gym-price: "GLP-1 programs, prescribed online. From $179 every 4 weeks."
+Bold set, Nov 30 2026, after Dourado asked for more edge: dark pine panel, huge white type, the vials on a bright card. Headlines by vc-copy, all passed by vc-reviewer.
+
+- velacore-gym-spotter: "Your spotter can't prescribe." Show EJ the exact line before it airs.
 - velacore-gym-refund: "Not prescribed? Refunded in full."
+- velacore-gym-insurance: "Insurance not invited."
+- velacore-gym-new-year: "New year. Start online with a licensed clinician." January only, then retired.
+
+Ruled out: "New year, new you" and "It's never too late to start", which read as a weight promise or a pep talk next to a GLP-1 in a gym; "The gym is packed. The visit's online.", blocked because it sets the medication against the workout and knocks the host. The first calm set is in git history.
 
 Before any file goes to EJ: intake links live, the /gym page built and passed, OpenLoop's written OK on patient-facing material if the signed agreement keeps that clause, the refund clause rechecked in the signed agreement, and a phone scan of each file.
 

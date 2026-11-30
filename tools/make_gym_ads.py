@@ -30,11 +30,16 @@ FINE = ("Prescription required. For adults 18 and over. An independent licensed 
         "efficacy. Product images are illustrations. Your medication is prepared and labeled by a licensed 503A pharmacy "
         "and may look different.")
 
+# Nov 30 2026, Dourado asked for more edge. Headlines by vc-copy, every fact already on the live site; the calm first set
+# is in git history. Dourado's "New year, new you" was ruled out: next to a GLP-1 vial in a gym it reads as a weight promise.
 VERSIONS = [
-    ("new-year", "New year. Start online with a licensed clinician.", f"GLP-1 programs, prescribed online. {PRICE}."),
-    # "Shipping included" is left out until OpenLoop confirms it in writing, vc-reviewer Nov 30 2026.
-    ("price", "GLP-1 programs, prescribed online.", f"{PRICE}."),
-    ("refund", "Not prescribed? Refunded in full.", f"GLP-1 programs, prescribed online. {PRICE}."),
+    ("spotter", "Your spotter can't prescribe.", f"GLP-1 programs. A licensed clinician in your state decides. {PRICE}.", "dark"),
+    # "Not prescribed" rather than "Clinician says no", vc-reviewer: a later refill decision is not refundable once shipped.
+    ("refund", "Not prescribed? Refunded in full.", f"GLP-1 programs, prescribed online. {PRICE}.", "dark"),
+    ("insurance", "Insurance not invited.", f"GLP-1 programs, paid out of pocket. {PRICE}.", "dark"),
+    # January only, then retired. Replaces "The gym is packed. The visit's online.", blocked by vc-reviewer Nov 30 2026: set
+    # against the gym it implies the medication stands in for the workout, and it knocks the host on its own screens.
+    ("new-year", "New year. Start online with a licensed clinician.", f"GLP-1 programs, prescribed online. {PRICE}.", "dark"),
 ]
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8">
@@ -59,8 +64,22 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .scan p{margin:0;font-size:42px;font-weight:600;line-height:1.25}
 .scan p small{display:block;font-size:36px;font-weight:600;color:#0A7A61;margin-top:10px}
 .fine{position:absolute;left:110px;right:110px;bottom:0;height:130px;margin:0;display:flex;align-items:center;font-size:28px;line-height:1.3;color:#5F716A;background:#fff}
+/* Bold version, Nov 30 2026, Dourado asked for more edge: the brand's dark pine panel with its two soft glows, BRAND.md
+   section 2, huge white type, and the vial photo as a bright card so it pops on a gym TV between other ads. */
+.ad.dark{color:#fff;background:radial-gradient(1000px 760px at 100% 0%,rgba(12,143,114,.38),rgba(12,143,114,0) 62%),
+  radial-gradient(900px 700px at 0% 100%,rgba(62,95,192,.30),rgba(62,95,192,0) 62%),linear-gradient(160deg,#173A32,#13291F)}
+.dark .photo{top:66px;right:96px;width:740px;height:790px;border-radius:40px;background-size:auto 1250px;background-position:-465px -233px;
+  box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.dark .photo::before,.dark .photo::after{display:none}
+.dark .copy{width:940px}
+.dark .lockup span,.dark .lockup b{color:#fff}
+.dark h1{color:#fff;font-size:112px;line-height:1;letter-spacing:-3px;margin-top:48px}
+.dark .sub{color:#D7EBE3}
+.dark .scan .code{box-shadow:none}
+.dark .scan p{color:#fff}.dark .scan p small{color:#C9EEDF}
+.dark .fine{background:transparent;color:#B7CBC4}
 </style></head><body>
-<div class="ad"><div class="photo"></div>
+<div class="ad {{THEME}}"><div class="photo"></div>
 <p class="fine">{{FINE}}</p>
 <div class="copy">
   <div class="lockup"><img src="{{MARK}}" alt=""><span>Velacore <b>Health</b></span></div>
@@ -83,17 +102,27 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
-        for slug, head, sub in VERSIONS:
-            html = base.replace("{{HEAD}}", head).replace("{{SUB}}", sub)
+        for slug, head, sub, *theme in VERSIONS:
+            html = base.replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", theme[0] if theme else "")
             html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(PHOTO, "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
+            # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
+            size = pg.evaluate("""() => { const h = document.querySelector('h1'), s = document.querySelector('.scan'),
+                lim = document.querySelector('.fine').getBoundingClientRect().top - 14;
+                let px = parseFloat(getComputedStyle(h).fontSize);
+                const c = document.querySelector('.copy'); c.style.height = 'auto';
+                const fit = () => s.getBoundingClientRect().bottom <= lim;
+                s.style.marginTop = '40px';
+                while (!fit() && px > 60) { px -= 2; h.style.fontSize = px + 'px'; }
+                c.style.height = (lim - c.getBoundingClientRect().top) + 'px'; s.style.marginTop = 'auto';
+                return px; }""")
             over = pg.evaluate("""() => { const c = document.querySelector('.copy'); const f = document.querySelector('.fine');
                 return {scanBottom: Math.round(document.querySelector('.scan').getBoundingClientRect().bottom), subBottom: Math.round(document.querySelector('.sub').getBoundingClientRect().bottom), fineLines: Math.round(f.scrollHeight), fineBottom: Math.round(f.getBoundingClientRect().bottom), copyRight: Math.round(Math.max(...[...c.querySelectorAll('h1,.sub,.fine,.scan p')].map(e => e.getBoundingClientRect().right))),
                         photoLeft: Math.round(document.querySelector('.photo').getBoundingClientRect().left)}; }""")
             out = OUT / f"velacore-gym-{slug}.png"
             pg.locator(".ad").screenshot(path=str(out))
-            print("wrote", out.relative_to(ROOT).as_posix(), over)
+            print("wrote", out.relative_to(ROOT).as_posix(), "headline px", size, over)
         b.close()
 
 
