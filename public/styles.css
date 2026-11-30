@@ -1410,8 +1410,3 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 /* Goal tile names, later Nov 30 2026: Dourado was not sold on capitals here. Back to sentence case like the headline
    at the top of the page, but large: one size for all three, set by the longest word, the feet behind the caps. */
 .goals-grid .goal-tile>h3,.goals-grid .goal-tile[data-goal]>h3{height:18.6cqw;font-size:18.5cqw;text-transform:none;letter-spacing:-.035em;text-indent:0}
-
-/* Program names, later Nov 30 2026, Dourado: match the goal tiles, no capitals. Sentence case, as large as fits. */
-.phero h1{--fs:min(11cqw,calc(88cqw / var(--w)));--ls:-.035em;--lead:0em;padding-left:var(--lead);text-transform:none;height:10.6cqw}
-.phero.lead-plus h1{--lead:.575em}
-@media (max-width:700px){.phero h1{--fs:min(16.5cqw,calc(88cqw / var(--w)));height:23.2cqw}}
