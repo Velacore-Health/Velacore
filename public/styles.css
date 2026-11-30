@@ -1302,3 +1302,66 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 /* Nov 20 2026, Dourado: the 12-week row says what it saves, in dollars. Jade ink keeps 4.5 to 1 on the mint of a
    selected row. */
 .sp-plan-save{grid-column:2 / -1;font-size:.9rem;font-weight:600;color:var(--jade-dark)}
+
+/* Home top, Nov 30 2026: the layered style. One picture, the headline between the backdrop and the six vials. */
+.hub{padding:10px 0 26px;background:var(--paper)}
+.hub::before{content:none}
+.hub-panel{position:relative;margin:0 clamp(8px,1vw,14px);border-radius:28px;overflow:hidden;background:#F9EEE9}
+.hub-stage{position:relative;aspect-ratio:1280/674}
+.hub-stage picture,.hub-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hub-stage img{object-fit:cover}
+.hub h1{position:absolute;left:0;right:0;top:4%;margin:0;padding:0 3%;max-width:none;text-align:center;font-size:clamp(2.2rem,7.4vw,8rem);line-height:1.04;letter-spacing:-.035em;color:var(--ink)}
+.hub h1 span{display:block}
+.hub-copy{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:0 clamp(20px,3.4vw,56px) clamp(14px,2vw,30px)}
+.hub-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 clamp(14px,2vw,30px)}
+.hub-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.hub-links a:hover{text-decoration-thickness:2px}
+.hub-links a:focus-visible{outline:3px solid var(--jade);outline-offset:3px;border-radius:6px}
+.hub-under{max-width:1360px;margin:0 auto;padding:14px clamp(16px,2.4vw,36px) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.hub-under .hub-lede{margin:0;font-size:.95rem;color:var(--ink)}
+.hub-under .hub-note{margin:0;order:0}
+@media (max-width:1000px){
+  .hub-copy{position:static;flex-direction:column;gap:10px;padding:18px 18px 20px}
+  .hub-links{justify-content:center}
+}
+@media (max-width:700px){
+  .hub-panel{border-radius:22px}
+  .hub-stage{aspect-ratio:800/842}
+  .hub h1{font-size:clamp(2rem,11.6vw,4.6rem);top:5%;line-height:1.05;text-wrap:balance}
+  .hub-copy{padding:6px 14px 18px}
+  .hub-links{gap:0 18px}
+  .hub-links a{font-size:.95rem}
+  .hub-under{flex-direction:column}
+}
+
+/* Goal tiles, Nov 30 2026: the layered style. One picture per tile, the goal's name behind the caps. */
+.goals-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+.goals-grid .goal-tile{position:relative;display:block;aspect-ratio:720/972;border:0;border-radius:22px;overflow:hidden;background:#F9EEE9;color:var(--ink)}
+.goal-tile .goal-bg,.goal-tile .goal-front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .5s var(--ease)}
+.goal-tile>h3{position:absolute;left:0;right:0;top:4.5%;margin:0;padding:0 4%;text-align:center;font-size:clamp(1.6rem,2.95vw,2.45rem);line-height:1.05;letter-spacing:-.03em;white-space:nowrap}
+.goals-grid .goal-body{position:absolute;left:0;right:0;bottom:0;padding:0 22px 12px;display:block;text-align:center}
+.goals-grid .goal-body p{margin:0 auto;max-width:19rem;color:var(--ink);font-size:.98rem;line-height:1.4}
+.goals-grid .goal-go{margin:2px 0 0;justify-content:center;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media (hover:hover){.goal-tile:hover .goal-front{transform:scale(1.03)}.goal-tile:hover .goal-go{text-decoration-thickness:2px}}
+@media (prefers-reduced-motion:reduce){.goal-tile .goal-front{transition:none}}
+@media (max-width:860px){
+  .goals-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}
+  .goals-grid .goal-tile{display:block;aspect-ratio:720/800}
+  .goal-tile>h3{font-size:clamp(1.8rem,9vw,2.6rem)}
+  .goals-grid .goal-body{padding:0 16px 6px}
+  .goals-grid .goal-body p{display:none}
+}
+
+/* Why section, Nov 30 2026: the walk photo carries the headline, one picture end to end in the same rounded panel.
+   The headline stays in the trees above the two heads, which start 28 percent down the photo. */
+.section.why{padding-top:0}
+.why-stage{position:relative;margin:0 clamp(8px,1vw,14px) clamp(34px,5vw,64px);border-radius:28px;overflow:hidden;aspect-ratio:1600/894;background:#2E4A3A}
+.why-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.why-stage::after{content:"";position:absolute;inset:0 0 62% 0;background:linear-gradient(180deg,rgba(13,36,30,.74) 0%,rgba(13,36,30,.5) 60%,rgba(13,36,30,0) 100%);pointer-events:none}
+.why-stage h2{position:absolute;z-index:1;left:0;right:0;top:6%;margin:0;padding:0 3%;text-align:center;color:#fff;font-size:clamp(1.5rem,4.7vw,5.2rem);line-height:1.04;letter-spacing:-.035em;text-shadow:0 2px 24px rgba(13,36,30,.45)}
+.why-stage h2 span{display:inline}
+@media (max-width:700px){
+  .why-stage{border-radius:22px;aspect-ratio:3/4}
+  .why-stage img{object-position:64% 0}
+  .why-stage h2{font-size:clamp(1.5rem,7.8vw,3rem);top:3.5%;text-wrap:balance}
+}
