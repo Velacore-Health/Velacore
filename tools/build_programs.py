@@ -687,7 +687,10 @@ def hero_stage(p):
     def pic(suffix, alt, extra):
         return (f'<picture><source media="(max-width:700px)" srcset="../images/products/phero-{slug}-phone-800{suffix}.webp" width="800" height="800" />'
                 f'<img src="../images/products/phero-{slug}-1600{suffix}.webp" width="1600" height="640" alt="{alt}"{extra} /></picture>')
-    return (f'<div class="phero" style="--w:{HERO_W[slug]};--n:{len(p["name"])}">'
+    # NAD+ is centred on its A, so the plus sign hangs to the right; the page balances it with room on the left
+    lead = " lead-plus" if p["name"].endswith("+") else ""
+    width = HERO_W[slug] + (0.642 if lead else 0)
+    return (f'<div class="phero{lead}" style="--w:{width:.2f};--n:{len(p["name"]) + (1 if lead else 0)}">'
             + pic("", f'Illustration: {p["name"]}', ' fetchpriority="high"')
             + f'<h1>{p["name"]}</h1>'
             + pic("-front", "", ' aria-hidden="true"') + '</div>'
