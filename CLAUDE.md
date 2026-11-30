@@ -57,7 +57,7 @@ Git identity is not set globally. Set it for this repo: user.name Bryan Dourado,
 
 Project agents live in `.claude/agents/`. Call them through the Agent tool by name. Each reads CLAUDE.md and COMPLIANCE.md first and signs its work.
 
-- `vc-ads` paid media for Meta and Google: campaign plans, ad copy, tracking, policy checks. Nothing runs before LegitScript.
+- `vc-ads` paid media for Meta and Google: campaign plans, ad copy, tracking, policy checks. Nothing runs on Meta or Google before LegitScript. Local gym screens at Crunch do not wait for LegitScript, Dourado's decision Nov 30 2026; they still run only once the intake links are live and vc-reviewer has passed the ad.
 - `vc-copy` site, legal page, email and ad copy in the Velacore voice.
 - `vc-reviewer` compliance and QA before anything ships. Read-only; returns PASS or BLOCKED.
 

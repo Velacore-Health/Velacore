@@ -24,21 +24,22 @@ Today every Start button leads to a placeholder, because the OpenLoop agreement 
 2. Tell EJ the ad goes up when visits open, and he will get the files then.
 3. Build the ads and the landing page now as drafts, so they are ready the day the intake links arrive.
 
-Open question for Dourado: our written rule says no paid ads run before LegitScript. That rule was written for Meta and Google, which require it. Crunch does not. Whether gym screens wait for LegitScript too is his call.
+LegitScript: decided by Dourado Nov 30 2026, gym screens do not wait for it. Meta and Google still do. The gym ads still need live intake links and a vc-reviewer PASS.
 
 ## The ad
 
 One promise, one picture, one way to act. Static, 1920 by 1080.
 
 - Readable from across a gym floor: a headline of about six words, the price line, the logo, and nothing else.
-- A QR code large enough to scan from a treadmill, at least a third of the screen height, on the right, plus a short web address under it for people who will not scan.
+- A QR code large enough to scan from a treadmill, a third of the screen height, on the left under the words, plus a short web address beside it for people who will not scan. The photo keeps the right side.
 - Brand look from `docs/BRAND.md`: the vial trio photo, pine and white, one accent.
 - The price exactly as the site shows it, every 4 weeks, from the program data.
-- "Prescription required" and the FDA compounded-medication disclaimer, in the site's exact words, in small type on every version.
+- Fine print on every version, at 28 px so it can be read: prescription required, for adults 18 and over since a gym screen cannot be age-targeted, an independent licensed clinician decides, the site's exact FDA sentence, and the note that product images are illustrations and the pharmacy labels the medication.
+- No "Shipping included" until OpenLoop confirms it in writing.
 
 New year angle, allowed:
 
-- "New year. Start with a physician review."
+- "New year. Start online with a licensed clinician."
 - "GLP-1 programs, prescribed online. From $179 every 4 weeks."
 - "Start your visit in a few minutes. Refunded in full if not prescribed."
 
@@ -47,13 +48,23 @@ Never, and doubly so in a gym, where the room itself implies weight results:
 - "New year, new you", "lose", "drop", "transform", any weight number, before and after, body photos, gym or fitness imagery tied to the medication.
 - Anything that suggests the drug improves workouts, energy or recovery.
 
+## The files, built Nov 30 2026
+
+Made by `python -I tools/make_gym_ads.py`, written to `_private/crunch/ads/`, never committed. The QR code comes from `tools/qr.py`, written here so nothing had to be installed; scan every file with a phone before it goes to EJ.
+
+- velacore-gym-new-year: "New year. Start online with a licensed clinician." January only, then retired, per vc-reviewer: on a gym floor a new year line can read as a weight resolution.
+- velacore-gym-price: "GLP-1 programs, prescribed online. From $179 every 4 weeks."
+- velacore-gym-refund: "Not prescribed? Refunded in full."
+
+Before any file goes to EJ: intake links live, the /gym page built and passed, OpenLoop's written OK on patient-facing material if the signed agreement keeps that clause, the refund clause rechecked in the signed agreement, and a phone scan of each file.
+
 ## Where the QR code goes
 
 Per `docs/strategy-ad-list-pages.md`: a matched page, not the home page.
 
 - Address: velacorehealth.com/gym, noindex, out of the menu and sitemap.
 - Content: "What to know before you start a GLP-1 program with Velacore", service facts only, then Start your visit.
-- The QR code adds utm_source=crunch and utm_medium=gym_screen, so visits from the gym are counted apart from everything else.
+- The QR code stays a short address so it scans from a distance. Only the gym ads lead to /gym, so the page address itself counts gym visits; if needed, a Netlify rule can forward /gym with utm_source=crunch and utm_medium=gym_screen added.
 - Built as a hidden draft now and published only when the intake links are live.
 
 ## The Crunch app listing

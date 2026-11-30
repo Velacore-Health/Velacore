@@ -30,7 +30,7 @@ These numbers are his, not ours. We treat the idea as worth testing, not as proo
    - Works: "5 things to know before you start a GLP-1 program with Velacore".
    - Works: "What happens after you press Start your visit".
    - Never: "5 reasons tirzepatide works", "Why semaglutide is better", or any item about results, weight, energy or how someone will feel.
-2. Every item is a fact the site already states, pulled from the program data, never typed fresh: the price every 4 weeks, that an independent licensed physician reviews every request, the 503A pharmacy, shipping, the full refund if not prescribed, how to cancel.
+2. Every item is a fact the site already states, pulled from the program data, never typed fresh: the price every 4 weeks, that a licensed physician or nurse practitioner reviews every request, the 503A pharmacy, shipping, the full refund if not prescribed, how to cancel.
 3. One page per ad angle, and the page title repeats the ad's promise in the same words.
 4. The page ends on the same Start your visit button and Start page as the program page. No second path.
 5. The FDA compounded-medication disclaimer and "prescription required" sit on the page, the same as a program page.
@@ -43,7 +43,7 @@ Each one is an ad plus its matched list page. These match the creative angles in
 
 - How it works: the steps from Start to a shipped prescription.
 - Price and plan: what the price every 4 weeks covers and what it does not.
-- The physician review: who decides, and what happens if you are not prescribed.
+- The clinician review: who decides, and what happens if you are not prescribed.
 - No insurance needed: how paying works without insurance.
 
 ## How we test it
