@@ -1,0 +1,175 @@
+"""Makes the pictures for the home page needle-free section: the four forms in one picture, in front of the headline.
+
+Run from the repo root:  python -I tools/make_needlefree_hero.py
+Nov 30 2026, Dourado asked for this section to be reimagined like the weight band: one picture end to end, the
+products the hero, the headline behind them. The four needle-free forms were photographed one by one, each on the same
+kind of studio backdrop but with the table edge at a different height, so they cannot simply be set side by side.
+
+How it works: on a plain backdrop, every pixel is the backdrop colour of its row times a factor, 1 on empty
+backdrop, less in a shadow, anything at all on the product. Each photo is turned into that factor, the factors are laid
+out on one wide canvas with the products standing on the same line, and the canvas is filled with one shared backdrop.
+Empty backdrop meets empty backdrop, so there are no seams, and every product keeps its own shadow.
+
+Outputs, in public/images/products/:
+  nfree-<w>.webp, nfree-<w>-front.webp              all four, wide screens
+  nfree-a-<w>.webp, nfree-a-<w>-front.webp          the first two, phones, top row
+  nfree-b-<w>.webp                                  the last two, phones, second row
+The -front pictures hold only the products, so the page can slide the headline between the two.
+Sources: assets-in/products/studio/<name>.jpg, 1792 by 2400. Uses ffmpeg and numpy.
+"""
+import subprocess
+import sys
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "assets-in" / "products" / "studio"
+OUT = ROOT / "public" / "images" / "products"
+NAMES = ["semaglutide-oral", "nad-nasal", "nad-oral", "microdosing-oral"]   # the order of the tiles on the page
+W, H = 1792, 2400
+PITCH = 690          # distance between product centres on the canvas, in source pixels
+MARGIN = 140         # empty backdrop left and right of the row
+
+
+def load(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32)
+
+
+def smooth_rows(v, k=31):
+    pad = np.pad(v, ((k // 2, k // 2), (0, 0)), mode="edge")
+    c = np.cumsum(np.vstack([np.zeros((1, v.shape[1]), np.float32), pad]), 0)
+    return (c[k:] - c[:-k]) / k
+
+
+def analyse(img):
+    """Backdrop colour per row, the factor picture, the product mask, and where the product stands."""
+    side = np.concatenate([img[:, :300], img[:, 1500:]], axis=1)
+    bg = smooth_rows(np.median(side, axis=1))
+    ratio = img / np.maximum(bg[:, None, :], 1)
+    # The studio light is not perfectly even, so the factor drifts a little from 1 toward the edges of each photo.
+    # Ease it back to exactly 1 at the left, right and top edges, so one photo's backdrop melts into the next.
+    def ramp(n, width):
+        r = np.clip(np.arange(n, dtype=np.float32) / width, 0, 1)
+        return r * r * (3 - 2 * r)
+    wx = np.minimum(ramp(W, 300), ramp(W, 300)[::-1])[None, :, None]
+    wy = ramp(H, 170)[:, None, None]
+    ratio = 1 + (ratio - 1) * wx * wy
+    # For the mask, allow for the light falling off from left to right: the backdrop of a row runs evenly from the
+    # colour at its left edge to the colour at its right edge.
+    left = smooth_rows(np.median(img[:, :300], axis=1)); right = smooth_rows(np.median(img[:, 1500:], axis=1))
+    t = np.clip((np.arange(W, dtype=np.float32) - 150) / (1646 - 150), 0, 1)[None, :, None]
+    bg2 = left[:, None, :] * (1 - t) + right[:, None, :] * t
+    diff = np.abs(img - bg2).max(2)
+    strong = diff > 30
+    strong[:, :360] = False; strong[:, 1440:] = False
+    rows = np.where(strong.sum(1) > 6)[0]
+    top = int(rows.min())
+    cols = np.where(strong[top:top + 500].sum(0) > 4)[0]
+    cx = int((cols.min() + cols.max()) / 2)
+    base = int(np.where(strong[:, cx - 40:cx + 40].sum(1) > 10)[0].max())
+    raw = diff > 9
+    raw[:, :360] = False; raw[:, 1440:] = False
+    raw[base + 12:] = False                      # nothing below the base is product; that is shadow
+    q = raw[::4, ::4]; hq, wq = q.shape
+    # the inside of the product: whatever the backdrop cannot reach when flooded in from the edges
+    outside = np.zeros_like(q); dq = deque()
+    for x in range(wq):
+        dq.append((0, x)); dq.append((hq - 1, x))
+    for y in range(hq):
+        dq.append((y, 0)); dq.append((y, wq - 1))
+    while dq:
+        y, x = dq.popleft()
+        if y < 0 or x < 0 or y >= hq or x >= wq or outside[y, x] or q[y, x]:
+            continue
+        outside[y, x] = True
+        dq.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
+    solid = ~outside
+    # keep only the piece that holds the product itself, so stray specks on the wall never cover the headline
+    keep = np.zeros_like(q); dq = deque([((top + base) // 8, cx // 4)])
+    while dq:
+        y, x = dq.popleft()
+        if y < 0 or x < 0 or y >= hq or x >= wq or keep[y, x] or not solid[y, x]:
+            continue
+        keep[y, x] = True
+        dq.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
+    mask = np.repeat(np.repeat(keep, 4, 0), 4, 1)[:H, :W]
+    return bg, ratio, mask, cx, top, base
+
+
+def backdrop(height, horizon, wall, table, soft=70):
+    """One shared backdrop: wall colour above the table edge, table colour below, a soft edge between."""
+    y = np.arange(height, dtype=np.float32)
+    t = np.clip((y - horizon) / soft + 0.5, 0, 1)[:, None]
+    grad = np.clip(y / max(1, horizon), 0, 1)[:, None]
+    wall_col = wall * (1 - 0.035 * (1 - grad))      # the wall is a touch deeper toward the top
+    return wall_col * (1 - t) + table * t
+
+
+def compose(items, height, base_y, horizon, wall, table):
+    """items: list of (ratio, mask, cx, base). Returns the picture and the product mask on one canvas."""
+    width = MARGIN * 2 + PITCH * len(items)
+    fac = np.ones((height, width, 3), np.float32)
+    msk = np.zeros((height, width), np.float32)
+    for i, (ratio, mask, cx, base) in enumerate(items):
+        ccx = MARGIN + PITCH // 2 + i * PITCH
+        dx, dy = ccx - cx, base_y - base
+        x0s, x1s = max(0, -dx), min(W, width - dx)
+        y0s, y1s = max(0, -dy), min(H, height - dy)
+        ys, xs = slice(y0s + dy, y1s + dy), slice(x0s + dx, x1s + dx)
+        fac[ys, xs] *= ratio[y0s:y1s, x0s:x1s]
+        msk[ys, xs] = np.maximum(msk[ys, xs], mask[y0s:y1s, x0s:x1s])
+    bg = backdrop(height, horizon, wall, table)
+    pic = np.clip(bg[:, None, :] * fac, 0, 255).astype(np.uint8)
+    for axis in (0, 1):
+        msk = (np.roll(msk, 1, axis) + msk * 2 + np.roll(msk, -1, axis)) / 4
+    return pic, np.clip(msk * 255, 0, 255).astype(np.uint8)
+
+
+def save(arr, path, width, alpha=None):
+    h, w = arr.shape[:2]
+    oh = int(round(width * h / w / 2)) * 2
+    fmt, data = ("rgb24", arr) if alpha is None else ("rgba", np.dstack([arr, alpha]))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", fmt, "-s", f"{w}x{h}", "-i", "-",
+                    "-vf", f"scale={width}:{oh}:flags=lanczos", "-c:v", "libwebp", "-quality", "86", str(path)],
+                   input=np.ascontiguousarray(data).tobytes(), check=True)
+    print("wrote", path.relative_to(ROOT).as_posix(), f"{width} by {oh}")
+
+
+def main():
+    parts = []
+    for n in NAMES:
+        bg, ratio, mask, cx, top, base = analyse(load(SRC / f"{n}.jpg"))
+        parts.append((n, bg, ratio, mask.astype(np.float32), cx, top, base))
+        print(n, "centre", cx, "top", top, "base", base, "height", base - top)
+    wall = np.median(np.stack([p[1][120] for p in parts]), 0)
+    table = np.median(np.stack([p[1][2300] for p in parts]), 0)
+    print("panel colour under the picture:", "#%02X%02X%02X" % tuple(int(round(v)) for v in table))
+    tallest = max(p[6] - p[5] for p in parts)
+
+    def build(sel, top_share, tall_share, tail):
+        # tall_share: the share of the picture height the tallest product takes; tail: backdrop below the bases
+        height = int(round(tallest / tall_share))
+        base_y = int(round(top_share * height + tallest))
+        height = base_y + int(round(tail * height))
+        horizon = base_y - int(tallest * 0.56)
+        items = [(p[2], p[3], p[4], p[6]) for p in sel]
+        return compose(items, height, base_y, horizon, wall, table)
+
+    pic, m = build(parts, 0.17, 0.74, 0.07)
+    for wd in (1280, 2000):
+        save(pic, OUT / f"nfree-{wd}.webp", wd)
+        save(pic, OUT / f"nfree-{wd}-front.webp", wd, alpha=m)
+    pa, ma = build(parts[:2], 0.24, 0.68, 0.06)
+    save(pa, OUT / "nfree-a-800.webp", 800)
+    save(pa, OUT / "nfree-a-800-front.webp", 800, alpha=ma)
+    pb, _ = build(parts[2:], 0.07, 0.86, 0.06)
+    save(pb, OUT / "nfree-b-800.webp", 800)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

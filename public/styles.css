@@ -837,6 +837,39 @@ body.panel-open{overflow:hidden}
 .hub-small img{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block}
 .wband{padding:18px 0 48px}
 .wband .hero-price{margin:14px 0 0;font-size:.98rem;color:var(--ink)}
+/* Needle-free section, Nov 30 2026, Dourado asked for it reimagined like the weight band: the four forms in one picture
+   from tools/make_needlefree_hero.py, the headline behind them, and each name and price set straight under its
+   product with no card. The tile pictures stay in the markup for the goal chooser script but are not shown here.
+   Phones show two products a row, each row its own picture, with the names under each row. */
+.nfree{border-radius:28px;overflow:hidden;background:#F7F2EC}
+.nfree-stage{position:relative;aspect-ratio:1280/970}
+.nfree-stage picture,.nfree-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nfree-stage img{object-fit:cover}
+.nfree h2{position:absolute;left:0;right:0;top:3.5%;margin:0;padding:0 3%;text-align:center;font-size:clamp(2.6rem,9.4vw,7.6rem);line-height:1.02;letter-spacing:-.035em;color:var(--ink)}
+.nfree .nfree-list{grid-template-columns:repeat(4,1fr);gap:0;padding:4px 4.6% 0}
+.nfree .nfree-list li{background:none;border:0}
+.nfree .nfree-list a{display:block;background:none;border:0;border-radius:14px;overflow:visible;text-align:center;padding:6px 10px 14px;height:100%}
+.nfree .nfree-list a:hover b{color:var(--jade-deep,#0A6B55)}
+.nfree .nfree-list img{display:none}
+.nfree .nfree-list b{padding:0 0 4px;font-size:1.22rem}
+.nfree .nfree-list p{padding:0;font-size:.95rem;color:var(--ink-soft)}
+.nfree-row2{display:none}
+.nfree-foot{padding:22px 5% 40px;text-align:center}
+.nfree-foot .section-sub{margin:0 auto 20px;max-width:46ch}
+.nfree-foot .blk-actions{justify-content:center;margin-top:0}
+@media (max-width:700px){
+  .nfree{display:grid;grid-template-columns:1fr 1fr}
+  .nfree-stage{grid-column:1/-1;order:1;aspect-ratio:800/1208}
+  .nfree h2{font-size:clamp(2.4rem,15.5vw,5rem);top:3%}
+  .nfree .nfree-list{display:contents}
+  .nfree .nfree-list li{display:block;order:4;padding:0 4px 18px}
+  .nfree .nfree-list li:nth-child(-n+2){order:2}
+  .nfree .nfree-list a{display:block;padding:0 6px 8px}
+  .nfree .nfree-list b{font-size:1.05rem}
+  .nfree .nfree-list p{font-size:.9rem}
+  .nfree-row2{display:block;grid-column:1/-1;order:3;width:100%;height:auto}
+  .nfree-foot{grid-column:1/-1;order:5;padding:8px 20px 28px}
+}
 /* Weight band, Nov 30 2026, Dourado: one picture end to end, the vials the hero and in front of the headline, the way
    Hims layers product over type. Two pictures from tools/make_weight_hero.py line up exactly; the headline sits
    between them. Wide screens lay the lede and the button over the foot of the picture, either side of the vials. */
@@ -844,7 +877,7 @@ body.panel-open{overflow:hidden}
 .wband-stage{position:relative;aspect-ratio:1280/800}
 .wband-stage picture,.wband-stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wband-stage img{object-fit:cover}
-.wband h2{position:absolute;left:0;right:0;top:5.5%;margin:0;padding:0 3%;text-align:center;font-size:clamp(2.2rem,7.2vw,7.8rem);line-height:.96;letter-spacing:-.035em;color:var(--ink)}
+.wband h2{position:absolute;left:0;right:0;top:4.5%;margin:0;padding:0 3%;text-align:center;font-size:clamp(2.2rem,7vw,7.6rem);line-height:1.06;letter-spacing:-.035em;color:var(--ink)}
 .wband h2 span{display:block}
 .wband-copy{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 clamp(20px,3.4vw,56px) clamp(20px,3vw,48px);pointer-events:none}
 .wband-copy>*{pointer-events:auto}
@@ -858,7 +891,7 @@ body.panel-open{overflow:hidden}
 }
 @media (max-width:700px){
   .wband-stage{aspect-ratio:800/1066}
-  .wband h2{font-size:clamp(2rem,11.2vw,4.4rem);top:5%}
+  .wband h2{font-size:clamp(2rem,11vw,4.4rem);top:4.5%;line-height:1.05}
 }
 .wband-foot{padding-top:26px;display:grid;gap:16px;justify-items:center;text-align:center}
 .wband-foot .hero-trust{grid-template-columns:repeat(4,auto);max-width:none;gap:10px 26px}
