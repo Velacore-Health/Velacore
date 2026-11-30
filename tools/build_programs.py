@@ -672,7 +672,30 @@ def render_start(p, choice=None):
     return s
 
 
+# Top of each program page, Nov 30 2026, the layered style Dourado approved: one picture end to end, the program name in
+# spaced capitals between the backdrop and the product. Pictures come from tools/make_program_hero.py. The number is
+# the width of the name in capitals, in ems of the headline font, measured in the browser; the page uses it to size
+# and space the name so it runs across the picture. A program without pictures keeps the older two-column top.
+HERO_W = {"tirzepatide": 6.01, "semaglutide": 6.97, "microdosing": 10.68, "nad": 2.81, "glutathione": 6.92, "sermorelin": 6.46}
+
+
+def hero_stage(p):
+    slug = p["slug"]
+    img = ROOT / "public" / "images" / "products"
+    if slug not in HERO_W or not (img / f"phero-{slug}-1600-front.webp").exists():
+        return ""
+    def pic(suffix, alt, extra):
+        return (f'<picture><source media="(max-width:700px)" srcset="../images/products/phero-{slug}-phone-800{suffix}.webp" width="800" height="800" />'
+                f'<img src="../images/products/phero-{slug}-1600{suffix}.webp" width="1600" height="640" alt="{alt}"{extra} /></picture>')
+    return (f'<div class="phero" style="--w:{HERO_W[slug]};--n:{len(p["name"])}">'
+            + pic("", f'Illustration: {p["name"]}', ' fetchpriority="high"')
+            + f'<h1>{p["name"]}</h1>'
+            + pic("-front", "", ' aria-hidden="true"') + '</div>'
+            + '<div class="container"><p class="img-note phero-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>')
+
+
 def page(p):
+    stage = hero_stage(p)
     media = f'<img class="tcard-photo" src="../images/{p["image"]}"{prod_srcset(p["image"], "../", "(max-width:900px) 92vw, 560px")} width="{img_size(p["image"])[0]}" height="{img_size(p["image"])[1]}" alt="Illustration: {p["name"]}" fetchpriority="high" />' if p["image"] and (ROOT / "public" / "images" / p["image"]).exists() else '<img class="brand-tile" src="../logo-mark.svg" alt="" width="119" height="128" />'
     plans = "\n".join(
         f'''          <label class="plan-option">
@@ -763,20 +786,21 @@ def page(p):
   {side_panel("../")}
 
   <main>
-    <section class="prog-hero">
+    <section class="prog-hero{" has-stage" if stage else ""}">
+      {stage}
       <div class="container">
         <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#treatments">Treatments</a> / {p["name"]}</p>
         <div class="prog-grid">
           <div class="prog-copy">
-            <h1>{p["name"]}</h1>
+            {"" if stage else "<h1>" + p["name"] + "</h1>"}
             <p class="prog-cat"><span class="tcard-cat">{p["cat"]}</span></p>
             <p class="hero-lede">{p["lede"]}</p>
             <ul class="hero-chips">{chips}</ul>
             <ul class="facts">{facts}</ul>
           </div>
           <div class="prog-side">
-            <div class="tcard prog-media"><div class="tcard-media">{media}</div></div>
-            <p class="img-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
+            {"" if stage else '<div class="tcard prog-media"><div class="tcard-media">' + media + '</div></div>'}
+            {"" if stage else '<p class="img-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>'}
             <div class="price-box" id="priceBox">
               <div class="pb-head">{pb_thumb(p)}<div class="pb-price">
               <div class="price-top">

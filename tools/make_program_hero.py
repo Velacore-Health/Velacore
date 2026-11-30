@@ -1,0 +1,77 @@
+"""Makes the picture at the top of each program page: the product on a wide studio backdrop, in two layers.
+
+Run from the repo root:  python -I tools/make_program_hero.py
+Nov 30 2026, Dourado approved the layered style for the program pages: one picture end to end, the program name in
+spaced capitals behind the product. Each program gets a wide picture for desktop and a square one for phones, and for
+each a -front copy that holds only the product, so the page can set the name between the two.
+
+The studio photo is tall and the stage is wide, so the photo's plain backdrop is carried on to the left and right,
+row by row. The product is found with the same code as tools/make_needlefree_hero.py.
+
+Outputs, in public/images/products/:
+  phero-<slug>-1600.webp, phero-<slug>-1600-front.webp        1600 by 640
+  phero-<slug>-phone-800.webp, phero-<slug>-phone-800-front.webp   800 by 800
+Sources: assets-in/products/studio/<slug>.jpg, 1792 by 2400. Uses ffmpeg and numpy.
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # python -I leaves the tools folder off the path
+from make_needlefree_hero import H, OUT, SRC, W, analyse, load, save
+
+SLUGS = ["tirzepatide", "semaglutide", "microdosing", "nad", "glutathione", "sermorelin"]
+# name: (width over height, share of the height the product takes, where its top sits, output width)
+CUTS = {"": (2.5, 0.70, 0.235, 1600), "-phone": (1.0, 0.70, 0.215, 800)}
+
+
+def smooth_cols(a, k=41):
+    """Blur each row sideways a little, so a stretched edge column carries no grain."""
+    pad = np.pad(a, ((0, 0), (k // 2, k // 2), (0, 0)), mode="edge")
+    c = np.cumsum(np.concatenate([np.zeros((a.shape[0], 1, 3), np.float32), pad], 1), 1)
+    return (c[:, k:] - c[:, :-k]) / k
+
+
+def compose(img, mask, cx, top, base, r, share, top_at):
+    """Cut a wide stage out of the tall photo. Where the stage runs past the photo, its plain backdrop is carried on:
+    each row continues in the colour it has at the photo's edge, so the table line stays where the camera saw it."""
+    ph = base - top
+    sh = int(round(ph / share)); sw = int(round(sh * r))
+    y0 = int(round(top - top_at * sh)); x0 = cx - sw // 2
+    pad = max(0, -x0, -y0, x0 + sw - W, y0 + sh - H)
+    soft = img.copy()
+    soft[:, :60] = smooth_cols(img)[:, :60]; soft[:, -60:] = smooth_cols(img)[:, -60:]
+    for x in range(60):                                   # ease the outer columns into the edge colour of each row
+        k = x / 60.0
+        soft[:, x] = soft[:, x] * k + np.median(img[:, :40], axis=1) * (1 - k)
+        soft[:, W - 1 - x] = soft[:, W - 1 - x] * k + np.median(img[:, W - 40:], axis=1) * (1 - k)
+    big = np.pad(soft, ((pad, pad), (pad, pad), (0, 0)), mode="edge")
+    # The shadow falls to the right and reaches the photo's edge. Carried on, it would run to the end of the stage,
+    # so past the right edge each row eases over 500 pixels into its colour at the left edge, which has no shadow.
+    if pad:
+        d = np.arange(pad, dtype=np.float32)
+        k = np.clip(d / 500, 0, 1); k = (k * k * (3 - 2 * k))[None, :, None]
+        left = big[:, pad:pad + 1]
+        big[:, pad + W:] = big[:, pad + W:] * (1 - k) + left * k
+    bigm = np.pad(mask, ((pad, pad), (pad, pad)), mode="constant")
+    sl = (slice(y0 + pad, y0 + pad + sh), slice(x0 + pad, x0 + pad + sw))
+    m = bigm[sl]
+    for axis in (0, 1):
+        m = (np.roll(m, 1, axis) + m * 2 + np.roll(m, -1, axis)) / 4
+    return np.clip(big[sl], 0, 255).astype(np.uint8), np.clip(m * 255, 0, 255).astype(np.uint8)
+
+
+def main():
+    for s in SLUGS:
+        img = load(SRC / f"{s}.jpg")
+        _, _, mask, cx, top, base = analyse(img)
+        for suffix, (r, share, top_at, wd) in CUTS.items():
+            pic, m = compose(img, mask.astype(np.float32), cx, top, base, r, share, top_at)
+            save(pic, OUT / f"phero-{s}{suffix}-{wd}.webp", wd)
+            save(pic, OUT / f"phero-{s}{suffix}-{wd}-front.webp", wd, alpha=m)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
