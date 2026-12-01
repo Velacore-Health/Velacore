@@ -42,7 +42,7 @@ Prescription required. For adults 18 and over. GLP-1 programs are for adults 18 
 
 Three questions for your team:
 1. Does the app show the 1080 by 600 picture whole, or crop it?
-2. Since there is no discount, what does the offer tag on the picture show? We'd want it to show nothing that reads as a discount.
+2. Since there is no discount, what will our listing show inside the Crunch app under the Deals tab, for example on the red offer tag over the picture? We'd want it to show nothing that reads as a discount.
 3. Is there a character limit on the rules and restrictions?
 
 Thanks again,
