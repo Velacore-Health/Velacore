@@ -1565,3 +1565,33 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 @media (hover:hover){.mega-item:hover{background:none}.mega-item:hover b{color:var(--jade-dark)}.mega-item:hover img.mega-cut{transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.mega-item img.mega-cut,.mega-item b{transition:none}.mega-item:hover img.mega-cut{transform:none}}
 .mega-col h4:not(:first-child){margin-top:18px}
+
+/* One chooser on the home page, Dec 1 2026: a card per goal, then the program cards it filters */
+.cats{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:10px;max-width:1100px;margin:0 auto 14px}
+.cat{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr 56px;align-items:center;gap:12px;min-height:84px;padding:10px 12px 10px 18px;border:0;border-radius:18px;background:#fff;color:var(--ink);font:inherit;font-weight:600;line-height:1.25;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 1px 2px rgba(21,48,42,.06),0 8px 22px -14px rgba(21,48,42,.28);transition:color .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
+.cat{--hov:linear-gradient(135deg,#15302A 0%,#2E5A50 100%)}
+.cat[data-filter="weight"]{--hov:linear-gradient(135deg,#7E2A7B 0%,#9B3D97 100%)}
+.cat[data-filter="hormone"]{--hov:linear-gradient(135deg,#05594A 0%,#0A8268 100%)}
+.cat[data-filter="vitality"]{--hov:linear-gradient(135deg,#2A4596 0%,#4A6BD0 100%)}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hov);opacity:0;transition:opacity .55s var(--ease)}
+.cat img{width:56px;height:64px;object-fit:contain;display:block;transition:transform .5s var(--ease)}
+.cat img.panel-logo{object-fit:contain;padding:8px}
+.cat.is-active{color:#fff}
+.cat.is-active::before{opacity:1}
+.cat:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+.cat:active{transform:translateY(-1px)}
+@media (hover:hover){.cat:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,48,42,.08),0 18px 34px -16px rgba(21,48,42,.42)}.cat:hover img{transform:scale(1.07)}}
+.cats-all{text-align:center;margin:0 0 26px}
+.cats-all .filter:not(.is-active){border-color:var(--pine);color:var(--ink)}
+.cats-all .filter.is-active{visibility:hidden}
+#goals .prow-track{justify-content:safe center}
+.cats-trust{grid-template-columns:repeat(3,auto);justify-content:center;max-width:none;margin:22px 0 6px}
+@media (min-width:901px){.why .pillars{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){
+  .cats{grid-template-columns:1fr 1fr}
+  .cat{min-height:76px;grid-template-columns:1fr 44px;padding:10px 10px 10px 14px;font-size:.95rem}
+  .cat img{width:44px;height:56px}
+  .cats-trust{grid-template-columns:1fr;justify-content:start}
+  .why-provider>.tcard{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cat,.cat::before,.cat img{transition:none}.cat:hover{transform:none}}

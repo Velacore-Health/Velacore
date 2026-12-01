@@ -188,11 +188,15 @@
   }
 
   // Treatment filter
-  var filterBtns = document.querySelectorAll('.filter');
+  var filterBtns = document.querySelectorAll('[data-filter]');
   var cards = document.querySelectorAll('#tgrid .tcard');
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter');
+      // Dec 1 2026: pressing the goal that is already on goes back to every program
+      if (f !== 'all' && btn.classList.contains('is-active')) { var allBtn = document.querySelector('[data-filter="all"]'); if (allBtn) { allBtn.click(); return; } }
+      // the Show all button hides once pressed, so keyboard focus moves to the first goal card instead of being lost
+      if (f === 'all' && document.activeElement === btn) { var firstCat = document.querySelector('.cat[data-filter]'); if (firstCat) firstCat.focus(); }
       filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
       if (btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       cards.forEach(function (card) {
@@ -263,132 +267,24 @@
     filterBtns.forEach(function (b) { b.addEventListener('click', function () { track.scrollTo({ left: 0, behavior: 'auto' }); setTimeout(sync, 30); }); });
   });
 
-  // Find your program chooser, Nov 17 2026. Two answers, then the matching program cards, cloned from the
-  // program list so prices and wording exist in one place. Nothing is stored or sent anywhere.
+  // One chooser, Dec 1 2026: a goal card filters the program cards under it. A link that carries a goal, on this page
+  // or arriving from another page as #goals-<goal>, presses the matching card.
   (function () {
-    var root = document.querySelector('[data-chooser]');
-    if (!root) return;
-    var MAP = {
-      weight: { inject: ['tirzepatide', 'semaglutide', 'microdosing'], noneedle: ['semaglutide', 'microdosing'] },
-      // Nov 20 2026: Glutathione is an injection, confirmed by the partner in writing, so it is not in the needle-free answer.
-      vitality: { inject: ['nad', 'glutathione'], noneedle: ['nad'] },
-      hormone: { inject: ['sermorelin'], noneedle: ['sermorelin'] }
-    };
-    var NOTE = {
-      'weight|inject': 'Three GLP-1 programs. Tirzepatide is an injection. Semaglutide comes as an injection or an oral form. Microdosing GLP-1 is a lower dose, as an oral form or an injection. The clinician decides which program, if any, is appropriate for you.',
-      'weight|noneedle': 'Semaglutide and Microdosing GLP-1 both come in an oral form. Tirzepatide is listed here as an injection. The clinician decides the program and the form.',
-      'vitality|inject': 'Two programs. NAD+ comes as an injection, a nasal spray or an oral dropper. Glutathione comes as an injection.',
-      'vitality|noneedle': 'NAD+ comes as a nasal spray or an oral dropper. Glutathione is an injection, so it is not listed here. The clinician decides which form of NAD+ is appropriate.',
-      'hormone|inject': 'One program. Sermorelin is an injection. The clinician decides whether it is appropriate for you.',
-      'hormone|noneedle': 'Sermorelin is an injection only. There is no spray, dropper or tablet option for this program today. The clinician decides whether it is appropriate for you.'
-    };
-    var TITLE = { weight: 'Weight programs that may fit', vitality: 'Vitality programs that may fit', hormone: 'The hormone support program' };
-    var goal = null;
-    function show(n) {
-      root.querySelectorAll('.ch-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== String(n); });
-      root.querySelectorAll('.ch-track li').forEach(function (li) {
-        var k = +li.getAttribute('data-track');
-        li.classList.toggle('is-on', k === n); li.classList.toggle('is-done', k < n);
-      });
-      var top = root.getBoundingClientRect().top + window.pageYOffset - 96;
-      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
-      var q = root.querySelector('.ch-step:not([hidden]) .ch-q');
-      if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); }
-    }
-    root.querySelectorAll('.goal-tile[data-goal]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); goal = a.getAttribute('data-goal'); show(2); });
-    });
-    // the hero menu rows pick a goal from anywhere on the page
-    document.querySelectorAll('[data-pick-goal]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); goal = a.getAttribute('data-pick-goal'); show(2); });
-    });
-    root.querySelectorAll('[data-form]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (!goal) { show(1); return; }
-        var form = b.getAttribute('data-form');
-        var out = document.getElementById('chResults'); out.innerHTML = '';
-        MAP[goal][form].forEach(function (slug) {
-          var src = document.querySelector('.tcard [data-start="' + slug + '"]');
-          if (!src) return;
-          var card = src.closest('.tcard').cloneNode(true);
-          
-          card.removeAttribute('data-d'); card.removeAttribute('style'); card.removeAttribute('aria-hidden');
-          card.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
-          // Nov 20 2026, Dourado, no cut vials: the program row uses square cuts for its square photo boxes; the chooser card
-          // box is taller, 4 by 5, so it takes the program's full portrait photo back.
-          var sqi = card.querySelector('.tcard-photo'), sqm = sqi && /^(.*)sq\/([a-z0-9-]+)-\d+\.webp$/.exec(sqi.getAttribute('src'));
-          if (sqm) {
-            sqi.src = sqm[1] + sqm[2] + '.webp';
-            sqi.srcset = sqm[1] + sqm[2] + '-800.webp 800w, ' + sqm[1] + sqm[2] + '.webp 1200w';
-            sqi.width = 1200; sqi.height = 1608;
-          }
-          card.querySelectorAll('a, button').forEach(function (el) { el.removeAttribute('tabindex'); });
-          // needle-free answer: where the program has an oral tile, the card shows the oral form, its photo and its price, read from that tile
-          var oral = form === 'noneedle' && document.querySelector('[data-oral="' + slug + '"]');
-          // needle-free answer for a program whose forms each have their own Start page, such as NAD+: the card sends
-          // the visitor to the form cards to pick one, instead of to the injection's Start page, Nov 19 2026
-          // The live host strips .html from links, so match the tile by program name with or without it.
-          var forms = form === 'noneedle' && !oral && Array.prototype.filter.call(document.querySelectorAll('.form-tiles-links a[href$="#forms"]'), function (a) {
-            return a.getAttribute('href').replace(/^\//, '').replace(/\.html(?=#)/, '') === 'programs/' + slug + '#forms';
-          })[0];
-          if (forms) {
-            var fstart = card.querySelector('a[data-start]');
-            if (fstart) { fstart.setAttribute('href', forms.getAttribute('href')); fstart.textContent = 'Choose your form'; }
-            var fmech = card.querySelector('.tcard-mech');
-            if (fmech) fmech.textContent = fmech.textContent.replace(/as an injection, nasal spray or oral dropper/, 'as a nasal spray or an oral dropper');
-          }
-          // Nov 20 2026, Dourado: on a needle-free answer the card shows the program's needle-free photo, taken from its
-          // Tired of needles tile in full frame, such as the NAD+ nasal spray or the Microdosing GLP-1 oral form.
-          var ntile = form === 'noneedle' && !oral && Array.prototype.filter.call(document.querySelectorAll('.form-tiles-links a'), function (a) {
-            return a.getAttribute('href').replace(/^\//, '').replace(/\.html(?=#|$)/, '').replace(/#.*$/, '') === 'programs/' + slug;
-          })[0];
-          var nimg = ntile && ntile.querySelector('img'), cphoto = card.querySelector('.tcard-photo');
-          var nm = nimg && /tiles\/([a-z0-9-]+)-\d+\.webp/.exec(nimg.getAttribute('src'));
-          if (nm && cphoto) {
-            var nbase = nimg.getAttribute('src').replace(/tiles\/[a-z0-9-]+-\d+\.webp$/, '');
-            cphoto.src = nbase + nm[1] + '.webp';
-            cphoto.srcset = nbase + nm[1] + '-800.webp 800w, ' + nbase + nm[1] + '.webp 1200w';
-            cphoto.alt = nimg.alt;
-          }
-          if (oral) {
-            var oimg = oral.querySelector('img'), oline = oral.querySelector('p').textContent, oprice = (oline.match(/\$\d+/) || [''])[0];
-            // the tile photo is cropped for the tile; the card takes the full frame from data-card-src when the tile gives one
-            var osrc = oimg.getAttribute('data-card-src') || oimg.src, oset = oimg.getAttribute('data-card-srcset') || oimg.srcset;
-            var cimg = card.querySelector('.tcard-photo'); if (cimg) { if (oset) cimg.srcset = oset; else cimg.removeAttribute('srcset'); cimg.src = osrc; cimg.alt = oimg.alt; }
-            card.querySelector('.tcard-mech').textContent = oline.replace(/\s*\$\d+ every 4 weeks\.?$/, '');
-            card.querySelector('.tcard-price').innerHTML = oprice + ' <small>every 4 weeks, oral form</small>';
-            var cplan = card.querySelector('.tcard-plan'); if (cplan) cplan.remove();
-            var clink = card.querySelector('.tcard-link'); if (clink) clink.href = oral.querySelector('a').getAttribute('href');
-            // the Start button goes to the oral form's own Start page, Nov 19 2026
-            var cstart = card.querySelector('a[data-start]'); if (cstart && oral.getAttribute('data-start-href')) { cstart.setAttribute('href', oral.getAttribute('data-start-href')); cstart.textContent = 'Start visit'; }
-          }
-          out.appendChild(card);
-        });
-        document.getElementById('chTitle').textContent = TITLE[goal];
-        document.getElementById('chNote').textContent = NOTE[goal + '|' + form];
-        show(3);
-      });
-    });
-    // arriving from the menu on another page: #goals-weight opens step 2 with that goal picked
-    var m = /^#goals-(weight|vitality|hormone)$/.exec(window.location.hash);
-    if (m) { goal = m[1]; show(2); if (history.replaceState) history.replaceState(null, '', '#goals'); }
-    root.querySelectorAll('[data-ch-back]').forEach(function (b) {
-      b.addEventListener('click', function () { var n = +b.getAttribute('data-ch-back'); if (n === 1) goal = null; show(n); });
-    });
-  })();
-
-  // Funnel, Nov 13 2026. Goal tiles open the matching filter in the program list.
-  Array.prototype.forEach.call(Array.prototype.filter.call(document.querySelectorAll('a[data-goal][href="#treatments"]'), function (a) { return !a.closest('[data-chooser]'); }), function (a) {
-    a.addEventListener('click', function (e) {
-      var btn = document.querySelector('.filter[data-filter="' + a.getAttribute('data-goal') + '"]');
-      var sec = document.getElementById('treatments');
-      if (!btn || !sec) return;
-      e.preventDefault();
-      btn.click();
+    var sec = document.getElementById('goals');
+    if (!sec) return;
+    function pick(goal) {
+      var btn = sec.querySelector('[data-filter="' + goal + '"]');
+      if (!btn) return false;
+      if (!btn.classList.contains('is-active')) btn.click();
       sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      if (history.replaceState) history.replaceState(null, '', '#treatments');
+      return true;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-pick-goal]'), function (a) {
+      a.addEventListener('click', function (e) { if (pick(a.getAttribute('data-pick-goal'))) e.preventDefault(); });
     });
-  });
+    var m = /^#goals-([a-z]+)$/.exec(window.location.hash);
+    if (m && pick(m[1]) && history.replaceState) history.replaceState(null, '', '#goals');
+  })();
 
   // Start pages: carry the ad's UTM tags into the partner's intake link.
   (function () {

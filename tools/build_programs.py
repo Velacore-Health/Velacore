@@ -421,6 +421,29 @@ GOALS = [("weight", "Weight", "Tirzepatide, Semaglutide, Microdosing GLP-1"),
 GOAL_THUMB = {"weight": "tirzepatide", "vitality": "nad", "hormone": "sermorelin"}  # Nov 17 2026: one vial fills the small tile
 
 
+# Dec 1 2026: the home page is one chooser, a card per group that filters the program cards under it. A launched draft
+# brings its group with it, so the home cards, the slide-in menu and the goal band all read the groups from here.
+# With no live drafts nothing below changes the three groups above.
+def goal_key(name):
+    """Weight -> weight, Hormone support -> hormone, Sexual and women's health -> sexual."""
+    return re.split(r"[^a-z]+", name.lower())[0]
+
+
+def group_of(p):
+    """The group a program is listed under: its own "group", or the first word group of its "cat"."""
+    first = p["cat"].split(",")[0].strip()
+    return p.get("group") or (first if first in ("Weight", "Vitality", "Hormone support") else "Sexual and women's health")
+
+
+for _d in LIVE_DRAFTS:
+    _g = group_of(_d)
+    if _g not in [name for _, name, _ in GOALS]:
+        GOALS.append((goal_key(_g), _g, ""))
+        GOAL_THUMB[goal_key(_g)] = _d["slug"]
+if LIVE_DRAFTS:
+    GOALS = [(g, name, ", ".join(p["name"] for p in PROGRAMS if group_of(p) == name)) for g, name, _ in GOALS]
+
+
 def panel_thumb(p, prefix):
     """The program's small photo, or the logo mark until that photo exists."""
     if (ROOT / "public" / "images" / "products" / "thumbs" / f"{p['slug']}.webp").exists():
@@ -446,7 +469,7 @@ def side_panel(prefix):
     on every page; prefix is '' at the root and '../' one level down."""
     cats = []
     for g, name, sub in GOALS:
-        mine = [p for p in PROGRAMS if p["cat"].split(",")[0].strip() == name]
+        mine = [p for p in PROGRAMS if group_of(p) == name]
         rows = "".join(f'<a class="panel-row" href="{prefix}programs/{p["slug"]}.html">{card_img(p["slug"], prefix)}'
                        f'<span><b>{p["name"]}</b><small>{price_html(p)}</small></span></a>' for p in mine)
         cats.append(f'<details class="panel-cat" name="panel-cat"><summary>{card_img(GOAL_THUMB[g], prefix)}'
@@ -476,7 +499,7 @@ def goal_band(prefix):
         f'<span><b>{name}</b><small>{sub}</small></span><i aria-hidden="true"></i></a></li>' for g, name, sub in GOALS)
     return (f'<!-- goalband:start -->\n    <section class="section goal-band on-cream" aria-labelledby="goalBandTitle">\n      <div class="container">\n'
             f'        <h2 id="goalBandTitle">What are you here for?</h2>\n'
-            f'        <p class="goal-band-sub">Pick a goal and two quick questions narrow six programs down to the ones that may fit. A licensed clinician decides what is appropriate.</p>\n'
+            f'        <p class="goal-band-sub">Pick a goal to see its programs and prices. A licensed clinician decides what is appropriate.</p>\n'
             f'        <ol class="hero-menu goal-band-menu" aria-label="Choose a goal">{goals}</ol>\n'
             f'        <a href="{prefix}index.html#goals" class="btn btn-ghost" data-find>Not sure? Find your program</a>\n'
             f'      </div>\n    </section>\n    <!-- goalband:end -->')
@@ -500,7 +523,7 @@ def mega_menu(prefix):
     # Nov 19 2026: a plain disclosure, not role="menu"; script.js keeps aria-expanded true to what is shown and closes it on Escape.
     return (f'<div class="nav-item has-mega"><a href="{prefix}index.html#treatments" aria-expanded="false">Treatments</a>'
             f'<div class="mega">{"".join(cols)}'
-            f'<div class="mega-col mega-cta"><h4>Not sure?</h4><p>Two quick questions narrow it down. A licensed clinician reviews your intake and decides what is appropriate.</p>'
+            f'<div class="mega-col mega-cta"><h4>Not sure?</h4><p>Pick a goal to see its programs and prices. A licensed clinician reviews your intake and decides what is appropriate.</p>'
             f'<a class="btn btn-primary btn-sm" href="{prefix}index.html#goals">Find your program</a><p class="mega-note">{PRODUCT_NOTE}</p></div></div></div>')
 
 

@@ -252,10 +252,10 @@ def price_cards():
             continue
         monthly = next(x for x in p["plans"] if x["id"] == "monthly")
         week12 = next(x for x in p["plans"] if x["id"] == "12week")
-        w = re.match(r"^(\$\d+) charged up front", week12["note"]); assert w, p["slug"]
+        w = re.match(r"^(\$\d+) charged up front", week12["note"]); assert w or week12.get("from"), p["slug"]  # Dec 1 2026: a From plan, such as hair, has no single up-front figure
         wi, he = img_size(p["image"])
         cards.append(
-            f'<article class="tcard" data-cat="{ {"Vitality": "vitality", "Hormone support": "hormone"}.get(p["cat"], "weight") }" id="price-{p["slug"]}"><div class="tcard-media"><span class="tcard-cat">{p["cat"]}</span>'
+            f'<article class="tcard" data-cat="{bp.goal_key(bp.group_of(p))}" id="price-{p["slug"]}"><div class="tcard-media"><span class="tcard-cat">{p["cat"]}</span>'
             f'<img class="tcard-photo" src="images/{p["image"]}"{bp.prod_srcset(p["image"], "", "(max-width:700px) 92vw, 380px")} width="{wi}" height="{he}" alt="Illustration: {p["name"]} vial" loading="lazy" /></div>'
             f'<div class="tcard-body"><h3>{p["name"]}</h3><p class="tcard-mech">{p["chips"][1]}. {p["chips"][2]}.</p>'
             f'<div class="tcard-meta">{bp.tcard_price(p)}<span class="tcard-rx">Rx only</span></div>'

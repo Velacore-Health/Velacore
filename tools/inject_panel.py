@@ -33,6 +33,40 @@ for name in PAGES:
             new, n = re.subn(r"12-week plan \$\d+(?:/mo| per 4 weeks), \$\d+ up front\.(?: Save \$\d+ over 12 weeks\.)?(?: Oral form \$\d+(?:/mo| every 4 weeks)\.)?", lambda _: bp.week12_line(slugs[st.group(1)]), new, count=1)
             assert n == 1, (st.group(1), "12-week line")
             return new
+        # Dec 1 2026: the goal cards of the one chooser, a card per group in bp.GOALS, and a card for each launched draft.
+        goals = [(g, n) for g, n, _ in bp.GOALS]
+        cols = len(goals) + 1 if len(goals) < 4 else -(-(len(goals) + 1) // 2)
+        cats = "".join(f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}</span>{bp.card_img(bp.GOAL_THUMB[g], "")}</button>'
+                       for g, n in goals)
+        cats = (f'<!-- cats:start -->\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}'
+                f'<a class="cat" href="#noneedle"><span>Needle‑free options</span>{bp.card_img("semaglutide-oral", "")}</a></div>\n'
+                f'        <p class="cats-all"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true" aria-controls="tgrid">Show all programs</button></p>\n        <!-- cats:end -->')
+        s, n = re.subn(r"<!-- cats:start -->.*?<!-- cats:end -->", lambda m: cats, s, count=1, flags=re.S); assert n == 1, "goal cards"
+        def draft_card(p):
+            sq = ROOT / "public" / "images" / "products" / "sq" / f'{p["slug"]}-1200.webp'
+            if sq.exists():
+                media = f'<img class="tcard-photo" src="images/products/sq/{p["slug"]}-1200.webp" width="1200" height="1200" alt="Illustration: {p["name"]}" loading="lazy" />'
+            elif (ROOT / "public" / "images" / p["image"]).exists():
+                wi, he = bp.img_size(p["image"])
+                media = f'<img class="tcard-photo" src="images/{p["image"]}" width="{wi}" height="{he}" alt="Illustration: {p["name"]}" loading="lazy" />'
+            else:
+                media = '<img class="brand-tile" src="logo-mark.svg" alt="" width="119" height="128" loading="lazy" />'
+            if any(x["id"] == "monthly" for x in p["plans"]):
+                price, plan = bp.tcard_price(p), bp.week12_line(p)
+            else:
+                line = bp.price_line(p); big, small = line.split(", ", 1) if ", billed " in line else (line, "")
+                price, plan = f'<span class="tcard-price">{big} <small>{small}</small></span>', ""
+            return (f'<article class="tcard" data-cat="{bp.goal_key(bp.group_of(p))}"><div class="tcard-media"><span class="tcard-cat">{p["cat"]}</span>{media}</div>'
+                    f'<div class="tcard-body"><h3>{p["name"]}</h3><p class="tcard-mech">{p["chips"][1]}. {p["chips"][2]}.</p>'
+                    f'<div class="tcard-meta">{price}<span class="tcard-rx">Rx only</span></div>'
+                    + (f'<p class="tcard-plan">{plan}</p>' if plan else "") +
+                    f'<a class="tcard-link" href="programs/{p["slug"]}.html">Learn more about this program</a>'
+                    f'<a href="start/{p["slug"]}.html" class="btn btn-primary btn-block btn-sm" data-start="{p["slug"]}">Choose your plan</a></div></article>')
+        dc = "<!-- draftcards:start -->" + "".join(draft_card(p) for p in bp.LIVE_DRAFTS) + "<!-- draftcards:end -->"
+        s, n = re.subn(r"<!-- draftcards:start -->.*?<!-- draftcards:end -->", lambda m: dc, s, count=1, flags=re.S); assert n == 1, "draft cards"
+        drafts = [d["slug"] for d in bp.LIVE_DRAFTS]
+        def card(m, _card=card):
+            return m.group(0) if any(f'data-start="{x}"' in m.group(0) for x in drafts) else _card(m)
         s, cards = re.subn(r'<article class="tcard".*?</article>', card, s, flags=re.S)
         print("home cards checked:", cards)
         # The Tired of needles tiles carry a short monthly price line too, from the same source.
@@ -56,7 +90,7 @@ for name in PAGES:
         # weight programs only, per vc-reviewer, from the same source.
         low = min(int(bp.monthly_price(q).lstrip("$")) for q in slugs.values() if q["cat"].startswith("Weight"))
         s, n = re.subn(r'<p class="hero-price">.*?</p>', f'<p class="hero-price">From ${low} {bp.PERIOD}. Shipping included.</p>', s, count=1, flags=re.S)
-        assert n == 1, "hero price line"
+        assert n <= 1, "hero price line"  # Dec 1 2026: the weight band that carried it is gone from the home page
     if name in ("learn.html", "faq.html"):
         band = bp.goal_band("")
         if "<!-- goalband:start -->" in s:

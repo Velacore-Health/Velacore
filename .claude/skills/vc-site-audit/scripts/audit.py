@@ -527,8 +527,12 @@ def audit_coverage():
     index, pricing, script, sitemap = read("index.html"), read("pricing.html"), read("script.js"), read("sitemap.xml")
     m = re.search(r'id="tgrid".*?</section>', index, re.S)
     row = m.group(0) if m else ""
-    m = re.search(r"var MAP = \{(.*?)\};", script, re.S)
-    chooser = m.group(1) if m else ""
+    # Dec 1 2026: the home chooser is a goal card per group that filters the program cards. A program is in the chooser
+    # when its home card carries a group that has a goal card.
+    goal_cards = set(re.findall(r'class="cat" data-filter="([a-z]+)"', index))
+    def in_chooser(s):
+        c = re.search(r'<article class="tcard" data-cat="([a-z]+)"(?:(?!</article>).)*data-start="' + re.escape(s) + '"', row, re.S)
+        return bool(c) and c.group(1) in goal_cards
     m = re.search(r'<div class="mega">(.*?)</div></div></div>', index, re.S)
     mega = m.group(1) if m else ""
     checks = [
@@ -536,7 +540,7 @@ def audit_coverage():
         ("Start page", lambda s: (PUBLIC / "start" / f"{s}.html").exists()),
         ("pricing card", lambda s: f'id="price-{s}"' in pricing),
         ("home program row", lambda s: f'data-start="{s}"' in row),
-        ("program chooser", lambda s: f"'{s}'" in chooser),
+        ("program chooser", in_chooser),
         ("Treatments menu", lambda s: f"programs/{s}.html" in mega),
         ("sitemap", lambda s: f"programs/{s}" in sitemap),
         ("footer", lambda s: f"programs/{s}.html" in pricing.split("<footer", 1)[-1]),

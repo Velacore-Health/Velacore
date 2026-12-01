@@ -29,7 +29,7 @@ def load(name):
 bpg = load("build_pages")
 bp = bpg.bp
 GLP = ["microdosing", "semaglutide", "tirzepatide"]
-MORE = ["nad", "glutathione", "sermorelin"]  # Glutathione added Dec 1 2026: the GLP-1 gym ad names all three
+MORE = ["nad", "glutathione", "sermorelin"] + [d["slug"] for d in bp.LIVE_DRAFTS]  # Glutathione added Dec 1 2026: the GLP-1 gym ad names all three. Same day, Dourado: every launched program is listed here too
 
 PAGE = {
     "slug": "gym",
