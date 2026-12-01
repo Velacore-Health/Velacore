@@ -2,7 +2,7 @@
 
 Dec 1 2026, Vale. Draft only. Dourado sends it himself from his own mail, and only once he decides to. Matt's email of Nov 30 2026 passes on the marketing team's questions word for word: a 1080 by 600 PNG, the deal for new Crunch members, who it is open to, start and end dates, the discount, one use or unlimited, a promo code, a description of 300 characters at most, and any rules.
 
-Picture: `_private/crunch/ads/velacore-gym-peptide-yep-ad-crunchdeal.png`, 1080 by 600, built by `python -I tools/make_gym_ads.py peptide-yep-ad-crunchdeal`. Attach that file.
+Picture: `_private/crunch/ads/velacore-gym-peptide-yep-ad-crunchdeal.png`, 1080 by 600, built by `python -I tools/make_gym_ads.py peptide-yep-ad-crunchdeal`. Dourado attaches two files from the Desktop folder Gym ad TV test: "Velacore peptide app ad final.png", this 1080 by 600 picture, and "Velacore peptide ad final.png", the 1920 by 1080 TV ad, velacore-gym-peptide-yep-ad.png. Both passed vc-reviewer Dec 1 2026.
 
 Why there is no discount: our prices are OpenLoop's fixed prices, and OpenLoop wrote on Nov 20 2026 that partners cannot change them. A member code needs OpenLoop's written OK, and Johnny has not answered the promo code question yet. So the reply offers no discount, and says a code may follow. The refund and cancel lines are standard terms for every patient, said as such, never as a member perk.
 
@@ -16,9 +16,11 @@ Subject: Re: Partnership
 
 Hi Matt,
 
-Great talking with you too, and thanks for sending the marketing team's list. Here is everything, with the picture attached, plus three quick questions at the end.
+Great talking with you too, and thanks for sending the marketing team's list. Here is everything, with both pictures attached, plus three quick questions at the end.
 
-Image: attached, 1080 by 600 PNG.
+Images: two files are attached.
+- Velacore peptide app ad final.png is for the app, at the 1080 by 600 size your team asked for.
+- Velacore peptide ad final.png is for the TV screens, at 1920 by 1080.
 
 Deal: our prices are set by our telehealth partner, so we can't offer a member discount right now. The listing shows our standard prices, the same for every patient. We're asking our partner about a Crunch member code, and I'll send it over if they approve one.
 
