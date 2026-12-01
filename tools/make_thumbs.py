@@ -29,7 +29,7 @@ SVIAL = (576, 905, 640)
 STUDIO_BOXES = {
     "tirzepatide": SVIAL, "semaglutide": SVIAL, "microdosing": SVIAL,
     "nad": SVIAL, "glutathione": SVIAL, "sermorelin": SVIAL,
-    "semaglutide-oral": (566, 880, 660),
+    "semaglutide-oral": (556, 884, 672),  # Nov 30 2026: re-shot level, remeasured
     "nad-nasal": (636, 1040, 520),
     "nad-oral": (620, 990, 560),
     "microdosing-oral": (605, 1110, 590),
