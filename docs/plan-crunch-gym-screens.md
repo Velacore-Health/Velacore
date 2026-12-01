@@ -101,3 +101,14 @@ Useful later, with care: the table hands out a card with the QR code and answers
 - Dourado: approves the push and the files sent to EJ.
 
 FOR DOURADO, Velacore Health
+
+## Dec 1 2026 copy rounds and vc-reviewer rulings
+
+All built on the floating Semaglutide, Tirzepatide and NAD+ picture, assets-in/gym/hero-glp-nad-float.jpg, by tools/make_gym_ads.py into _private/crunch/ads. Every file below passed vc-reviewer as a draft; none runs before the gate above.
+
+- Price set, docs/gym-ads-edgy-dec1.md: 11 of 15 passed. Built: Yes, we put the price right here.; Asking isn't admitting anything.; Fine. We'll show you the price. "On a TV" became "right here" so the line is true in the app.
+- Concept set, docs/gym-ads-concepts-dec1.md: 17 of 20 passed. Built: Who decides if you get this?; Sorry, you can't just buy these.; Your phone is the waiting room.; This one comes to your door. Blocked: This menu needs a clinician's OK; Put your phone away after this. "The clinician can say no." was built, then dropped on Dourado's word as too negative.
+- Easy set, docs/gym-ads-easy-dec1.md: 14 of 15 passed. Built: Save it for later. It'll wait.; This form keeps your hours.; Start with typing, not talking. with "Then a licensed clinician reviews it."; Start it in your pajamas.; Your front door does the pickup., which replaces This one comes to your door. Blocked: Your couch makes a fine lobby.
+- Bold set, docs/gym-ads-bold-dec1.md: 13 of 15 passed. Built: Ghost the clipboard. Scan this.; We showed our prices. Your move.; Call for pricing? Nah. Scan it.; Don't make us beg. Scan it. with "It only opens the prices and steps."; This QR code double dares you., "This button" in the app. Changed: There's no hold music becomes Skip the hold music; Scan it before you overthink it becomes Scan it. Then overthink it. Blocked with no rewrite: Scan it like nobody's watching.
+- Where the line is, vc-reviewer: attitude aimed at the scan, at Velacore or at how healthcare usually works may go as far as Dourado likes. A line crosses when it says nobody will see, do not think about it, there is no human involved, or no commitment in a way that covers prepaid plans.
+- Every ad: prices in three columns with "All every 4 weeks. Cancel any time.", the one-line fine print, "ships to your door" never "shipping included", app strips say tap and carry no address.

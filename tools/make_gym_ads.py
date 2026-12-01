@@ -107,7 +107,20 @@ EASY = [
     ("pajamas", "Start it in your pajamas.", "Answer the intake questions online.", None),
     ("front-door", "Your front door does the pickup.", "If prescribed, a licensed pharmacy ships.", None),
 ]
+# Twelfth set, Dec 1 2026: Dourado asked for direct, edgy calls to action "on the border of crossing the line".
+# vc-copy wrote 15 in docs/gym-ads-bold-dec1.md; vc-reviewer passed 13, recorded in docs/plan-crunch-gym-screens.md, and named these five, with its change on 12.
+# Each: slug, TV headline, TV line, app headline, app line ("scan" becomes "tap" in the app).
+BOLD = [
+    ("ghost-clipboard", "Ghost the clipboard. Scan this.", "The intake is a form on your phone.", "Ghost the clipboard. Tap this.", None),
+    ("your-move", "We showed our prices. Your move.", "Scan it to see the steps.", None, "Tap it to see the steps."),
+    ("call-for-pricing", "Call for pricing? Nah. Scan it.", "The program prices are right there.", "Call for pricing? Nah. Tap it.", None),
+    ("dont-make-us-beg", "Don't make us beg. Scan it.", "It only opens the prices and steps.", "Don't make us beg. Tap it.", None),
+    ("double-dare", "This QR code double dares you.", "It opens the prices and the steps.", "This button double dares you.", None),
+]
 VERSIONS = []
+for _slug, _head, _tv, _ahead, _aline in BOLD:
+    VERSIONS += [(f"bold-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
+                 (f"bold-{_slug}-app", _ahead or _head, f'<span class="line2">{_aline or _tv}</span>' + TRIO_GRID, "poster clean app vials trio big")]
 for _slug, _head, _tv, _app in EASY:
     VERSIONS += [(f"easy-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
                  (f"easy-{_slug}-app", _head, f'<span class="line2">{_app or _tv}</span>' + TRIO_GRID, "poster clean app vials trio big")]
