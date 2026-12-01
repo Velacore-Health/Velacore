@@ -94,9 +94,23 @@ CONCEPTS = [
     ("cant-just-buy", "Sorry, you can't just buy these.", "A licensed clinician decides first."),
     ("phone-waiting-room", "Your phone is the waiting room.", "Most reviews need no live appointment."),
     ("comes-to-door", "This one comes to your door.", "Ships to you if a clinician prescribes."),
-    ("can-say-no", "The clinician can say no.", "That's how it should work."),
+    # "The clinician can say no." dropped Dec 1 2026, Dourado: too negative, he wants the least friction possible.
+]
+# Eleventh set, Dec 1 2026: Dourado wants convenience and discretion, the least friction possible, nothing negative.
+# vc-copy wrote 15 in docs/gym-ads-easy-dec1.md; vc-reviewer passed 14 and named these five, with its change on 7.
+# Number 6 replaces "This one comes to your door." in any rotation, not next to it. Each: slug, headline, TV line, app line.
+EASY = [
+    # The break keeps "wait." off a line of its own.
+    ("save-for-later", "Save it for later.<br>It'll wait.", "Scan it, then look whenever you like.", "Tap it, then look whenever you like."),
+    ("keeps-your-hours", "This form keeps your hours.", "Open it on your phone, any time of day.", None),
+    ("typing-not-talking", "Start with typing, not talking.", "Then a licensed clinician reviews it.", None),
+    ("pajamas", "Start it in your pajamas.", "Answer the intake questions online.", None),
+    ("front-door", "Your front door does the pickup.", "If prescribed, a licensed pharmacy ships.", None),
 ]
 VERSIONS = []
+for _slug, _head, _tv, _app in EASY:
+    VERSIONS += [(f"easy-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
+                 (f"easy-{_slug}-app", _head, f'<span class="line2">{_app or _tv}</span>' + TRIO_GRID, "poster clean app vials trio big")]
 for _slug, _head, _line in CONCEPTS:
     VERSIONS += [(f"concept-{_slug}", _head, f'<span class="line2">{_line}</span>' + TRIO_GRID, "poster clean vials trio big"),
                  (f"concept-{_slug}-app", _head, f'<span class="line2">{_line}</span>' + TRIO_GRID, "poster clean app vials trio big")]
