@@ -116,6 +116,11 @@ BOLD = [
     ("call-for-pricing", "Call for pricing? Nah. Scan it.", "The program prices are right there.", "Call for pricing? Nah. Tap it.", None),
     ("dont-make-us-beg", "Don't make us beg. Scan it.", "It only opens the prices and steps.", "Don't make us beg. Tap it.", None),
     ("double-dare", "This QR code double dares you.", "It opens the prices and the steps.", "This button double dares you.", None),
+    # Dourado's picks from the same file, Dec 1 2026, all passed by vc-reviewer; 9 with its changed second line.
+    ("waiting-rooms", "Waiting rooms are overrated. Scan.", "A licensed clinician still reviews it.", "Waiting rooms are overrated. Tap.", None),
+    ("bold-move", "Point your phone here. Bold move.", "See the prices and steps on one page.", "Tap right here. Bold move.", None),
+    ("phone-out", "Phone's already out. Scan it.", "Step one is a form, any hour.", "Phone's already out. Tap it.", None),
+    ("you-looked", "You looked. Might as well scan.", "A licensed clinician reads your form.", "You looked. Might as well tap.", None),
 ]
 VERSIONS = []
 for _slug, _head, _tv, _ahead, _aline in BOLD:
