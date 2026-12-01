@@ -121,6 +121,7 @@ def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None
     msk = np.zeros((height, width), np.float32)
     orig = np.zeros((height, width, 3), np.float32)
     wt = np.zeros((height, width), np.float32)
+    dist = np.full((height, width), 1e9, np.float32)
     for i, (ratio, mask, cx, base, photo) in enumerate(items):
         ccx = margin + pitch // 2 + i * pitch
         dx, dy = ccx - cx, base_y - base
@@ -129,13 +130,28 @@ def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None
         ys, xs = slice(y0s + dy, y1s + dy), slice(x0s + dx, x1s + dx)
         fac[ys, xs] *= ratio[y0s:y1s, x0s:x1s]
         sub = mask[y0s:y1s, x0s:x1s]
+        prev = msk[ys, xs].copy()
         msk[ys, xs] = np.maximum(msk[ys, xs], sub)
         # true colours go back only where the photo is really product: the mask also takes in a little bare table
         # beside each base, and putting that back would wipe out the neighbour's shadow lying across it
-        dev = np.abs(ratio[y0s:y1s, x0s:x1s] - 1).max(2)
-        w = sub * np.clip((dev - 0.02) / 0.03, 0, 1)
-        orig[ys, xs] = np.where(w[:, :, None] > wt[ys, xs][:, :, None], photo[y0s:y1s, x0s:x1s], orig[ys, xs])
-        wt[ys, xs] = np.maximum(wt[ys, xs], w)
+        # Which pixels are product and which are shadow or bare table caught in the mask. The mask is true higher
+        # up; only near the foot does it spread, where the shadow joins the base. Every product here has upright
+        # sides, so the foot can be no wider than the body just above it: the body's left and right edges are read
+        # from the mask in the rows between 400 and 200 above the base, and the part below is held to them.
+        st = mask[max(0, base - 400):max(1, base - 200)] > 0.5
+        ok = st.any(1)
+        lefts = np.argmax(st, 1)[ok]; rights = (st.shape[1] - 1 - np.argmax(st[:, ::-1], 1))[ok]
+        sil = np.ones(mask.shape, np.float32)
+        if len(lefts):
+            lo = int(np.median(lefts)) - 3; hi = int(np.median(rights)) + 3
+            sil[max(0, base - 200):, :max(0, lo)] = 0; sil[max(0, base - 200):, hi + 1:] = 0
+        w = sub * sil[y0s:y1s, x0s:x1s]
+        # where two products' masks overlap, the pixel belongs to the one whose centre line is nearer
+        d = np.abs(np.arange(x0s, x1s, dtype=np.float32) - cx)[None, :] + np.zeros((y1s - y0s, 1), np.float32)
+        mine = (w > 0) & (d < dist[ys, xs])
+        orig[ys, xs] = np.where(mine[:, :, None], photo[y0s:y1s, x0s:x1s], orig[ys, xs])
+        wt[ys, xs] = np.where(mine, w, wt[ys, xs])
+        dist[ys, xs] = np.where(mine, d, dist[ys, xs])
     bg = backdrop(height, horizon, wall, table)
     pic = np.clip(bg[:, None, :] * fac, 0, 255)
     inner = wt
