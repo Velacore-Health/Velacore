@@ -1445,3 +1445,8 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .pforms .pforms-list p{font-size:.86rem}
   .pforms-sub{padding-bottom:26px}
 }
+
+/* Why photo, Nov 30 2026, Dourado: the dark wash reached the faces. It now ends above them, at the line of the
+   hair, and the letters carry a soft shadow of their own for the pale fog behind them. */
+.why-stage::after{inset:0 0 81% 0;background:linear-gradient(180deg,rgba(13,36,30,.66) 0%,rgba(13,36,30,.5) 45%,rgba(13,36,30,.2) 80%,rgba(13,36,30,0) 100%)}
+.why-stage h2{text-shadow:0 1px 3px rgba(13,36,30,.5),0 2px 22px rgba(13,36,30,.6)}
