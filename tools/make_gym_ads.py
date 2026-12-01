@@ -86,7 +86,20 @@ TRIO_GRID = ('<span class="pgrid">'
 # with the other two taken out in Gemini.
 HERO_LIQUID = ROOT / "assets-in" / "gym" / "hero-tirzepatide-liquid.jpg"
 # Dourado Dec 1 picked the trio for the gym; the single-vial posters are not built. HERO_LIQUID stays for later.
+# Tenth set, Dec 1 2026: vc-copy's out-of-the-box concepts, docs/gym-ads-concepts-dec1.md, with Dourado's telehealth
+# angle. vc-reviewer passed 17 of 20 and named these five to build first. Second lines cut to about 40 characters at
+# vc-reviewer's note, and the cuts passed Dec 1 2026; the one fine print line carries "independent".
+CONCEPTS = [
+    ("who-decides", "Who decides if you get this?", "A licensed clinician does. Not us."),
+    ("cant-just-buy", "Sorry, you can't just buy these.", "A licensed clinician decides first."),
+    ("phone-waiting-room", "Your phone is the waiting room.", "Most reviews need no live appointment."),
+    ("comes-to-door", "This one comes to your door.", "Ships to you if a clinician prescribes."),
+    ("can-say-no", "The clinician can say no.", "That's how it should work."),
+]
 VERSIONS = []
+for _slug, _head, _line in CONCEPTS:
+    VERSIONS += [(f"concept-{_slug}", _head, f'<span class="line2">{_line}</span>' + TRIO_GRID, "poster clean vials trio big"),
+                 (f"concept-{_slug}-app", _head, f'<span class="line2">{_line}</span>' + TRIO_GRID, "poster clean app vials trio big")]
 for _slug, _head in EDGY:
     # The app strip carries no web address: the Crunch app prints our title and text under the picture, so the address
     # goes in the listing copy, Dourado Dec 1. It keeps the short TV fine print.
@@ -246,6 +259,8 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .pgrid i{font-style:normal;font-size:30px;font-weight:600;line-height:1.1;color:#3F554D}
 .pgrid b{font-family:'Plus Jakarta Sans',sans-serif;font-size:64px;font-weight:700;letter-spacing:-2px;line-height:1.05}
 .pgrid b small{font-family:'Hanken Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:0}
+.line2{display:block;font-size:44px;font-weight:600;line-height:1.15;color:#15302A;margin-bottom:26px;white-space:nowrap}
+.app .line2{font-size:34px;margin-bottom:18px}
 .pnote{display:block;font-size:30px;font-weight:600;margin-top:8px;color:#3F554D}
 .poster.clean.big.trio .sub{font-size:30px}
 .app .pgrid{gap:44px}.app .pgrid b{font-size:52px}.app .pgrid i,.app .pnote,.app .pgrid b small{font-size:26px}
