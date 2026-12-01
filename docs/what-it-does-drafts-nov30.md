@@ -265,7 +265,7 @@ vc-reviewer's five changes, all applied below: on the three weight pages say "in
 
 ### Semaglutide
 
-> GLP-1 is a hormone signal your gut sends out after you eat. It tells your body to release insulin when your blood sugar goes up, slows how fast your stomach empties, and acts on the parts of the brain involved in appetite. Your body clears the natural signal within minutes. Semaglutide is built to switch on the same signal and to last much longer.
+> GLP-1 is a hormone signal your gut sends out after you eat. It tells your body to release insulin when your blood sugar goes up, slows how fast your stomach empties, and acts on the parts of the brain involved in appetite. Your body clears the natural signal within minutes. Semaglutide is built to switch on the same signal and to last much longer in the body.
 
 ### Microdosing GLP-1
 
@@ -273,7 +273,7 @@ vc-reviewer's five changes, all applied below: on the three weight pages say "in
 
 ### NAD+
 
-> NAD+ is a helper molecule found in every cell of your body. When your cells break down food, NAD+ carries what they get from it to the part of the cell that turns it into energy the cell can use. Then it goes back for more, so the same molecule is used again and again. Your body makes its own NAD+ from vitamin B3.
+> NAD+ is a helper molecule found in every cell of your body. When your cells break down food, NAD+ carries energy released from that food to the part of the cell that turns it into energy the cell can use. Then it goes back for more, so the same molecule is used again and again. Your body makes its own NAD+ from vitamin B3.
 
 ### Glutathione
 
@@ -281,7 +281,22 @@ vc-reviewer's five changes, all applied below: on the three weight pages say "in
 
 ### Sermorelin
 
-> Your brain makes a hormone, called GHRH, whose job is to tell a small gland at the base of the brain to release growth hormone. Sermorelin is a copy of the working part of that hormone. It acts on the same receptor.
+> Your brain makes a hormone, called GHRH, whose job is to tell a small gland at the base of the brain to release growth hormone. Sermorelin is a copy of the working part of that hormone. It acts on the same receptor on that gland as the natural hormone.
+
+### The short fact line for each page
+
+Ruled by vc-reviewer on its second pass, Nov 30 2026.
+
+- Tirzepatide: Switches on two gut hormone receptors, GIP and GLP-1
+- Semaglutide: Switches on the GLP-1 receptor, a gut hormone pathway
+- Microdosing GLP-1: A low dose of a GLP-1 receptor agonist, with vitamins or amino acids
+- NAD+: A helper molecule found in every cell of your body
+- Glutathione: An antioxidant your body makes inside its own cells. The descriptor in COMPLIANCE.md changes to match when this is built.
+- Sermorelin: A copy of part of the hormone that signals growth hormone release
+
+### Where this stands
+
+vc-reviewer PASS on the wording of all six and the shared line, second pass, Nov 30 2026, with three small wording notes that are applied above. Not cleared to build. Still needed: each statement checked against a source read in full, OpenLoop's approval of the patient-facing wording, the attorney's review, and Dourado's word.
 
 ### The line under every one
 
