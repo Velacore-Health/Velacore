@@ -786,6 +786,8 @@ body.panel-open{overflow:hidden}
 .art-body li{margin-bottom:8px}
 .art-body strong{color:var(--ink);font-weight:600}
 .art-body a,.art-sources a,.art-more a,.art-list a{color:var(--jade);text-decoration:underline;text-underline-offset:3px}
+.art-body .tgrid a.btn{color:#fff;text-decoration:none}  /* gym page program cards inside an article, Dec 1 2026 */
+.art-body .tgrid{margin:8px 0 28px}
 .art-program{background:var(--mint);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;margin:38px 0}
 .art-program h2{margin-top:0}
 .art-program p{color:var(--ink-soft);margin:0 0 16px}
