@@ -154,8 +154,28 @@ for _slug, _head, _tv, _app in TRIO_YEP:
 # Dourado Dec 1 2026: the GLP-1 ad on the two-vial picture, with the other programs named in one quiet line instead of
 # more vials, so the eye stays on the hero shot. /gym lists all three.
 ALSO = '<span class="also">Also: NAD+, Glutathione and Sermorelin programs.</span>'
+# Flipped app strips, Dec 1 2026, from Dourado's screenshots of the Crunch Deals tab: the app lays "days left" over the
+# top left, the red offer tag over the bottom left and a bookmark over the top right, which is why other ads keep their
+# key words on the right. So the vials go left, under the tags, and the words go right, clear of the bookmark.
 VERSIONS += [
-    ("duo-yep-glp1-ad-also", "Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
+    ("trioyep-rx-ad-appflip", "Yep. You're looking<br>at an Rx ad.", '<span class="line2">All three need a prescription. Tap it.</span>' + TRIO_GRID, "poster clean app vials trio big flip"),
+    ("duo-yep-glp1-ad-also-appflip", "Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID + ALSO, "poster clean app vials duo big flip"),
+]
+# Dec 1 2026, from Dourado's girlfriend's note: lead with peptides, since the gym crowd wants more than GLP-1, and drop
+# "Prices are right there." The trio picture relabeled in Gemini: Sermorelin, Tirzepatide, Glutathione, all peptides.
+# NAD+ is a coenzyme, not a peptide, so it stays off this ad. No second line, the price grid sits under the headline.
+PEPTIDE = ROOT / "assets-in" / "gym" / "hero-peptide-trio-float.jpg"
+PEPTIDE_GRID = ('<span class="pgrid">'
+                f'<span><i>Sermorelin</i><b>${PRICES["sermorelin"]}</b></span>'
+                f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span>'
+                f'<span><i>Glutathione</i><b>${PRICES["glutathione"]}</b></span></span>'
+                '<span class="pnote">All every 4 weeks. Cancel any time.</span>')
+VERSIONS += [
+    ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID, "poster clean vials trio big peptide"),
+    ("peptide-yep-ad-app", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID, "poster clean app vials trio big peptide"),
+]
+VERSIONS += [
+    ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
     ("duo-yep-glp1-ad-also-app", "Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID + ALSO, "poster clean app vials duo big"),
     ("duo-yep-glp1-ad", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID, "poster clean vials duo big"),
     ("duo-yep-glp1-ad-app", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID, "poster clean app vials duo big"),
@@ -341,6 +361,10 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 /* vc-reviewer Dec 1: the Crunch app lays its red offer tag over the bottom-left corner, so the app fine print sits in
    the bottom middle, clear of that corner and 26 px up from the edge. */
 .poster.clean.app.big .fine{left:430px;right:auto;bottom:26px;width:1040px;height:60px;font-size:24px}
+.poster.clean.app.flip .copy{left:880px;top:70px;width:760px}
+.poster.clean.app.flip h1,.poster.clean.app.flip .sub{max-width:760px}
+.poster.clean.app.flip.big h1{font-size:82px;max-width:760px}
+.poster.clean.app.flip.big .fine{left:880px;width:980px;bottom:22px;height:60px}
 .ad.app{height:768px}
 .poster.clean.app .copy{top:140px;left:150px;width:1000px}.poster.clean.app h1,.poster.clean.app .sub{max-width:800px}
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
@@ -503,9 +527,13 @@ def main():
     bg["app liquid"] = compose_bg(OUT / "_bg-app-liquid.png", 1920, 768, 900, 510, -99, src=HERO_LIQUID)  # cap clear of the app's top-right bookmark
     bg["tv duo"] = compose_bg(OUT / "_bg-tv-duo.png", 1920, 1080, 1080, 300, 0, src=DUO)
     bg["app duo"] = compose_bg(OUT / "_bg-app-duo.png", 1920, 768, 768, 730, 0, src=DUO)
+    bg["app trio flip"] = compose_bg(OUT / "_bg-app-trio-flip.png", 1920, 768, 900, -746, -139, src=TRIO)
+    bg["app duo flip"] = compose_bg(OUT / "_bg-app-duo-flip.png", 1920, 768, 922, -726, -110, src=DUO)
     bg["tv trio"] = compose_bg(OUT / "_bg-tv-trio.png", 1920, 1080, 1000, 200, 30, src=TRIO)
     bg["app trio"] = compose_bg(OUT / "_bg-app-trio.png", 1920, 768, 949, 283, -118, src=TRIO)
     bg["app hero"] = compose_bg(OUT / "_bg-app-hero.png", 1920, 768, 837, 420, -75, src=HERO)
+    bg["tv peptide"] = compose_bg(OUT / "_bg-tv-peptide.png", 1920, 1080, 1000, 200, 30, src=PEPTIDE)  # trio placements
+    bg["app peptide"] = compose_bg(OUT / "_bg-app-peptide.png", 1920, 768, 949, 283, -118, src=PEPTIDE)
     base = PAGE.replace("{{FINEPX}}", str(FINEPX)).replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -522,7 +550,7 @@ def main():
                 fine = FINE_BIG
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "")], "image/png"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" peptide" if "peptide" in th else " five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "") + (" flip" if "flip" in th else "")], "image/png"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
