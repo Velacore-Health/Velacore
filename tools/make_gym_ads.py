@@ -44,21 +44,21 @@ PRICED = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. A clinician decides."
 # paper price tag that reads the whole price line, no sale styling. Mint, since a competitor's ad on the screens is purple.
 ONLINE = "GLP-1 programs online. A licensed clinician decides."
 PRICED_PLAIN = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}."
-PRICED_APP = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}. velacorehealth.com/gym"
+PRICED_APP = f"GLP-1 programs {PRICE[0].lower() + PRICE[1:]}.<br>velacorehealth.com/gym"  # Dec 1: the address on its own line, so the price line never breaks
 # Nov 30 2026, Dourado: "I'd like to put our vials on these images for the gyms. I don't think we have any problems
 # there." His decision as owner, made after seeing vc-reviewer's ruling against a labelled vial on gym screens and the
 # FDA letters behind it. So every poster carries the vial trio card, with the illustration note in the fine print.
-VERSIONS = [
-    # Seventh set, Nov 30 2026: the clean layout, one photograph and one line, and an app strip of each.
-    ("price-first", "You checked the price first.", PRICED_PLAIN, "poster clean vials"),
-    ("price-first-app", "You checked the price first.", PRICED_APP, "poster clean app vials"),
-    ("just-look", "It's okay to just look.", PRICED_PLAIN, "poster clean vials"),
-    ("just-look-app", "It's okay to just look.", PRICED_APP, "poster clean app vials"),
-    ("no-dumb-questions", "There are no dumb questions.", PRICED_PLAIN, "poster clean vials"),
-    ("no-dumb-questions-app", "There are no dumb questions.", PRICED_APP, "poster clean app vials"),
-    ("step-one", "Step one fits on your phone.", PRICED_PLAIN, "poster clean vials"),
-    ("step-one-app", "Step one fits on your phone.", PRICED_APP, "poster clean app vials"),
-]
+LINES = [("price-first", "You checked the price first."), ("just-look", "It's okay to just look."),
+         ("no-dumb-questions", "There are no dumb questions."), ("step-one", "Step one fits on your phone.")]
+# Dec 1 2026, Dourado: two vial versions of each line. "glp", the three GLP-1 vials, all in frame; "five", the GLP-1
+# vials with NAD+ and Sermorelin, so the second line names those two with their own price.
+FIVE_SUB = (f"{PRICED_PLAIN}<br>NAD+ and Sermorelin from ${min(PRICES['nad+'], PRICES['sermorelin'])} every 4 weeks.")
+VERSIONS = []
+for _slug, _head in LINES:
+    VERSIONS += [(f"{_slug}-glp", _head, PRICED_PLAIN, "poster clean vials"),
+                 (f"{_slug}-glp-app", _head, PRICED_APP, "poster clean app vials"),
+                 (f"{_slug}-five", _head, FIVE_SUB, "poster clean vials five"),
+                 (f"{_slug}-five-app", _head, FIVE_SUB + "<br>velacorehealth.com/gym", "poster clean app vials five")]
 NO_VIAL_SET = [
     ("easier-to-type", "Some questions are easier to type.", "Start with a short online form. A clinician decides.", "poster phone mint"),
     ("first-question", "The first question is the hardest.", "So it starts with a short online form.", "poster phone mint"),
@@ -179,6 +179,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean .lockup img{height:54px;background:none;padding:0}.poster.clean .lockup span{font-size:40px}
 .poster.clean h1{font-size:200px;line-height:.93;letter-spacing:-8px;margin-top:64px;font-weight:700;color:#15302A}
 .poster.clean .sub{font-size:50px;line-height:1.15;font-weight:600;margin-top:44px;color:#15302A;white-space:nowrap}
+.poster.clean.five .sub{font-size:42px}.poster.clean.five.app .sub{font-size:34px}
 .poster.clean .scan{gap:30px;align-items:flex-end}
 .poster.clean .scan .code{width:168px;height:168px;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
 .poster.clean .scan p{font-size:38px;font-weight:600;line-height:1.1;color:#15302A}
@@ -189,6 +190,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
 .poster.clean.app h1{font-size:140px;margin-top:26px;letter-spacing:-5px}
 .poster.clean.app .sub{font-size:42px;margin-top:22px;white-space:normal}
+.poster.clean.app:not(.five) .sub{max-width:none}  /* Dec 1: keeps "every 4 weeks" on one line, vc-reviewer */
 .poster.clean.app .scan{display:none}
 .poster.clean.app .fine{left:420px;right:700px;width:auto;height:98px;font-size:17px;line-height:1.2;align-items:center;padding:0}
 .app .photo{width:690px;height:768px;border-radius:0;background-size:auto 1100px;background-position:-392px -70px}
@@ -236,15 +238,87 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 </body></html>"""
 
 
-def compose_bg(out, w, h, photo_h, x, y):
-    """One full-bleed picture: the studio photo scaled to photo_h tall, its top left corner placed at x, y on a w by h
-    canvas, and the plain backdrop at the photo's left edge smeared out to fill the space where the words go."""
+def _read(path, size=None):
     import subprocess
-    pw = round(2400 * photo_h / 1792 / 2) * 2
-    vf = (f"scale={pw}:{photo_h}:flags=lanczos,crop={w - x}:{h}:0:{-y},pad={w}:{h}:{x}:0,"
-          f"fillborders=left={x}:right=0:top=0:bottom=0:mode=smear,gblur=sigma=0.6:steps=1")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(PHOTO), "-vf", vf, "-q:v", "2", str(out)], check=True)
+    import numpy as np
+    vf = ["-vf", f"scale={size[0]}:{size[1]}:flags=lanczos"] if size else []
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout.split(",")
+    w, h = size or (int(probe[0]), int(probe[1]))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), *vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(h, w, 3).copy()
+
+
+def _write(arr, out, blur=True):
+    import subprocess
+    h, w = arr.shape[:2]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-i", "-",
+                    *(["-vf", "gblur=sigma=0.6:steps=1"] if blur else []), "-q:v", "2", str(out)], input=arr.tobytes(), check=True)
     return out
+
+
+def compose_bg(out, w, h, photo_h, x, y, src=PHOTO):
+    """One full-bleed picture: the studio photo scaled to photo_h tall, its top left corner placed at x, y on a w by h
+    canvas, and the plain backdrop at the photo's edges smeared out to fill the rest, where the words go."""
+    import numpy as np
+    sw, sh = _read(src).shape[1], _read(src).shape[0]
+    pw = round(sw * photo_h / sh / 2) * 2
+    img = _read(src, (pw, photo_h))
+    # Trim a thin edge off the scaled photo first, so a lighter first row or column is never smeared across the canvas.
+    t = 8
+    img, x, y, pw, photo_h = img[t:-t, t:-t], x + t, y + t, pw - 2 * t, photo_h - 2 * t
+    canvas = np.zeros((h, w, 3), np.uint8)
+    # Which part of the scaled photo lands on the canvas, then smear its edge rows and columns outward.
+    cx0, cy0 = max(x, 0), max(y, 0)
+    cx1, cy1 = min(x + pw, w), min(y + photo_h, h)
+    canvas[cy0:cy1, cx0:cx1] = img[cy0 - y:cy1 - y, cx0 - x:cx1 - x]
+    # Above and below the photo, smear the average of its first or last 24 rows, smoothed sideways, so one row's grain
+    # does not turn into vertical pinstripes, vc-reviewer Dec 1 2026.
+    def edge(rows):
+        m = rows.astype(np.float32).mean(0)
+        k = np.ones(61, np.float32) / 61
+        sm = np.stack([np.convolve(np.pad(m[:, c], 30, mode="edge"), k, "valid") for c in range(3)], 1)
+        return np.clip(sm, 0, 255).astype(np.uint8)[None]
+    if cy0 > 0:
+        top = edge(canvas[cy0:cy0 + 24, cx0:cx1])
+        canvas[:cy0, cx0:cx1] = top
+        # Fade the photo's first 60 rows in from the smear, so its grain starts gradually rather than on one line.
+        n = min(60, cy1 - cy0)
+        w8 = np.linspace(0, 1, n, dtype=np.float32)[:, None, None]
+        canvas[cy0:cy0 + n, cx0:cx1] = (top * (1 - w8) + canvas[cy0:cy0 + n, cx0:cx1] * w8).astype(np.uint8)
+    if cy1 < h:
+        canvas[cy1:, cx0:cx1] = edge(canvas[cy1 - 24:cy1, cx0:cx1])
+    canvas[:, :cx0] = canvas[:, cx0:cx0 + 1]
+    canvas[:, cx1:] = canvas[:, cx1 - 1:cx1]
+    return _write(canvas, out)
+
+
+GROUP = ROOT / "assets-in" / "lifestyle" / "hero-group.jpg"
+
+
+def five_vials(out):
+    """Dourado, Dec 1 2026: a version with the GLP-1 vials plus NAD+ and Sermorelin. The six-vial photo with the
+    Glutathione vial taken out: the columns between the gaps on either side of it are removed, measured from the caps
+    Dec 1 2026, NAD+ ends at 1512, Glutathione runs 1557 to 1824, Sermorelin starts at 1868, and the two halves are
+    joined with a short cross-fade. The backdrop is plain along each row, so the join does not show."""
+    import numpy as np
+    img = _read(GROUP).astype(np.float32)
+    a, b, fade = 1534, 1846, 24
+    left, right = img[:, :a + fade // 2], img[:, b - fade // 2:]
+    t = np.linspace(0, 1, fade, dtype=np.float32)[None, :, None]
+    # The wall on the right of the cut is a few levels darker than on the left, vc-reviewer Dec 1 2026. Measure the
+    # difference row by row in the backdrop gaps at both cut points, smooth it, and lift the right half by it, the lift
+    # fading out over 500 px, so the change is spread too wide to see.
+    def box(v, n):
+        k = np.ones(n, np.float32) / n
+        return np.stack([np.convolve(np.pad(v[:, c], n // 2, mode="edge"), k, "valid")[:len(v)] for c in range(3)], 1)
+    off = box(np.median(img[:, a - 8:a], axis=1) - np.median(img[:, b:b + 8], axis=1), 61)
+    ramp = np.clip(1 - np.arange(right.shape[1], dtype=np.float32) / 500, 0, 1)[None, :, None]
+    right = right + off[:, None, :] * ramp
+    seam = left[:, -fade:] * (1 - t) + right[:, :fade] * t
+    joined = np.concatenate([left[:, :-fade], seam, right[:, fade:]], axis=1)
+    return _write(np.clip(joined, 0, 255).astype(np.uint8), out, blur=False)
 
 
 def data_uri(path, mime):
@@ -255,8 +329,12 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     code = qr.svg(URL, module=1)
     # Text first, pictures last, so no placeholder can ever match inside the encoded picture data.
-    bg_tv = compose_bg(OUT / "_bg-tv.jpg", 1920, 1080, 1900, 284, -287)  # Dourado, Nov 30: bigger vials. They fill the height and run off the right edge.
-    bg_app = compose_bg(OUT / "_bg-app.jpg", 1920, 768, 1300, 699, -183)
+    # Dec 1 2026: the trio smaller than the Nov 30 crop, so all three labels show in full.
+    bg = {"tv": compose_bg(OUT / "_bg-tv.jpg", 1920, 1080, 1470, 511, -180),
+          "app": compose_bg(OUT / "_bg-app.jpg", 1920, 768, 1300, 699, -183)}
+    five = five_vials(OUT / "_five-src.jpg")
+    bg["tv five"] = compose_bg(OUT / "_bg-tv-five.jpg", 1920, 1080, 932, 943, 250, src=five)  # vials below the headline, right of the words
+    bg["app five"] = compose_bg(OUT / "_bg-app-five.jpg", 1920, 768, 1021, 837, -150, src=five)
     base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -266,7 +344,7 @@ def main():
             fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg_app if "clean" in th and "app" in th else bg_tv if "clean" in th else PHOTO, "image/jpeg"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else "")], "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
