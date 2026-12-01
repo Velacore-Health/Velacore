@@ -1547,3 +1547,12 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .panel-cat summary:hover img,.panel-cat-link:hover img{transform:scale(1.08)}
 }
 @media (prefers-reduced-motion:reduce){.panel-cat summary img,.panel-cat-link img,.panel-cat summary i{transition:none}}
+
+/* Treatments dropdown, Nov 30 2026: the whole product as a cut-out in place of the square label crop, and no tinted
+   box on hover; the name turns green and the product grows a little. */
+.mega-item img.mega-cut{width:46px;height:60px;border-radius:0;background:none;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transition:transform .35s var(--ease);filter:drop-shadow(0 4px 5px rgba(21,48,42,.16))}
+.mega-item{transition:none}
+.mega-item b{transition:color .3s var(--ease)}
+@media (hover:hover){.mega-item:hover{background:none}.mega-item:hover b{color:var(--jade-dark)}.mega-item:hover img.mega-cut{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.mega-item img.mega-cut,.mega-item b{transition:none}.mega-item:hover img.mega-cut{transform:none}}
+.mega-col h4:not(:first-child){margin-top:18px}

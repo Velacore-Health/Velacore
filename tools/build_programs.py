@@ -481,7 +481,9 @@ def mega_menu(prefix):
             rows = []
             for slug, name, img, sub in items:
                 href = slug if slug.endswith(".html") or ".html#" in slug else f"{slug}.html"
-                thumb = f'<img src="{prefix}{img}" alt="" width="54" height="54" loading="lazy" />' if img and (ROOT / "public" / img).exists() else f'<img class="mega-tile" src="{prefix}logo-mark.svg" alt="" width="119" height="128" loading="lazy" />'
+                # Nov 30 2026: the product cut-out, as in the slide-in menu, where one exists; the square photo until then
+                cut = ROOT / "public" / "images" / "products" / f"card-{Path(img).stem}.webp" if img else None
+                thumb = card_img(Path(img).stem, prefix).replace("<img ", '<img class="mega-cut" ') if cut and cut.exists() else f'<img src="{prefix}{img}" alt="" width="54" height="54" loading="lazy" />' if img and (ROOT / "public" / img).exists() else f'<img class="mega-tile" src="{prefix}logo-mark.svg" alt="" width="119" height="128" loading="lazy" />'
                 rows.append(f'<a class="mega-item" href="{prefix}programs/{href}">{thumb}<span><b>{name}</b><small>{sub}</small></span></a>')
             groups.append(f'<h4>{cat}</h4>{"".join(rows)}')
         cols.append(f'<div class="mega-col">{"".join(groups)}</div>')

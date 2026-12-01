@@ -1,4 +1,4 @@
-"""Puts the slide-in menu on the hand-written pages. Generated pages get it from their builders.
+"""Puts the slide-in menu and the Treatments dropdown on the hand-written pages. Generated pages get it from their builders.
 Run from the repo root after any change to side_panel in build_programs.py:  python -I tools/inject_panel.py
 """
 import importlib.util, re
@@ -11,6 +11,8 @@ TOGGLE = re.compile(r'<button class="nav-toggle" id="navToggle"[^>]*>\s*(?:<span
 for name in PAGES:
     f = ROOT / "public" / name; s = f.read_text(encoding="utf-8")
     s = TOGGLE.sub(bp.MENU_BUTTON, s, count=1)
+    # Nov 30 2026: the Treatments dropdown too, so a change to mega_menu reaches the hand-written pages
+    s, megas = re.subn(r'<div class="nav-item has-mega">.*?</div></div></div>', lambda m: bp.mega_menu(""), s, count=1, flags=re.S)
     panel = bp.side_panel("")
     if "<!-- panel:start -->" in s:
         s = re.sub(r"<!-- panel:start -->.*?<!-- panel:end -->", lambda m: panel, s, count=1, flags=re.S)
