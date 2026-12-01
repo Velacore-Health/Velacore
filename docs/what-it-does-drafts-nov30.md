@@ -303,3 +303,34 @@ vc-reviewer PASS on the wording of all six and the shared line, second pass, Nov
 > This is how the molecule works in the body. It is not a promise of what a compounded medication will do for you. Whether it is appropriate for you is the clinician's decision. Prescription required.
 
 FOR DOURADO, Velacore Health
+
+---
+
+## Source check, Nov 30 2026, on Dourado's "Yes, check them"
+
+Vale had three readers open the listed sources and mark each statement against what the pages say, not against general knowledge. Three of the pages would not load: PubMed 17928588 and 18031173 behind a cookie wall, PMC5632578 behind a browser check. Two long papers were read verbatim only for their first part. So this check is incomplete, and the result is: not cleared to build.
+
+Confirmed by a source read:
+- GLP-1 is released after eating; it prompts insulin only when blood sugar is raised; it slows stomach emptying; it acts on the hypothalamus; the natural hormone lasts 1.5 to 5 minutes.
+- Tirzepatide is a 39 amino acid peptide that activates both the GIP and the GLP-1 receptor.
+- Semaglutide targets the GLP-1 receptor and has a long half-life.
+- NAD+ is a coenzyme that is constantly made, used and recycled in the cell.
+- Glutathione is made of glutamate, cysteine and glycine, is made inside the cell, and oxidized glutathione can be recycled.
+- Sermorelin is GHRH 1 to 29, an analog of GHRH, and binds receptors on the pituitary.
+
+Not confirmed by the sources listed, each needs a better source or a wording change before it can go live:
+1. Tirzepatide: that GIP is released after eating and that GIP's insulin effect depends on blood sugar. The sources read cover GLP-1 only.
+2. Semaglutide: "lasts much longer than the natural hormone". The source compares it to short-acting drugs, not to the natural hormone. The two facts are each sourced separately, natural 1.5 to 5 minutes and semaglutide long, so the comparison is a fair inference, but no page states it.
+3. Weight pages: the source says satiety through the hypothalamus. "Involved in appetite" is our word, not the page's.
+4. NAD+: "found in every cell of your body". The source says critical for metabolic reactions of all living life forms.
+5. NAD+: "carries energy released from that food". The reader judged this misleading. The sources say NAD+ accepts electrons and NADH passes them to the mitochondria, where ATP is made. It needs rewording around electrons, or a plain phrase the reviewer accepts.
+6. NAD+: "from vitamin B3". The sources name niacin, nicotinamide and tryptophan as precursors; they support B3 forms as one route.
+7. Glutathione: "one of the main antioxidants". The source says an essential antioxidant.
+8. Glutathione: "when cells make energy, they also make unstable molecules as a by-product". The source says the mitochondrial electron transport chain is the main source of reactive oxygen species. The plain wording is a paraphrase and needs the reviewer's eye.
+9. Sermorelin: that GHRH is made in the brain, in the hypothalamus. Not on any page that loaded.
+10. Sermorelin: that the 29 amino acids are the working, receptor-binding part. Not on any page that loaded.
+11. Sermorelin: that it acts on the same receptor as natural GHRH. The page says specific pituitary receptors.
+
+None of the eleven was shown to be false. They are statements the listed sources do not carry. Next: find a source for each, textbook or review, read in full, or reword to what the sources say; then vc-reviewer again; then OpenLoop and the attorney.
+
+FOR DOURADO, Velacore Health
