@@ -143,7 +143,9 @@ def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None
         lefts = np.argmax(st, 1)[ok]; rights = (st.shape[1] - 1 - np.argmax(st[:, ::-1], 1))[ok]
         sil = np.ones(mask.shape, np.float32)
         if len(lefts):
-            lo = int(np.median(lefts)) - 3; hi = int(np.median(rights)) + 3
+            # the mask runs a few pixels wide of the glass; held 8 pixels inside it, no sliver of bare table comes
+            # back beside the base, which Dourado marked on three bottles on Nov 30 2026
+            lo = int(np.median(lefts)) + 8; hi = int(np.median(rights)) - 8
             sil[max(0, base - 200):, :max(0, lo)] = 0; sil[max(0, base - 200):, hi + 1:] = 0
         w = sub * sil[y0s:y1s, x0s:x1s]
         # where two products' masks overlap, the pixel belongs to the one whose centre line is nearer
