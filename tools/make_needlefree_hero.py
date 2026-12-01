@@ -112,20 +112,38 @@ def backdrop(height, horizon, wall, table, soft=70):
 def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None):
     margin = MARGIN if margin is None else margin
     pitch = PITCH if pitch is None else pitch
-    """items: list of (ratio, mask, cx, base). Returns the picture and the product mask on one canvas."""
+    """items: list of (ratio, mask, cx, base, photo). Returns the picture and the product mask on one canvas.
+    The factor carries the shadows and the backdrop. The products themselves are put back from their own photos,
+    pixel for pixel: run through the factor, a white label picked up a magenta cast wherever its old backdrop row and
+    its new one differed, which Dourado spotted on Nov 30 2026."""
     width = margin * 2 + pitch * len(items)
     fac = np.ones((height, width, 3), np.float32)
     msk = np.zeros((height, width), np.float32)
-    for i, (ratio, mask, cx, base) in enumerate(items):
+    orig = np.zeros((height, width, 3), np.float32)
+    wt = np.zeros((height, width), np.float32)
+    for i, (ratio, mask, cx, base, photo) in enumerate(items):
         ccx = margin + pitch // 2 + i * pitch
         dx, dy = ccx - cx, base_y - base
         x0s, x1s = max(0, -dx), min(W, width - dx)
         y0s, y1s = max(0, -dy), min(H, height - dy)
         ys, xs = slice(y0s + dy, y1s + dy), slice(x0s + dx, x1s + dx)
         fac[ys, xs] *= ratio[y0s:y1s, x0s:x1s]
-        msk[ys, xs] = np.maximum(msk[ys, xs], mask[y0s:y1s, x0s:x1s])
+        sub = mask[y0s:y1s, x0s:x1s]
+        msk[ys, xs] = np.maximum(msk[ys, xs], sub)
+        # true colours go back only where the photo is really product: the mask also takes in a little bare table
+        # beside each base, and putting that back would wipe out the neighbour's shadow lying across it
+        dev = np.abs(ratio[y0s:y1s, x0s:x1s] - 1).max(2)
+        w = sub * np.clip((dev - 0.02) / 0.03, 0, 1)
+        orig[ys, xs] = np.where(w[:, :, None] > wt[ys, xs][:, :, None], photo[y0s:y1s, x0s:x1s], orig[ys, xs])
+        wt[ys, xs] = np.maximum(wt[ys, xs], w)
     bg = backdrop(height, horizon, wall, table)
-    pic = np.clip(bg[:, None, :] * fac, 0, 255).astype(np.uint8)
+    pic = np.clip(bg[:, None, :] * fac, 0, 255)
+    inner = wt
+    for axis in (0, 1):                 # put the true colours back a pixel inside the edge, so no rim shows
+        inner = np.minimum(inner, np.minimum(np.roll(inner, 1, axis), np.roll(inner, -1, axis)))
+    for axis in (0, 1):
+        inner = (np.roll(inner, 1, axis) + inner * 2 + np.roll(inner, -1, axis)) / 4
+    pic = (pic * (1 - inner[:, :, None]) + orig * inner[:, :, None]).astype(np.uint8)
     for axis in (0, 1):
         msk = (np.roll(msk, 1, axis) + msk * 2 + np.roll(msk, -1, axis)) / 4
     return pic, np.clip(msk * 255, 0, 255).astype(np.uint8)
@@ -156,7 +174,7 @@ def build_forms(parts_by_name, wall, table):
             base_y = int(round(top_share * height + tallest))
             height = base_y + int(round(tail * height))
             margin = MARGIN // 2 if ratio is None else max(MARGIN, int((height * ratio - pitch * len(sel)) / 2))
-            pic, m = compose([(p[2], p[3], p[4], p[6]) for p in sel], height, base_y, base_y - int(tallest * 0.56), wall, table, margin, pitch)
+            pic, m = compose([(p[2], p[3], p[4], p[6], p[7]) for p in sel], height, base_y, base_y - int(tallest * 0.56), wall, table, margin, pitch)
             save(pic, OUT / f"forms-{slug}{suffix}-{wd}.webp", wd)
             save(pic, OUT / f"forms-{slug}{suffix}-{wd}-front.webp", wd, alpha=m)
             print(f"  {slug}{suffix}: products span {100 * margin / pic.shape[1]:.2f}% to {100 * (margin + pitch * len(sel)) / pic.shape[1]:.2f}% of the width")
@@ -166,8 +184,9 @@ def main():
     parts = []
     extra = [n for names in FORM_SETS.values() for n in names if n not in NAMES]
     for n in NAMES + extra:
-        bg, ratio, mask, cx, top, base = analyse(load(SRC / f"{n}.jpg"))
-        parts.append((n, bg, ratio, mask.astype(np.float32), cx, top, base))
+        photo = load(SRC / f"{n}.jpg")
+        bg, ratio, mask, cx, top, base = analyse(photo)
+        parts.append((n, bg, ratio, mask.astype(np.float32), cx, top, base, photo))
         print(n, "centre", cx, "top", top, "base", base, "height", base - top)
     every = {p[0]: p for p in parts}
     parts = parts[:len(NAMES)]
@@ -183,7 +202,7 @@ def main():
         base_y = int(round(top_share * height + tallest))
         height = base_y + int(round(tail * height))
         horizon = base_y - int(tallest * 0.56)
-        items = [(p[2], p[3], p[4], p[6]) for p in sel]
+        items = [(p[2], p[3], p[4], p[6], p[7]) for p in sel]
         return compose(items, height, base_y, horizon, wall, table)
 
     # Late Nov 30 2026, Dourado: this section must run edge to edge like the others. So the desktop picture is wide
@@ -191,7 +210,7 @@ def main():
     wide_pitch, wide_ratio = 960, 2.15
     height = int(round(tallest / 0.66)); base_y = int(round(0.25 * height + tallest)); height = base_y + int(round(0.08 * height))
     margin = max(MARGIN, int((height * wide_ratio - wide_pitch * len(parts)) / 2))
-    pic, m = compose([(p[2], p[3], p[4], p[6]) for p in parts], height, base_y, base_y - int(tallest * 0.56), wall, table, margin, wide_pitch)
+    pic, m = compose([(p[2], p[3], p[4], p[6], p[7]) for p in parts], height, base_y, base_y - int(tallest * 0.56), wall, table, margin, wide_pitch)
     print(f"  home wide: {pic.shape[1]} by {pic.shape[0]}, products span {100 * margin / pic.shape[1]:.2f}% to {100 * (margin + wide_pitch * len(parts)) / pic.shape[1]:.2f}%")
     for wd in (1280, 2000):
         save(pic, OUT / f"nfree-{wd}.webp", wd)
