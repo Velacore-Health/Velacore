@@ -360,7 +360,10 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .peptide .also{font-size:36px;margin-top:34px}.peptide.app .also{font-size:30px;margin-top:22px}
 /* Peptide TV ad, Dourado Dec 1: the web address much bigger, centred on the screen, just above the fine print. The ad
    is screenshotted at the page's top left, so fixed places it on the ad itself. */
-.poster.clean.big.peptide:not(.app) .scan p{position:fixed;left:0;right:0;bottom:76px;text-align:center;font-size:40px}
+/* Dourado Dec 1, after seeing it on a 75 inch TV: the QR code a good bit bigger, nothing else shrunk. The code grows
+   into its own blank margin, lines up with the words' left edge and sits lower; the address moves right to clear it. */
+.poster.clean.big.peptide:not(.app) .scan .code{width:398px;height:398px;margin:-90px 0 0 -42px;position:relative;top:37px}  /* 4-module clear margin above and below, vc-reviewer */
+.poster.clean.big.peptide:not(.app) .scan p{position:fixed;left:300px;right:0;bottom:76px;text-align:center;font-size:40px}
 .poster.clean.big.peptide:not(.app) .scan p small{font-size:84px;letter-spacing:-2px;margin-top:2px}
 .pnote{display:block;font-size:30px;font-weight:600;margin-top:8px;color:#3F554D}
 .poster.clean.big.trio .sub{font-size:30px}
