@@ -148,6 +148,11 @@ def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None
             lo = int(np.median(lefts)) + 8; hi = int(np.median(rights)) - 8
             sil[max(0, base - 200):, :max(0, lo)] = 0; sil[max(0, base - 200):, hi + 1:] = 0
         w = sub * sil[y0s:y1s, x0s:x1s]
+        # the base is rounded: in its last 60 rows the corners inside the body's width are bare table, so there only
+        # pixels that clearly differ from the backdrop count as product
+        dev = np.abs(ratio[y0s:y1s, x0s:x1s] - 1).max(2)
+        foot = (np.arange(y0s, y1s) > base - 60)[:, None]
+        w = np.where(foot, w * np.clip((dev - 0.10) / 0.06, 0, 1), w)
         # where two products' masks overlap, the pixel belongs to the one whose centre line is nearer
         d = np.abs(np.arange(x0s, x1s, dtype=np.float32) - cx)[None, :] + np.zeros((y1s - y0s, 1), np.float32)
         mine = (w > 0) & (d < dist[ys, xs])
