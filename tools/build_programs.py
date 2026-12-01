@@ -429,30 +429,30 @@ def card_img(name, prefix):
 
 
 def side_panel(prefix):
-    """The slide-in menu. Rebuilt Nov 30 2026 on Dourado's yes, in the style of the home page cards: the three goals
-    as cards with the product cut out and standing on them, then every program and every needle-free form as a plain
-    row, a cut-out, the name and the price, with nothing to swipe sideways. The same on every page; prefix is '' at
-    the root and '../' one level down."""
-    goals = "".join(
-        f'<li><a href="{prefix}index.html#goals-{g}" data-pick-goal="{g}"><span><b>{name}</b><small>{sub}</small></span>'
-        f'{card_img(GOAL_THUMB[g], prefix)}</a></li>' for g, name, sub in GOALS)
-    progs = "".join(
-        f'<a class="panel-row" href="{prefix}programs/{p["slug"]}.html">{card_img(p["slug"], prefix)}'
-        f'<span><b>{p["name"]}</b><small>{price_html(p)}</small></span></a>' for p in PROGRAMS)
+    """The slide-in menu. Nov 30 2026, second pass the same night: Dourado saw that a row per program would crowd once
+    more programs launch. So the menu lists categories, one row each with a product cut-out, and a category opens in
+    place to show its programs and prices; only one is open at a time. A program appears under the category named
+    first in its "cat", so a new program joins the menu from the program data alone. Needle-free is one row. The same
+    on every page; prefix is '' at the root and '../' one level down."""
+    cats = []
+    for g, name, sub in GOALS:
+        mine = [p for p in PROGRAMS if p["cat"].split(",")[0].strip() == name]
+        rows = "".join(f'<a class="panel-row" href="{prefix}programs/{p["slug"]}.html">{card_img(p["slug"], prefix)}'
+                       f'<span><b>{p["name"]}</b><small>{price_html(p)}</small></span></a>' for p in mine)
+        cats.append(f'<details class="panel-cat" name="panel-cat"><summary>{card_img(GOAL_THUMB[g], prefix)}'
+                    f'<span><b>{name}</b><small>{sub}</small></span><i aria-hidden="true"></i></summary>'
+                    f'<div class="panel-rows">{rows}</div></details>')
     links = [("how-it-works.html", "How it works"), ("pricing.html", "Pricing"), ("learn.html", "Learn"), ("clinicians.html", "Clinicians"),
              ("faq.html", "FAQ"), ("about.html", "About"), ("contact.html", "Contact")]
     more = "".join(f'<a href="{prefix}{h}">{t}</a>' for h, t in links)
-    nofree = "".join(
-        f'<a class="panel-row" href="{prefix}programs/{href}">{card_img(Path(img).stem, prefix)}'
-        f'<span><b>{name}</b><small>{line}</small></span></a>' for href, name, img, line in NEEDLE_FREE)
     return (f'<!-- panel:start -->\n  <div class="panel-overlay" id="panelOverlay" hidden></div>\n'
             f'  <aside class="panel" id="sidePanel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" hidden>\n'
             f'    <div class="panel-head"><span class="panel-title">Menu</span><button type="button" class="panel-close" id="panelClose" aria-label="Close menu">&#215;</button></div>\n'
-            f'    <p class="panel-kicker">What are you here for?</p><ol class="panel-goals" aria-label="Choose a goal">{goals}</ol>\n'
-            f'    <p class="panel-kicker">Programs</p><div class="panel-rows">{progs}</div>\n'
-            f'    <p class="panel-kicker">Needle-free</p><div class="panel-rows">{nofree}</div>\n'
+            f'    <a href="{prefix}index.html#goals" class="btn btn-primary btn-block panel-find" data-find>Find your program</a>\n'
+            f'    <p class="panel-kicker">Programs</p><div class="panel-cats">{"".join(cats)}'
+            f'<a class="panel-cat-link" href="{prefix}index.html#noneedle">{card_img("nad-nasal", prefix)}<span><b>Needle-free options</b><small>Oral and nasal forms</small></span></a></div>\n'
             f'    <p class="panel-kicker">More</p><nav class="panel-links" aria-label="Pages">{more}</nav>\n'
-            f'    <div class="panel-foot"><a href="{prefix}index.html#goals" class="btn btn-primary btn-block" data-find>Find your program</a>'
+            f'    <div class="panel-foot">'
             f'<p>Prescription required. A licensed clinician reviews your intake and decides what is appropriate for you.</p>'
             f'<p>{PRODUCT_NOTE}</p></div>\n'
             f'  </aside>\n  <!-- panel:end -->')

@@ -1524,3 +1524,26 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .panel-row small{display:block;font-size:.86rem;color:var(--ink-soft);margin-top:1px}
 .panel .panel-logo{height:40px}
 @media (prefers-reduced-motion:reduce){.panel-goals a,.panel-goals a::before,.panel-goals img,.panel-row img,.panel-row b{transition:none}.panel-goals a:hover{transform:none}.panel-goals a:hover img,.panel-row:hover img{transform:none}}
+
+/* The menu by category, Nov 30 2026: one row per category, opening in place to show its programs. */
+.panel-find{margin:12px 0 4px}
+.panel-cats{display:grid}
+.panel-cat,.panel-cat-link{border-top:1px solid var(--line)}
+.panel-cats>:last-child{border-bottom:1px solid var(--line)}
+.panel-cat summary,.panel-cat-link{display:grid;grid-template-columns:48px 1fr 20px;align-items:center;gap:14px;min-height:78px;padding:8px 4px 8px 2px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
+.panel-cat summary::-webkit-details-marker{display:none}
+.panel-cat summary img,.panel-cat-link img{justify-self:center;width:auto;height:62px;transform-origin:50% 100%;transition:transform .4s var(--ease)}
+.panel-cat summary b,.panel-cat-link b{display:block;font-family:var(--display);font-weight:600;font-size:1.12rem;line-height:1.2;transition:color .3s var(--ease)}
+.panel-cat summary small,.panel-cat-link small{display:block;font-size:.86rem;color:var(--ink-soft);margin-top:2px}
+.panel-cat summary i{width:10px;height:10px;border:solid var(--jade);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;margin-top:-4px;transition:transform .3s var(--ease)}
+.panel-cat[open] summary i{transform:rotate(225deg);margin-top:4px}
+.panel-cat summary:focus-visible,.panel-cat-link:focus-visible{outline:3px solid var(--jade);outline-offset:-3px;border-radius:10px}
+.panel-cat .panel-rows{margin:0 0 12px 62px}
+.panel-cat .panel-row{grid-template-columns:1fr;min-height:52px;padding:6px 2px}
+.panel-cat .panel-row img{display:none}
+.panel-cat .panel-row:last-child{border-bottom:0}
+@media (hover:hover){
+  .panel-cat summary:hover b,.panel-cat-link:hover b{color:var(--jade-dark)}
+  .panel-cat summary:hover img,.panel-cat-link:hover img{transform:scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){.panel-cat summary img,.panel-cat-link img,.panel-cat summary i{transition:none}}
