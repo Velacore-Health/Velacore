@@ -1457,3 +1457,14 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .hub-copy{justify-content:flex-start}
 .hub-under .hub-lede a{display:inline-flex;align-items:center;min-height:44px;margin-left:10px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1000px){.hub>.hub-small{grid-template-columns:repeat(2,1fr)}.hub-copy{justify-content:center}}
+
+/* Home needle-free section edge to edge, late Nov 30 2026, Dourado: like the other panels. The desktop picture is
+   wide now; the row of four starts and ends 15.76 percent in, printed by tools/make_needlefree_hero.py. */
+.nfree-wrap{margin:0 clamp(8px,1vw,14px)}
+@media (min-width:701px){
+  .nfree-stage{aspect-ratio:1280/596}
+  .nfree h2{top:7%;font-size:clamp(2.6rem,7.6vw,8.4rem)}
+  .nfree .nfree-list{padding:6px 15.76% 0}
+  .nfree-foot{padding-top:14px}
+}
+@media (max-width:700px){.nfree{border-radius:22px}}

@@ -186,7 +186,13 @@ def main():
         items = [(p[2], p[3], p[4], p[6]) for p in sel]
         return compose(items, height, base_y, horizon, wall, table)
 
-    pic, m = build(parts, 0.17, 0.74, 0.07)
+    # Late Nov 30 2026, Dourado: this section must run edge to edge like the others. So the desktop picture is wide
+    # now, the four set further apart, and the page reads where the row starts and ends from the line printed here.
+    wide_pitch, wide_ratio = 960, 2.15
+    height = int(round(tallest / 0.66)); base_y = int(round(0.25 * height + tallest)); height = base_y + int(round(0.08 * height))
+    margin = max(MARGIN, int((height * wide_ratio - wide_pitch * len(parts)) / 2))
+    pic, m = compose([(p[2], p[3], p[4], p[6]) for p in parts], height, base_y, base_y - int(tallest * 0.56), wall, table, margin, wide_pitch)
+    print(f"  home wide: {pic.shape[1]} by {pic.shape[0]}, products span {100 * margin / pic.shape[1]:.2f}% to {100 * (margin + wide_pitch * len(parts)) / pic.shape[1]:.2f}%")
     for wd in (1280, 2000):
         save(pic, OUT / f"nfree-{wd}.webp", wd)
         save(pic, OUT / f"nfree-{wd}-front.webp", wd, alpha=m)
