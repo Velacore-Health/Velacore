@@ -151,7 +151,12 @@ VERSIONS = []
 for _slug, _head, _tv, _app in TRIO_YEP:
     VERSIONS += [(f"trioyep-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
                  (f"trioyep-{_slug}-app", _head, f'<span class="line2">{_app}</span>' + TRIO_GRID, "poster clean app vials trio big")]
+# Dourado Dec 1 2026: the GLP-1 ad on the two-vial picture, with the other programs named in one quiet line instead of
+# more vials, so the eye stays on the hero shot. /gym lists all three.
+ALSO = '<span class="also">Also: NAD+, Glutathione and Sermorelin programs.</span>'
 VERSIONS += [
+    ("duo-yep-glp1-ad-also", "Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
+    ("duo-yep-glp1-ad-also-app", "Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID + ALSO, "poster clean app vials duo big"),
     ("duo-yep-glp1-ad", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID, "poster clean vials duo big"),
     ("duo-yep-glp1-ad-app", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID, "poster clean app vials duo big"),
 ]
@@ -328,6 +333,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .pgrid b small{font-family:'Hanken Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:0}
 .line2{display:block;font-size:44px;font-weight:600;line-height:1.15;color:#15302A;margin-bottom:26px;white-space:nowrap}
 .app .line2{font-size:34px;margin-bottom:18px}
+.also{display:block;font-size:30px;font-weight:600;margin-top:14px;color:#15302A}.duo .line2{margin-bottom:16px}.duo .pnote{margin-top:4px}.app .also{font-size:26px;margin-top:14px}
 .pnote{display:block;font-size:30px;font-weight:600;margin-top:8px;color:#3F554D}
 .poster.clean.big.trio .sub{font-size:30px}
 .app .pgrid{gap:44px}.app .pgrid b{font-size:52px}.app .pgrid i,.app .pnote,.app .pgrid b small{font-size:26px}
