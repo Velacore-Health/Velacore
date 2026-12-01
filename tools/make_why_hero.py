@@ -7,7 +7,8 @@ an open source model that finds people, u2net human segmentation, run on this co
 file is not in the repo: _models/u2net_human_seg/u2net_human_seg.onnx, see docs/installs.md for the source.
 
 The model looks at a 320 pixel square, so each person is cut from a close crop of their own for a sharp edge.
-Output: public/images/lifestyle/wellness-front.webp, the same 1600 by 894 as wellness.webp, clear except the people.
+Output: public/images/lifestyle/wellness-front.webp, the same 1600 by 894 as wellness.webp, clear except the top of
+the man's hair.
 Source: assets-in/lifestyle/wellness.jpg, 2752 by 1536. Uses ffmpeg, numpy and onnxruntime.
 """
 import subprocess
@@ -23,7 +24,12 @@ MODEL = ROOT / "_models" / "u2net_human_seg" / "u2net_human_seg.onnx"
 OUT = ROOT / "public" / "images" / "lifestyle" / "wellness-front.webp"
 W, H = 2752, 1536
 # close crops, left, top, size: the man, the woman, measured Nov 30 2026. They overlap so nothing between is lost.
-CROPS = [(820, 110, 1000), (1330, 110, 1000), (820, 536, 1000), (1330, 536, 1000)]
+CROPS = [(950, 130, 520)]      # a close crop around the man's head, the only part the headline reaches
+# Later Nov 30 2026, Dourado: with both people cut out whole you could see the outline, it looked pasted on. Only the
+# top of the man's hair meets the letters, so only that is laid over: these source rows and columns, fading out
+# downward well before the face, and the edge pulled in a little so no rim of background comes along.
+KEEP_X = (1090, 1330)
+FADE_Y = (285, 335)            # fully there above the first row, gone by the second
 
 
 def ff(args, data=None):
@@ -50,7 +56,13 @@ def main():
         pred = (pred - pred.min()) / max(1e-6, pred.max() - pred.min())
         big = resize((pred * 255).astype(np.uint8), s, s, "gray").astype(np.float32) / 255
         mask[y:y + s, x:x + s] = np.maximum(mask[y:y + s, x:x + s], big)
-    a = np.clip((mask - 0.35) / 0.3, 0, 1); a = a * a * (3 - 2 * a)      # a firmer edge than the model's soft one
+    for _ in range(3):                                     # pull the edge in by about three pixels
+        mask = np.minimum(mask, np.minimum(np.minimum(np.roll(mask, 1, 0), np.roll(mask, -1, 0)),
+                                           np.minimum(np.roll(mask, 1, 1), np.roll(mask, -1, 1))))
+    a = np.clip((mask - 0.45) / 0.35, 0, 1); a = a * a * (3 - 2 * a)
+    yy = np.clip((FADE_Y[1] - np.arange(H, dtype=np.float32)) / (FADE_Y[1] - FADE_Y[0]), 0, 1)
+    xx = np.zeros(W, np.float32); xx[KEEP_X[0]:KEEP_X[1]] = 1
+    a = a * (yy * yy * (3 - 2 * yy))[:, None] * xx[None, :]
     alpha = (a * 255).astype(np.uint8)
     data = np.dstack([img, alpha])
     ff(["-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-i", "-", "-vf", "scale=1600:894:flags=lanczos",
