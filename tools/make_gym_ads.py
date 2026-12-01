@@ -131,7 +131,17 @@ ELEPHANT = [
     ("own-the-place", "Scan it like you own the place.", "It's only a page of prices and steps.", "Tap it like you own the place.", None),
     ("not-news", "Scanning a price list isn't news.", "So scan it. Prices and steps inside.", "Tapping a price list isn't news.", "So tap it. Prices and steps inside."),
 ]
-VERSIONS = []
+# Dec 1 2026: a GLP-1-only picture, the trio with NAD+ removed in Gemini, so a line may call the screen "a GLP-1 ad".
+# vc-reviewer's edgiest pass of Dourado's "You're literally looking at a GLP-1 ad at the gym": no gym, two price columns.
+DUO = ROOT / "assets-in" / "gym" / "hero-glp-duo-float.jpg"
+DUO_GRID = ('<span class="pgrid">'
+            f'<span><i>Semaglutide</i><b><small>from </small>${PRICES["semaglutide"]}</b></span>'
+            f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span></span>'
+            '<span class="pnote">Both every 4 weeks. Cancel any time.</span>')
+VERSIONS = [
+    ("duo-yep-glp1-ad", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID, "poster clean vials duo big"),
+    ("duo-yep-glp1-ad-app", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID, "poster clean app vials duo big"),
+]
 for _slug, _head, _tv, _ahead, _aline in ELEPHANT:
     VERSIONS += [(f"say-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
                  (f"say-{_slug}-app", _ahead or _head, f'<span class="line2">{_aline or _tv}</span>' + TRIO_GRID, "poster clean app vials trio big")]
@@ -281,7 +291,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean h1{font-size:200px;line-height:.93;letter-spacing:-8px;margin-top:64px;font-weight:700;color:#15302A}
 .poster.clean .sub{font-size:50px;line-height:1.15;font-weight:600;margin-top:44px;color:#15302A;white-space:nowrap}
 .poster.clean.loose h1{line-height:1.06}.poster.clean.five .sub{font-size:42px}.poster.clean.five.app .sub{font-size:34px}
-.poster.clean.trio .sub{font-size:42px}.poster.clean.trio.app .sub{font-size:34px}
+.poster.clean.trio .sub{font-size:42px}.poster.clean.duo .sub{font-size:30px}.poster.clean.trio.app .sub{font-size:34px}
 .poster.clean .scan{gap:30px;align-items:flex-end}
 .poster.clean .scan .code{width:168px;height:168px;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
 .poster.clean .scan p{font-size:38px;font-weight:600;line-height:1.1;color:#15302A}
@@ -368,7 +378,8 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 def _read(path, size=None):
     import subprocess
     import numpy as np
-    vf = ["-vf", f"scale={size[0]}:{size[1]}:flags=lanczos"] if size else []
+    # deband smooths the faint rings JPEG leaves in a soft gradient; it leaves edges and label type alone. Dec 1 2026.
+    vf = ["-vf", f"deband=1thr=0.015:2thr=0.015:3thr=0.015:range=24:blur=1,scale={size[0]}:{size[1]}:flags=lanczos"] if size else []
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                             "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout.split(",")
     w, h = size or (int(probe[0]), int(probe[1]))
@@ -380,8 +391,9 @@ def _read(path, size=None):
 def _write(arr, out, blur=True):
     import subprocess
     h, w = arr.shape[:2]
+    quality = [] if str(out).endswith(".png") else ["-q:v", "2"]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-i", "-",
-                    *(["-vf", "gblur=sigma=0.6:steps=1"] if blur else []), "-q:v", "2", str(out)], input=arr.tobytes(), check=True)
+                    *(["-vf", "gblur=sigma=0.6:steps=1"] if blur else []), *quality, str(out)], input=arr.tobytes(), check=True)
     return out
 
 
@@ -418,6 +430,11 @@ def compose_bg(out, w, h, photo_h, x, y, src=PHOTO):
         canvas[cy1:, cx0:cx1] = edge(canvas[cy1 - 24:cy1, cx0:cx1])
     canvas[:, :cx0] = canvas[:, cx0:cx0 + 1]
     canvas[:, cx1:] = canvas[:, cx1 - 1:cx1]
+    # Dourado Dec 1 2026: the soft glow behind the vials showed banding. A fine film grain, about 1.5 levels, breaks the
+    # steps up, and the picture is written as a lossless PNG so JPEG compression cannot bring them back.
+    rng = np.random.default_rng(7)
+    grain = rng.normal(0, 1.5, canvas.shape[:2])[:, :, None]
+    canvas = np.clip(canvas.astype(np.float32) + grain, 0, 255).astype(np.uint8)
     return _write(canvas, out)
 
 
@@ -457,17 +474,19 @@ def main():
     code = qr.svg(URL, module=1)
     # Text first, pictures last, so no placeholder can ever match inside the encoded picture data.
     # Dec 1 2026: the trio smaller than the Nov 30 crop, so all three labels show in full.
-    bg = {"tv": compose_bg(OUT / "_bg-tv.jpg", 1920, 1080, 1470, 511, -180),
-          "app": compose_bg(OUT / "_bg-app.jpg", 1920, 768, 1300, 699, -183)}
+    bg = {"tv": compose_bg(OUT / "_bg-tv.png", 1920, 1080, 1470, 511, -180),
+          "app": compose_bg(OUT / "_bg-app.png", 1920, 768, 1300, 699, -183)}
     five = five_vials(OUT / "_five-src.jpg")
-    bg["tv five"] = compose_bg(OUT / "_bg-tv-five.jpg", 1920, 1080, 932, 943, 250, src=five)  # vials below the headline, right of the words
-    bg["app five"] = compose_bg(OUT / "_bg-app-five.jpg", 1920, 768, 1021, 837, -150, src=five)
-    bg["tv hero"] = compose_bg(OUT / "_bg-tv-hero.jpg", 1920, 1080, 1080, -15, 0, src=HERO)
-    bg["tv liquid"] = compose_bg(OUT / "_bg-tv-liquid.jpg", 1920, 1080, 1116, 220, -20, src=HERO_LIQUID)
-    bg["app liquid"] = compose_bg(OUT / "_bg-app-liquid.jpg", 1920, 768, 900, 510, -99, src=HERO_LIQUID)  # cap clear of the app's top-right bookmark
-    bg["tv trio"] = compose_bg(OUT / "_bg-tv-trio.jpg", 1920, 1080, 1000, 200, 30, src=TRIO)
-    bg["app trio"] = compose_bg(OUT / "_bg-app-trio.jpg", 1920, 768, 949, 283, -118, src=TRIO)
-    bg["app hero"] = compose_bg(OUT / "_bg-app-hero.jpg", 1920, 768, 837, 420, -75, src=HERO)
+    bg["tv five"] = compose_bg(OUT / "_bg-tv-five.png", 1920, 1080, 932, 943, 250, src=five)  # vials below the headline, right of the words
+    bg["app five"] = compose_bg(OUT / "_bg-app-five.png", 1920, 768, 1021, 837, -150, src=five)
+    bg["tv hero"] = compose_bg(OUT / "_bg-tv-hero.png", 1920, 1080, 1080, -15, 0, src=HERO)
+    bg["tv liquid"] = compose_bg(OUT / "_bg-tv-liquid.png", 1920, 1080, 1116, 220, -20, src=HERO_LIQUID)
+    bg["app liquid"] = compose_bg(OUT / "_bg-app-liquid.png", 1920, 768, 900, 510, -99, src=HERO_LIQUID)  # cap clear of the app's top-right bookmark
+    bg["tv duo"] = compose_bg(OUT / "_bg-tv-duo.png", 1920, 1080, 1080, 300, 0, src=DUO)
+    bg["app duo"] = compose_bg(OUT / "_bg-app-duo.png", 1920, 768, 768, 730, 0, src=DUO)
+    bg["tv trio"] = compose_bg(OUT / "_bg-tv-trio.png", 1920, 1080, 1000, 200, 30, src=TRIO)
+    bg["app trio"] = compose_bg(OUT / "_bg-app-trio.png", 1920, 768, 949, 283, -118, src=TRIO)
+    bg["app hero"] = compose_bg(OUT / "_bg-app-hero.png", 1920, 768, 837, 420, -75, src=HERO)
     base = PAGE.replace("{{FINEPX}}", str(FINEPX)).replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -481,7 +500,7 @@ def main():
                 fine = FINE_BIG
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else "")], "image/jpeg"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "")], "image/png"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
