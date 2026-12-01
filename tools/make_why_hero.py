@@ -27,7 +27,7 @@ W, H = 2752, 1536
 CROPS = [(950, 130, 520)]      # a close crop around the man's head, the only part the headline reaches
 # Later Nov 30 2026, Dourado: with both people cut out whole you could see the outline, it looked pasted on. Only the
 # top of the man's hair meets the letters, so only that is laid over: these source rows and columns, fading out
-# downward well before the face, and the edge pulled in a little so no rim of background comes along.
+# downward well before the face.
 KEEP_X = (1090, 1330)
 FADE_Y = (285, 335)            # fully there above the first row, gone by the second
 
@@ -56,10 +56,19 @@ def main():
         pred = (pred - pred.min()) / max(1e-6, pred.max() - pred.min())
         big = resize((pred * 255).astype(np.uint8), s, s, "gray").astype(np.float32) / 255
         mask[y:y + s, x:x + s] = np.maximum(mask[y:y + s, x:x + s], big)
-    for _ in range(3):                                     # pull the edge in by about three pixels
-        mask = np.minimum(mask, np.minimum(np.minimum(np.roll(mask, 1, 0), np.roll(mask, -1, 0)),
-                                           np.minimum(np.roll(mask, 1, 1), np.roll(mask, -1, 1))))
-    a = np.clip((mask - 0.45) / 0.35, 0, 1); a = a * a * (3 - 2 * a)
+    # Later still, Dourado saw letters showing through the edge of the hair. A white letter peeking through dark hair
+    # is far easier to see than a hair's width of background carried along, so the edge is no longer pulled in. The
+    # model's own edge is kept as it is, and any dark pixel within five pixels of it counts as hair too, which
+    # catches the loose strands the model rounds off.
+    a = np.clip((mask - 0.3) / 0.3, 0, 1); a = a * a * (3 - 2 * a)
+    near = (mask > 0.3).astype(np.float32)
+    for _ in range(5):
+        near = np.maximum(near, np.maximum(np.maximum(np.roll(near, 1, 0), np.roll(near, -1, 0)),
+                                           np.maximum(np.roll(near, 1, 1), np.roll(near, -1, 1))))
+    lum = img.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+    a = np.maximum(a, near * np.clip((112 - lum) / 30, 0, 1))
+    for axis in (0, 1):                                    # one soft pixel, so the edge is not jagged
+        a = (np.roll(a, 1, axis) + a * 2 + np.roll(a, -1, axis)) / 4
     yy = np.clip((FADE_Y[1] - np.arange(H, dtype=np.float32)) / (FADE_Y[1] - FADE_Y[0]), 0, 1)
     xx = np.zeros(W, np.float32); xx[KEEP_X[0]:KEEP_X[1]] = 1
     a = a * (yy * yy * (3 - 2 * yy))[:, None] * xx[None, :]
