@@ -81,17 +81,13 @@ TRIO_GRID = ('<span class="pgrid">'
              f'<span><i>Semaglutide</i><b><small>from </small>${PRICES["semaglutide"]}</b></span>'
              f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span>'
              f'<span><i>NAD+</i><b>${PRICES["nad+"]}</b></span></span>'
-             '<span class="pnote">All every 4 weeks</span>')  # "All", so it reads as every price, vc-reviewer
+             '<span class="pnote">All every 4 weeks. Cancel any time.</span>')  # Dourado Dec 1; OpenLoop terms: cancel any time, in writing  # "All", so it reads as every price, vc-reviewer
 # Dourado Dec 1: the single vial must match the trio, liquid and all, so this one is the trio's own Tirzepatide vial
 # with the other two taken out in Gemini.
 HERO_LIQUID = ROOT / "assets-in" / "gym" / "hero-tirzepatide-liquid.jpg"
-HERO_GRID = ('<span class="pgrid">'
-             f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span></span>'
-             '<span class="pnote">Every 4 weeks</span>')
+# Dourado Dec 1 picked the trio for the gym; the single-vial posters are not built. HERO_LIQUID stays for later.
 VERSIONS = []
 for _slug, _head in EDGY:
-    VERSIONS += [(f"edgy-{_slug}-single", _head, HERO_GRID, "poster clean vials liquid big"),
-                 (f"edgy-{_slug}-single-app", _head, HERO_GRID, "poster clean app vials liquid big")]
     # The app strip carries no web address: the Crunch app prints our title and text under the picture, so the address
     # goes in the listing copy, Dourado Dec 1. It keeps the short TV fine print.
     VERSIONS += [(f"edgy-{_slug}-trio", _head, TRIO_GRID, "poster clean vials trio big"),

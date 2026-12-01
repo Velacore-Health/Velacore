@@ -8,7 +8,7 @@ Velacore Health: GLP-1 and NAD+ programs, started online
 
 ## Text
 
-Start with a short online form. An independent licensed clinician decides whether a program is appropriate for you. Semaglutide from $209, Tirzepatide $249, NAD+ $229, all every 4 weeks. Prescription required. 18+. Compounded medications are not FDA approved. Product images are illustrations. velacorehealth.com/gym
+Start with a short online form. An independent licensed clinician decides whether a program is appropriate for you. Semaglutide from $209, Tirzepatide $249, NAD+ $229, all every 4 weeks. Cancel any time. Prescription required. 18+. Compounded medications are not FDA approved. Product images are illustrations. velacorehealth.com/gym
 
 ## Offer tag
 

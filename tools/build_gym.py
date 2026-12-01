@@ -52,6 +52,8 @@ PAGE = {
         # The refund line, the Pricing page's own words; every ad landing page states the refund terms, vc-ads policy checklist.
         ("Good to know", [
             "- Not prescribed? Your program payment is refunded in full.\n"
+            # The cancel line, word for word from the refund policy; the gym ads say "Cancel any time", Dec 1 2026.
+            "- You may cancel at any time, for any reason, by messaging patient support. Cancellation stops future charges. Medication that has already shipped is not refunded.\n"
             "- GLP-1 programs are for adults 18 to 74 to start. Each program page states who the program is for.\n"
             "- Prices are every 4 weeks. Each program page lists the full plan options.\n"
             '- Questions about how the service works? <a href="how-it-works.html">How it works</a> and the <a href="faq.html">FAQ</a> answer most of them.',
