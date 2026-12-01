@@ -1,4 +1,4 @@
-"""Makes the small product cut-outs for the four cards under the home page picture.
+"""Makes the small product cut-outs for the four cards under the home page picture and for the menu.
 
 Run from the repo root:  python -I tools/make_card_cutouts.py
 Nov 30 2026, Dourado: the cards showed a square photo with its own pale backdrop, which read as a white box on the
@@ -14,7 +14,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))   # python -I leaves the tools folder off the path
 from make_needlefree_hero import OUT, ROOT, SRC, analyse, load, save
 
-NAMES = ["tirzepatide", "sermorelin", "nad", "semaglutide-oral"]
+NAMES = ["tirzepatide", "semaglutide", "microdosing", "nad", "glutathione", "sermorelin",
+         "semaglutide-oral", "nad-nasal", "nad-oral", "microdosing-oral"]
 
 
 def smooth(v, k=7):
@@ -48,13 +49,23 @@ def silhouette(img, cx, top, base):
     win = good & (rows > top + 0.36 * (base - top)) & (rows < base - 260)
     bl = float(np.percentile(left[win], 8)); br = float(np.percentile(right[win], 92))
     centre = (bl + br) / 2
-    if True:
-        body = (rows > top + 0.36 * (base - top)) & (rows < base - 70)
+    # the body starts where the shoulders have reached its full width; on a dropper or spray that is well down
+    start = np.where(good & (rows > top + 0.2 * (base - top)) & (left <= bl + 6) & (right >= br - 6))[0]
+    if len(start):
+        body = (np.arange(len(rows)) >= start[0]) & (rows < base - 70)
         left = np.where(body & ((left < 0) | (left > bl + 1)), bl, left)
         right = np.where(body & ((right < 0) | (right < br - 1)), br, right)
         good = good | body
     lower = rows >= base - 260
     right = np.where(lower & (left >= 0), 2 * centre - left, right)
+    # Clear glass against the plain wall is nearly invisible at the shoulders, so there a row can read the edge late,
+    # which left small notches. A missed edge is always read too far in, never too far out, so each row takes the
+    # outermost reading among itself and the 14 rows above and below it.
+    k = 14
+    lpad = np.pad(np.where(left < 0, 1e9, left), k, mode="edge"); rpad = np.pad(right, k, mode="edge")
+    left = np.min(np.stack([lpad[i:i + len(left)] for i in range(2 * k + 1)]), 0)
+    right = np.max(np.stack([rpad[i:i + len(right)] for i in range(2 * k + 1)]), 0)
+    good = left < 1e8
     left, right = smooth(left), smooth(right)
     m = np.zeros((h, w), np.float32)
     x = np.arange(w, dtype=np.float32)[None, :]

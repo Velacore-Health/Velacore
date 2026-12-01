@@ -418,27 +418,39 @@ def panel_thumb(p, prefix):
     return f'<img class="panel-logo" src="{prefix}logo-mark.svg" width="119" height="128" alt="" loading="lazy" />'
 
 
+def card_img(name, prefix):
+    """A product cut-out from tools/make_card_cutouts.py, clear around the product, or the logo mark until one exists."""
+    f = ROOT / "public" / "images" / "products" / f"card-{name}.webp"
+    if not f.exists():
+        return f'<img class="panel-logo" src="{prefix}logo-mark.svg" width="119" height="128" alt="" loading="lazy" />'
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(f)],
+                         capture_output=True, text=True).stdout.strip().split(",")
+    return f'<img src="{prefix}images/products/card-{name}.webp" width="{out[0]}" height="{out[1]}" alt="" loading="lazy" />'
+
+
 def side_panel(prefix):
-    """The slide-in menu, Nov 17 2026: the goal question, the six programs with their monthly price,
-    the site links, one button. The same on every page; prefix is '' at the root and '../' one level down."""
+    """The slide-in menu. Rebuilt Nov 30 2026 on Dourado's yes, in the style of the home page cards: the three goals
+    as cards with the product cut out and standing on them, then every program and every needle-free form as a plain
+    row, a cut-out, the name and the price, with nothing to swipe sideways. The same on every page; prefix is '' at
+    the root and '../' one level down."""
     goals = "".join(
-        f'<li><a href="{prefix}index.html#goals-{g}" data-pick-goal="{g}"><img src="{prefix}images/products/thumbs/{GOAL_THUMB[g]}.webp" width="216" height="216" alt="" loading="lazy" />'
-        f'<span><b>{name}</b><small>{sub}</small></span><i aria-hidden="true"></i></a></li>' for g, name, sub in GOALS)
+        f'<li><a href="{prefix}index.html#goals-{g}" data-pick-goal="{g}"><span><b>{name}</b><small>{sub}</small></span>'
+        f'{card_img(GOAL_THUMB[g], prefix)}</a></li>' for g, name, sub in GOALS)
     progs = "".join(
-        f'<a class="panel-prog" href="{prefix}programs/{p["slug"]}.html">{panel_thumb(p, prefix)}'
-        f'<b>{p["name"]}</b><small>{price_html(p)}</small></a>' for p in PROGRAMS)
+        f'<a class="panel-row" href="{prefix}programs/{p["slug"]}.html">{card_img(p["slug"], prefix)}'
+        f'<span><b>{p["name"]}</b><small>{price_html(p)}</small></span></a>' for p in PROGRAMS)
     links = [("how-it-works.html", "How it works"), ("pricing.html", "Pricing"), ("learn.html", "Learn"), ("clinicians.html", "Clinicians"),
              ("faq.html", "FAQ"), ("about.html", "About"), ("contact.html", "Contact")]
     more = "".join(f'<a href="{prefix}{h}">{t}</a>' for h, t in links)
     nofree = "".join(
-        f'<a class="panel-prog" href="{prefix}programs/{href}"><img src="{prefix}{img}" width="216" height="216" alt="" loading="lazy" />'
-        f'<b>{name}</b><small>{line}</small></a>' for href, name, img, line in NEEDLE_FREE)
+        f'<a class="panel-row" href="{prefix}programs/{href}">{card_img(Path(img).stem, prefix)}'
+        f'<span><b>{name}</b><small>{line}</small></span></a>' for href, name, img, line in NEEDLE_FREE)
     return (f'<!-- panel:start -->\n  <div class="panel-overlay" id="panelOverlay" hidden></div>\n'
             f'  <aside class="panel" id="sidePanel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" hidden>\n'
             f'    <div class="panel-head"><span class="panel-title">Menu</span><button type="button" class="panel-close" id="panelClose" aria-label="Close menu">&#215;</button></div>\n'
-            f'    <p class="panel-kicker">What are you here for?</p><ol class="hero-menu panel-goals" aria-label="Choose a goal">{goals}</ol>\n'
-            f'    <p class="panel-kicker">Programs</p><div class="panel-progs">{progs}</div>\n'
-            f'    <p class="panel-kicker">Needle-free</p><div class="panel-progs">{nofree}</div>\n'
+            f'    <p class="panel-kicker">What are you here for?</p><ol class="panel-goals" aria-label="Choose a goal">{goals}</ol>\n'
+            f'    <p class="panel-kicker">Programs</p><div class="panel-rows">{progs}</div>\n'
+            f'    <p class="panel-kicker">Needle-free</p><div class="panel-rows">{nofree}</div>\n'
             f'    <p class="panel-kicker">More</p><nav class="panel-links" aria-label="Pages">{more}</nav>\n'
             f'    <div class="panel-foot"><a href="{prefix}index.html#goals" class="btn btn-primary btn-block" data-find>Find your program</a>'
             f'<p>Prescription required. A licensed clinician reviews your intake and decides what is appropriate for you.</p>'
