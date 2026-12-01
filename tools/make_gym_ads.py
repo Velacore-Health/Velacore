@@ -57,7 +57,16 @@ FIVE_SUB = (f"{PRICED_PLAIN}<br>NAD+ and Sermorelin from ${min(PRICES['nad+'], P
 # floating and tilted. The vial shown is Tirzepatide, so the price line is Tirzepatide's own, not the GLP-1 "from".
 HERO = ROOT / "assets-in" / "gym" / "hero-tirzepatide-float.jpg"
 HERO_SUB = f"Tirzepatide is ${PRICES['tirzepatide']} every 4 weeks."  # one month-to-month price, so no "from", vc-reviewer
+# Dec 1 2026, Dourado's second Gemini picture: Semaglutide, Tirzepatide and NAD+ floating. Each price is that
+# program's own month-to-month price; Semaglutide says "from" since its oral form costs more, Tirzepatide and NAD+ are
+# one price at every form and dose.
+TRIO = ROOT / "assets-in" / "gym" / "hero-glp-nad-float.jpg"
+TRIO_SUB = (f"Semaglutide from ${PRICES['semaglutide']}. Tirzepatide ${PRICES['tirzepatide']}.<br>"
+            f"NAD+ ${PRICES['nad+']}. All every 4 weeks.")
 VERSIONS = []
+for _slug, _head in LINES:
+    VERSIONS += [(f"{_slug}-trio", _head, TRIO_SUB, "poster clean vials trio"),
+                 (f"{_slug}-trio-app", _head, TRIO_SUB + "<br>velacorehealth.com/gym", "poster clean app vials trio")]
 for _slug, _head in LINES:
     VERSIONS += [(f"{_slug}-hero", _head, HERO_SUB, "poster clean vials hero"),
                  (f"{_slug}-hero-app", _head, HERO_SUB + "<br>velacorehealth.com/gym", "poster clean app vials hero")]
@@ -187,6 +196,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean h1{font-size:200px;line-height:.93;letter-spacing:-8px;margin-top:64px;font-weight:700;color:#15302A}
 .poster.clean .sub{font-size:50px;line-height:1.15;font-weight:600;margin-top:44px;color:#15302A;white-space:nowrap}
 .poster.clean.loose h1{line-height:1.06}.poster.clean.five .sub{font-size:42px}.poster.clean.five.app .sub{font-size:34px}
+.poster.clean.trio .sub{font-size:42px}.poster.clean.trio.app .sub{font-size:34px}
 .poster.clean .scan{gap:30px;align-items:flex-end}
 .poster.clean .scan .code{width:168px;height:168px;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
 .poster.clean .scan p{font-size:38px;font-weight:600;line-height:1.1;color:#15302A}
@@ -343,6 +353,8 @@ def main():
     bg["tv five"] = compose_bg(OUT / "_bg-tv-five.jpg", 1920, 1080, 932, 943, 250, src=five)  # vials below the headline, right of the words
     bg["app five"] = compose_bg(OUT / "_bg-app-five.jpg", 1920, 768, 1021, 837, -150, src=five)
     bg["tv hero"] = compose_bg(OUT / "_bg-tv-hero.jpg", 1920, 1080, 1080, -15, 0, src=HERO)
+    bg["tv trio"] = compose_bg(OUT / "_bg-tv-trio.jpg", 1920, 1080, 1000, 200, 30, src=TRIO)
+    bg["app trio"] = compose_bg(OUT / "_bg-app-trio.jpg", 1920, 768, 949, 283, -118, src=TRIO)
     bg["app hero"] = compose_bg(OUT / "_bg-app-hero.jpg", 1920, 768, 837, 420, -75, src=HERO)
     base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
@@ -355,7 +367,7 @@ def main():
             fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else "")], "image/jpeg"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else "")], "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
