@@ -63,7 +63,20 @@ HERO_SUB = f"Tirzepatide is ${PRICES['tirzepatide']} every 4 weeks."  # one mont
 TRIO = ROOT / "assets-in" / "gym" / "hero-glp-nad-float.jpg"
 TRIO_SUB = (f"Semaglutide from ${PRICES['semaglutide']}. Tirzepatide ${PRICES['tirzepatide']}.<br>"
             f"NAD+ ${PRICES['nad+']}. All every 4 weeks.")
+FINEPX = 24  # vc-reviewer Dec 1 2026: 24 px is the smallest it passes; an unreadable disclosure counts as none
+# The shortest fine print vc-reviewer passes on the TV ad, Dec 1 2026; the rest lives on /gym. The illustration note
+# stays because the labelled-vial decision was made on that condition.
+# vc-reviewer's headline ruling the same day: the poster must still name the independent clinician.
+FINE_BIG = ("Prescription required. 18+. An independent licensed clinician decides. Compounded medications are not FDA "
+            "approved. Product images are illustrations.")
+# Ninth set, Dec 1 2026: Dourado wanted edgier lines. vc-copy wrote 15 in docs/gym-ads-edgy-dec1.md; vc-reviewer
+# passed 11 and named these four to build first. Big layout, each on the floating trio and on the floating Tirzepatide.
+EDGY = [("price-on-tv", "Yes, we put the price on a TV."), ("not-admitting", "Asking isn't admitting anything."),
+        ("phone-wont-judge", "Your phone won't judge you."), ("show-price", "Fine. We'll show you the price.")]
 VERSIONS = []
+for _slug, _head in EDGY:
+    VERSIONS += [(f"edgy-{_slug}-trio", _head, TRIO_SUB, "poster clean vials trio big"),
+                 (f"edgy-{_slug}-hero", _head, HERO_SUB, "poster clean vials hero big")]
 for _slug, _head in LINES:
     VERSIONS += [(f"{_slug}-trio", _head, TRIO_SUB, "poster clean vials trio"),
                  (f"{_slug}-trio-app", _head, TRIO_SUB + "<br>velacorehealth.com/gym", "poster clean app vials trio")]
@@ -202,6 +215,13 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean .scan p{font-size:38px;font-weight:600;line-height:1.1;color:#15302A}
 .poster.clean .scan p small{font-family:'Plus Jakarta Sans',sans-serif;font-size:64px;font-weight:700;letter-spacing:-2px;color:#0A6B55!important;margin-top:4px}
 .poster.clean .fine{left:96px;right:auto;width:960px;height:176px;font-size:25px;line-height:1.28;color:#4F625B;background:transparent}
+/* Big layout, Dec 1 2026, Dourado: the QR code was too small for a 55 inch TV, and the fine print should be as small
+   as the rules allow, the full warnings live on /gym. So the code doubles to 320 px, about 8 inches on the screen, and
+   the fine print is one thin line across the bottom. Size set by vc-reviewer's ruling. */
+.poster.clean.big .fine{left:96px;right:96px;width:auto;height:64px;font-size:{{FINEPX}}px;line-height:1.2;align-items:center}
+.poster.clean.big .scan .code{width:320px;height:320px;flex:none}
+.poster.clean.big .scan{gap:40px;align-items:center}
+.poster.clean.big .scan p{font-size:44px}
 .ad.app{height:768px}
 .poster.clean.app .copy{top:140px;left:150px;width:1000px}.poster.clean.app h1,.poster.clean.app .sub{max-width:800px}
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
@@ -356,7 +376,7 @@ def main():
     bg["tv trio"] = compose_bg(OUT / "_bg-tv-trio.jpg", 1920, 1080, 1000, 200, 30, src=TRIO)
     bg["app trio"] = compose_bg(OUT / "_bg-app-trio.jpg", 1920, 768, 949, 283, -118, src=TRIO)
     bg["app hero"] = compose_bg(OUT / "_bg-app-hero.jpg", 1920, 768, 837, 420, -75, src=HERO)
-    base = PAGE.replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
+    base = PAGE.replace("{{FINEPX}}", str(FINEPX)).replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
@@ -365,6 +385,8 @@ def main():
             if slug.startswith("just-look"):
                 th += " loose"  # the y of "okay" touches the k of "look" at the tight line height, vc-reviewer Dec 1
             fine = FINE_NO_PHOTO if "poster" in th and "vials" not in th else FINE
+            if "big" in th:
+                fine = FINE_BIG
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
             html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else "")], "image/jpeg"))
