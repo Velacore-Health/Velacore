@@ -122,7 +122,19 @@ BOLD = [
     ("phone-out", "Phone's already out. Scan it.", "Step one is a form, any hour.", "Phone's already out. Tap it.", None),
     ("you-looked", "You looked. Might as well scan.", "A licensed clinician reads your form.", "You looked. Might as well tap.", None),
 ]
+# Thirteenth set, Dec 1 2026: naming GLP-1s out loud and owning the scan, docs/gym-ads-elephant-dec1.md. vc-reviewer
+# passed 9 of 15 and named these five, all true on the trio picture because none calls the whole screen "GLP-1".
+ELEPHANT = [
+    ("glp1-opinion", "Everyone's got a GLP-1 opinion.", "Ours is a price list. Scan it.", None, "Ours is a price list. Tap it."),
+    ("we-said-it", "GLP-1.<br>There, we said it.", "And the prices. Scan for the steps.", None, "And the prices. Tap for the steps."),
+    ("heard-about", "You've heard about GLP-1s.", "Here are the program prices. Scan.", None, "Here are the program prices. Tap."),
+    ("own-the-place", "Scan it like you own the place.", "It's only a page of prices and steps.", "Tap it like you own the place.", None),
+    ("not-news", "Scanning a price list isn't news.", "So scan it. Prices and steps inside.", "Tapping a price list isn't news.", "So tap it. Prices and steps inside."),
+]
 VERSIONS = []
+for _slug, _head, _tv, _ahead, _aline in ELEPHANT:
+    VERSIONS += [(f"say-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
+                 (f"say-{_slug}-app", _ahead or _head, f'<span class="line2">{_aline or _tv}</span>' + TRIO_GRID, "poster clean app vials trio big")]
 for _slug, _head, _tv, _ahead, _aline in BOLD:
     VERSIONS += [(f"bold-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
                  (f"bold-{_slug}-app", _ahead or _head, f'<span class="line2">{_aline or _tv}</span>' + TRIO_GRID, "poster clean app vials trio big")]
