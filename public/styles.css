@@ -1480,3 +1480,17 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 }
 .hub-small a:active{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.hub-small a,.hub-small a::before,.hub-small img{transition:none}.hub-small a:hover,.hub-small a:active{transform:none}.hub-small a:hover img{transform:none}}
+
+/* The four cards, later Nov 30 2026, Dourado: the square photo read as a white box on the coloured card. Each card
+   now carries the product alone, a cut-out from tools/make_card_cutouts.py, standing on the card and rising above it. */
+.hub>.hub-small{margin-top:30px}
+.hub>.hub-small a{display:flex;align-items:center;overflow:visible;min-height:78px;padding:10px 96px 10px 20px}
+.hub>.hub-small a::before{border-radius:inherit}
+.hub>.hub-small img{position:absolute;right:18px;bottom:8px;width:auto;height:98px;border-radius:0;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(21,48,42,.22))}
+@media (hover:hover){.hub>.hub-small a:hover img{transform:scale(1.08)}}
+@media (max-width:1000px){.hub>.hub-small{row-gap:26px}}
+@media (max-width:700px){
+  .hub>.hub-small{margin-top:24px;row-gap:22px}
+  .hub>.hub-small a{min-height:72px;padding:10px 64px 10px 14px}
+  .hub>.hub-small img{right:10px;bottom:6px;height:84px}
+}
