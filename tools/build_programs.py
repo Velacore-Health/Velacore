@@ -19,6 +19,10 @@ START_OUT = ROOT / "public" / "start"
 INTAKE = json.loads((ROOT / ".claude/skills/vc-site-audit/audit-config.json").read_text(encoding="utf-8"))["intake_links"]
 
 
+# The line under every What it does in the body section. Same on every program page.
+DOES_NOTE = ("This is how the molecule works in the body. It is not a promise of what a compounded medication will do "
+             "for you. Whether it is appropriate for you is the clinician's decision. Prescription required.")
+
 def img_size(rel):
     """Real width and height of a public image, read with ffprobe, so the page tags match the file."""
     try:
@@ -45,7 +49,8 @@ PROGRAMS = [
             "Tirzepatide is a peptide that acts on two receptors, GIP and GLP-1, both involved in blood sugar regulation and appetite signaling. It is given as a small injection under the skin.",
             "The compounded version is prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
         ],
-        "facts": ["Dual GIP and GLP-1 receptor agonist", "Five dose levels, 8.5 mg to 44.5 mg per 4-week cycle", "Injection supplies and written instructions included", "Clinician review before every dose change", "Baseline labs included when your clinician orders them", "Optional nausea medication, if prescribed, paid for at your local pharmacy"],
+        "does": "After you eat, your gut sends out two hormone signals, called GIP and GLP-1. Both tell your body to release insulin when your blood sugar goes up. GLP-1 also slows how fast your stomach empties and acts on the parts of the brain involved in appetite. Tirzepatide is one molecule built to switch on both signals.",
+        "facts": ["Switches on two gut hormone receptors, GIP and GLP-1", "Five dose levels, 8.5 mg to 44.5 mg per 4-week cycle", "Injection supplies and written instructions included", "Clinician review before every dose change", "Baseline labs included when your clinician orders them", "Optional nausea medication, if prescribed, paid for at your local pharmacy"],
         "journey": [
             ("Online intake", "You answer questions about your health, history and goals. A licensed clinician in your state reviews it, usually without a live appointment. A video visit is available on request and required for the first prescription in a few states."),
             ("First prescription", "If appropriate, the clinician prescribes the starting dose. Labs are not required before your first prescription. The clinician orders them only if they decide labs are needed. When the clinician orders baseline labs, they are done at a national laboratory at no cost to you."),
@@ -77,7 +82,8 @@ PROGRAMS = [
             "Semaglutide is a peptide that acts on the GLP-1 receptor, a pathway involved in blood sugar regulation and appetite signaling. It is given as a small injection under the skin, or taken by mouth daily in the oral form.",
             "The compounded version is prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
         ],
-        "facts": ["GLP-1 receptor agonist", "Injection: five dose levels, 0.8 mg to 8.96 mg per 4 weeks", "Oral: 5 mg or 10 mg a day", "Clinician review before every dose change", "Baseline labs included when your clinician orders them", "Optional nausea medication, if prescribed, paid for at your local pharmacy"],
+        "does": "GLP-1 is a hormone signal your gut sends out after you eat. It tells your body to release insulin when your blood sugar goes up, slows how fast your stomach empties, and acts on the parts of the brain involved in appetite. Your body clears the natural signal within minutes. Semaglutide is built to switch on the same signal and to last much longer in the body.",
+        "facts": ["Switches on the GLP-1 receptor, a gut hormone pathway", "Injection: five dose levels, 0.8 mg to 8.96 mg per 4 weeks", "Oral: 5 mg or 10 mg a day", "Clinician review before every dose change", "Baseline labs included when your clinician orders them", "Optional nausea medication, if prescribed, paid for at your local pharmacy"],
         "forms": [("Injection", "products/semaglutide.webp", "A small self-injection under the skin. Supplies included. $209 every 4 weeks."),
                   ("Oral", "products/semaglutide-oral.webp", "Taken by mouth daily. No needle. $259 every 4 weeks.")],
         "journey": [
@@ -110,7 +116,8 @@ PROGRAMS = [
             "The program uses a GLP-1 medication at a lower dose than the standard weight programs, combined in one preparation with ingredients such as NAD+, B12, L-carnitine, inositol, methionine, choline, magnesium or L-theanine. There are seven formulations, in oral or injectable form, and your clinician picks the one that fits your intake.",
             "Each preparation is compounded by a licensed pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Ingredient availability can vary by state and pharmacy.",
         ],
-        "facts": ["Low-dose GLP-1 plus vitamins or amino acids", "Seven formulations, oral or injection", "Clinician consults, unlimited, at no extra cost", "Async review on a 12-week cycle, video any time", "Supplies and written instructions included", "Patient support 24 hours a day"],
+        "does": "The GLP-1 medication in this program switches on the same signal as GLP-1, a hormone your gut sends out after you eat. That signal tells your body to release insulin when your blood sugar goes up, slows how fast your stomach empties, and acts on the parts of the brain involved in appetite. The other ingredients, such as NAD+, B12 and amino acids, are things your body already makes or gets from food. The GLP-1 dose here is lower than in the standard programs, and your clinician chooses the formulation.",
+        "facts": ["A low dose of a GLP-1 receptor agonist, with vitamins or amino acids", "Seven formulations, oral or injection", "Clinician consults, unlimited, at no extra cost", "Async review on a 12-week cycle, video any time", "Supplies and written instructions included", "Patient support 24 hours a day"],
         "journey": [
             ("Online intake", "You answer questions about your health, history and goals. A licensed clinician in your state reviews it, usually without a live appointment. A video visit is available on request and required for the first prescription in a few states."),
             ("First prescription", "If appropriate, the clinician chooses the formulation and form and prescribes a 4-week supply."),
@@ -141,7 +148,8 @@ PROGRAMS = [
             "NAD+ is a coenzyme the body makes and uses in cellular energy metabolism. In this program it is prepared by a licensed compounding pharmacy as an injection, a nasal spray or an oral dropper, at a dose your clinician sets.",
             "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether NAD+ is appropriate for you is the clinician's decision.",
         ],
-        "facts": ["Injection, nasal spray or oral dropper", "50 mg to 200 mg per dose, set by your clinician", "Supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
+        "does": "NAD+ is a helper molecule found in all living things. As your cells break down sugars and fats, NAD+ picks up high-energy electrons and carries them to a part of the cell that makes usable energy. Then it goes back for more, so the same molecule is used again and again. Your body makes its own NAD+ from vitamin B3 and from tryptophan, an amino acid in food.",
+        "facts": ["A helper molecule found in all living things", "Injection, nasal spray or oral dropper", "50 mg to 200 mg per dose, set by your clinician", "Supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
         "forms": [("Injection", "products/nad.webp", "A small self-injection under the skin. Supplies included."),
                   ("Nasal spray", "products/nad-nasal.webp", "A nasal spray. No needle."),
                   ("Oral dropper", "products/nad-oral.webp", "Drops taken by mouth. No needle.")],
@@ -175,7 +183,8 @@ PROGRAMS = [
             "Glutathione is a peptide made of three amino acids: glutamate, cysteine and glycine. The body makes it and uses it as an antioxidant inside cells. In this program it comes as an injection. Your clinician sets the dose, and a licensed compounding pharmacy prepares it to that prescription.",
             "Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether glutathione is appropriate for you is the clinician's decision.",
         ],
-        "facts": ["A peptide of three amino acids", "Injection, with the dose set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
+        "does": "Glutathione is an antioxidant inside your cells. When cells make energy, they also release reactive molecules, even under normal conditions, and glutathione is one of the molecules that neutralizes them. The cell then recycles the used glutathione so it can work again. Your body makes its own glutathione from three amino acids.",
+        "facts": ["An antioxidant your body makes inside its own cells", "Injection, with the dose set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
         "journey": [
             ("Online intake", "You answer questions about your health, history and goals. A licensed clinician in your state reviews it, usually without a live appointment. A video visit is available on request and required for the first prescription in a few states."),
             ("First prescription", "If appropriate, the clinician prescribes a 4-week supply."),
@@ -206,7 +215,8 @@ PROGRAMS = [
             "Sermorelin is a peptide analog of growth hormone-releasing hormone, the signal the body uses to prompt its own growth hormone release. It is given as a small injection under the skin at a dose your clinician sets.",
             "The compounded version is prepared by a licensed compounding pharmacy to your clinician's prescription. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy.",
         ],
-        "facts": ["Growth hormone-releasing hormone analog", "500 to 600 mcg per dose, set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
+        "does": "Your brain makes a hormone, called GHRH, whose job is to tell a gland at the base of the brain to release growth hormone. Sermorelin is a copy of the first 29 of that hormone's 44 amino acids. It attaches to receptors on that gland.",
+        "facts": ["A copy of part of the hormone that signals growth hormone release", "500 to 600 mcg per dose, set by your clinician", "Injection supplies and written instructions included", "Clinician review at each refill", "Video visit on request, at no extra cost", "Patient support 24 hours a day"],
         "journey": [
             ("Online intake", "You answer questions about your health, history and goals. A licensed clinician in your state reviews it, usually without a live appointment. A video visit is available on request and required for the first prescription in a few states."),
             ("First prescription", "If appropriate, the clinician prescribes a 4-week supply."),
@@ -735,6 +745,21 @@ def page(p):
             <div class="faq-body"><p>{a}</p></div>
           </details>''' for q, a in p["faq"])
     what = "".join(f"<p>{x}</p>" for x in p["what"])
+    # What it does in the body, Nov 30 2026. Wording and sources: docs/what-it-does-drafts-nov30.md, passed by
+    # vc-reviewer on wording and sources. Physiology of the molecule only, never an outcome for the patient.
+    does = ""
+    if p.get("does"):
+        does = f'''
+    <section class="section blk prog-does">
+      <div class="container">
+        <div class="blk-card prog-does-card">
+          <h2>What it does in the body</h2>
+          <p>{p["does"]}</p>
+          <p class="prog-does-note">{DOES_NOTE}</p>
+        </div>
+      </div>
+    </section>
+'''
     forms = ""
     if p.get("forms"):
         tiles = "".join(
@@ -886,7 +911,7 @@ def page(p):
         </div>
       </div>
     </section>
-
+{does}
     <section class="section blk">
       <div class="container">
         <div class="blk-card blk-card-mint">

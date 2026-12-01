@@ -391,6 +391,8 @@ NAD+ fact line, changed to match: A helper molecule found in all living things. 
 
 vc-reviewer BLOCKED the first version of this round on five items, Nov 30 2026: the method paragraph overstated what was downloaded; major rested on an unverified quote; neutralizes them read as if glutathione works alone; the part of the cell overstated; working part rested on unverified quotes. All five are fixed above with the reviewer's own suggested wording, and small is dropped from the gland. vc-reviewer then PASSED the fixed version on wording and sources, second pass the same evening: every new quote exact, nothing resting on the three unverified sources, compliance scan 0 fail. Its other notes: PMC2699646 is a commentary in a promotional voice, so a neutral source for the receptor sentence is wanted before the attorney sees it; tryptophan and vitamin B3 are new substance names, so run the scan on the built page; the word antioxidant stays an item for the attorney and LegitScript.
 
-Still not cleared to build. Needed, in order: OpenLoop's approval of the patient-facing wording, the attorney, Dourado's word.
+BUILT on Dourado's decision, Nov 30 2026. Offered an email to OpenLoop first, he answered "no jjust pput it on the site". The six sections, the shared line and the six fact lines are in tools/build_programs.py and on the six program pages, word for word as passed; vc-reviewer ship review PASS the same evening. OpenLoop's approval and the attorney's review were not obtained and stay open as risk, his call. The line below is the record of what the gates were before his decision.
+
+Before his decision: not cleared to build. Needed, in order: OpenLoop's approval of the patient-facing wording, the attorney, Dourado's word.
 
 FOR DOURADO, Velacore Health
