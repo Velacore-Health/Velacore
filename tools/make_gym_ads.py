@@ -71,12 +71,31 @@ FINE_BIG = ("Prescription required. 18+. An independent licensed clinician decid
             "approved. Product images are illustrations.")
 # Ninth set, Dec 1 2026: Dourado wanted edgier lines. vc-copy wrote 15 in docs/gym-ads-edgy-dec1.md; vc-reviewer
 # passed 11 and named these four to build first. Big layout, each on the floating trio and on the floating Tirzepatide.
-EDGY = [("price-on-tv", "Yes, we put the price on a TV."), ("not-admitting", "Asking isn't admitting anything."),
-        ("phone-wont-judge", "Your phone won't judge you."), ("show-price", "Fine. We'll show you the price.")]
+# Dourado Dec 1: "on a TV" fails in the Crunch app, so the line becomes "right here", true on both; "Your phone won't
+# judge you." is not edgy enough, dropped. The price lines must stay the second-largest thing, vc-reviewer.
+EDGY = [("price-right-here", "Yes, we put the price right here."), ("not-admitting", "Asking isn't admitting anything."),
+        ("show-price", "Fine. We'll show you the price.")]
+# Dourado Dec 1: the one-sentence price line looked busy. Three columns that line up with the three vials: the name
+# small, the price large, "Every 4 weeks" once below. Prices from the program data, as before.
+TRIO_GRID = ('<span class="pgrid">'
+             f'<span><i>Semaglutide</i><b><small>from </small>${PRICES["semaglutide"]}</b></span>'
+             f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span>'
+             f'<span><i>NAD+</i><b>${PRICES["nad+"]}</b></span></span>'
+             '<span class="pnote">All every 4 weeks</span>')  # "All", so it reads as every price, vc-reviewer
+# Dourado Dec 1: the single vial must match the trio, liquid and all, so this one is the trio's own Tirzepatide vial
+# with the other two taken out in Gemini.
+HERO_LIQUID = ROOT / "assets-in" / "gym" / "hero-tirzepatide-liquid.jpg"
+HERO_GRID = ('<span class="pgrid">'
+             f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span></span>'
+             '<span class="pnote">Every 4 weeks</span>')
 VERSIONS = []
 for _slug, _head in EDGY:
-    VERSIONS += [(f"edgy-{_slug}-trio", _head, TRIO_SUB, "poster clean vials trio big"),
-                 (f"edgy-{_slug}-hero", _head, HERO_SUB, "poster clean vials hero big")]
+    VERSIONS += [(f"edgy-{_slug}-single", _head, HERO_GRID, "poster clean vials liquid big"),
+                 (f"edgy-{_slug}-single-app", _head, HERO_GRID, "poster clean app vials liquid big")]
+    # The app strip carries no web address: the Crunch app prints our title and text under the picture, so the address
+    # goes in the listing copy, Dourado Dec 1. It keeps the short TV fine print.
+    VERSIONS += [(f"edgy-{_slug}-trio", _head, TRIO_GRID, "poster clean vials trio big"),
+                 (f"edgy-{_slug}-trio-app", _head, TRIO_GRID, "poster clean app vials trio big")]
 for _slug, _head in LINES:
     VERSIONS += [(f"{_slug}-trio", _head, TRIO_SUB, "poster clean vials trio"),
                  (f"{_slug}-trio-app", _head, TRIO_SUB + "<br>velacorehealth.com/gym", "poster clean app vials trio")]
@@ -221,7 +240,23 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean.big .fine{left:96px;right:96px;width:auto;height:64px;font-size:{{FINEPX}}px;line-height:1.2;align-items:center}
 .poster.clean.big .scan .code{width:320px;height:320px;flex:none}
 .poster.clean.big .scan{gap:40px;align-items:center}
-.poster.clean.big .scan p{font-size:44px}
+.poster.clean.big .scan p{font-size:32px}
+/* vc-reviewer Dec 1: on the price headlines the price line must be the second-largest thing, so it grows and the
+   address shrinks; and the headline letters loosen so words do not run together at 30 feet. */
+.poster.clean.big .scan p small{font-size:42px;letter-spacing:-1px}
+.poster.clean.big .sub{font-size:60px}.poster.clean.big.trio .sub{font-size:48px}
+.poster.clean.big h1{letter-spacing:-3px;word-spacing:6px}
+.pgrid{display:flex;gap:56px;white-space:nowrap}.pgrid>span{display:flex;flex-direction:column}
+.pgrid i{font-style:normal;font-size:30px;font-weight:600;line-height:1.1;color:#3F554D}
+.pgrid b{font-family:'Plus Jakarta Sans',sans-serif;font-size:64px;font-weight:700;letter-spacing:-2px;line-height:1.05}
+.pgrid b small{font-family:'Hanken Grotesk',sans-serif;font-size:30px;font-weight:600;letter-spacing:0}
+.pnote{display:block;font-size:30px;font-weight:600;margin-top:8px;color:#3F554D}
+.poster.clean.big.trio .sub{font-size:30px}
+.app .pgrid{gap:44px}.app .pgrid b{font-size:52px}.app .pgrid i,.app .pnote,.app .pgrid b small{font-size:26px}
+.poster.clean.app.big h1{max-width:1000px;font-size:122px}.poster.clean.app.big .sub{margin-top:34px}
+/* vc-reviewer Dec 1: the Crunch app lays its red offer tag over the bottom-left corner, so the app fine print sits in
+   the bottom middle, clear of that corner and 26 px up from the edge. */
+.poster.clean.app.big .fine{left:430px;right:auto;bottom:26px;width:1040px;height:60px;font-size:24px}
 .ad.app{height:768px}
 .poster.clean.app .copy{top:140px;left:150px;width:1000px}.poster.clean.app h1,.poster.clean.app .sub{max-width:800px}
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
@@ -373,6 +408,8 @@ def main():
     bg["tv five"] = compose_bg(OUT / "_bg-tv-five.jpg", 1920, 1080, 932, 943, 250, src=five)  # vials below the headline, right of the words
     bg["app five"] = compose_bg(OUT / "_bg-app-five.jpg", 1920, 768, 1021, 837, -150, src=five)
     bg["tv hero"] = compose_bg(OUT / "_bg-tv-hero.jpg", 1920, 1080, 1080, -15, 0, src=HERO)
+    bg["tv liquid"] = compose_bg(OUT / "_bg-tv-liquid.jpg", 1920, 1080, 1116, 220, -20, src=HERO_LIQUID)
+    bg["app liquid"] = compose_bg(OUT / "_bg-app-liquid.jpg", 1920, 768, 900, 510, -99, src=HERO_LIQUID)  # cap clear of the app's top-right bookmark
     bg["tv trio"] = compose_bg(OUT / "_bg-tv-trio.jpg", 1920, 1080, 1000, 200, 30, src=TRIO)
     bg["app trio"] = compose_bg(OUT / "_bg-app-trio.jpg", 1920, 768, 949, 283, -118, src=TRIO)
     bg["app hero"] = compose_bg(OUT / "_bg-app-hero.jpg", 1920, 768, 837, 420, -75, src=HERO)
@@ -389,7 +426,7 @@ def main():
                 fine = FINE_BIG
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else "")], "image/jpeg"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else "")], "image/jpeg"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
