@@ -1450,3 +1450,10 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
    hair, and the letters carry a soft shadow of their own for the pale fog behind them. */
 .why-stage::after{inset:0 0 81% 0;background:linear-gradient(180deg,rgba(13,36,30,.66) 0%,rgba(13,36,30,.5) 45%,rgba(13,36,30,.2) 80%,rgba(13,36,30,0) 100%)}
 .why-stage h2{text-shadow:0 1px 3px rgba(13,36,30,.5),0 2px 22px rgba(13,36,30,.6)}
+
+/* Home top, Nov 30 2026, Dourado: the five plain links got lost on the picture. The four small cards are back, in a
+   row right under the picture, and the picture keeps one button. Prices moved to the line below. */
+.hub>.hub-small{max-width:none;margin:10px clamp(8px,1vw,14px) 0;grid-template-columns:repeat(4,1fr)}
+.hub-copy{justify-content:flex-start}
+.hub-under .hub-lede a{display:inline-flex;align-items:center;min-height:44px;margin-left:10px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1000px){.hub>.hub-small{grid-template-columns:repeat(2,1fr)}.hub-copy{justify-content:center}}
