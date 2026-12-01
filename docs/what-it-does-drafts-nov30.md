@@ -334,3 +334,63 @@ Not confirmed by the sources listed, each needs a better source or a wording cha
 None of the eleven was shown to be false. They are statements the listed sources do not carry. Next: find a source for each, textbook or review, read in full, or reword to what the sources say; then vc-reviewer again; then OpenLoop and the attorney.
 
 FOR DOURADO, Velacore Health
+
+---
+
+## Source check, second round, Nov 30 2026, on Dourado's "Yes, start sources"
+
+By Vale. This round works through the eleven open statements from the first check. After vc-reviewer's ruling the same evening, recorded at the end of this section: four keep their wording with a source the reviewer verified, and seven are reworded to say only what a verified source says.
+
+### How the sources were read this time
+
+The NCBI pages still block an automated reader, so Vale downloaded the full text of ten sources from Europe PMC, the European mirror of the same library, and searched each for the sentences that carry each statement: NBK546653, NBK603723, NBK551568, NBK279056, NBK535380, NBK459247, PMC4020673, PMC7050480, PMC7973386 and PMC12642005. An eleventh, NBK585056, downloaded and is not relied on in this round. Quotes from those are copied from the full text. Five sources were not downloaded and were read by a fetch agent only: PMC2821140, PMC10075255, PMC15198, PMC2699646 and the MeSH entry. vc-reviewer later downloaded PMC10075255 and PMC2699646 itself and verified their quotes; it could not verify the quotes from PMC2821140, PMC15198 or MeSH, so no wording below rests on those three. Limit: Vale searched the full texts by topic word and read the matching passages; Vale did not read every paper from first line to last. These would not download and are not relied on: PMC5737637, PMC5632578, PMC7963035, PMC6047018, PMC9209591, PubMed 17928588 and 18031173.
+
+### The eleven, one by one
+
+1. Tirzepatide, GIP is released after eating and its insulin effect depends on blood sugar. **Sourced, wording kept.** StatPearls, Physiology, Gastric Inhibitory Peptide, NBK546653: "Nutrient ingestion is the primary stimulus for GIP release." and "The principal action of GIP is on the endocrine pancreas, where it potentiates glucose-dependent insulin secretion." Also Seino and others, GIP and GLP-1, the two incretin hormones, J Diabetes Investig 2010, PMC4020673: "GIP secretion from K cells is enhanced in response to ingestion of meals or glucose."
+
+2. Semaglutide, lasts much longer than the natural hormone. **Sourced, wording kept.** StatPearls, Semaglutide, NBK603723: "Both oral and subcutaneous semaglutide have an elimination half-life of approximately 1 week". Semaglutide from Bench to Bedside, PMC12642005: in a lab enzyme test, so lab support only, the changed molecule resisted breakdown for 24 hours "while native GLP-1 lost 50% activity within minutes"; the same paper gives a figure for semaglutide, "mean elimination half-life of approximately 160 h". For the natural hormone in the body, NBK546653 says GIP inactivation "occurs more slowly than with GLP-1, conferring a plasma half-life of 5 to 7 minutes", so natural GLP-1 lasts less than that. The 1.5 to 5 minute figure from the first check is in none of the downloaded files and is not relied on.
+
+3. Weight pages, the parts of the brain involved in appetite. **Sourced, wording kept.** StatPearls, GLP-1 Receptor Agonists, NBK551568: "increased satiety through direct actions on the hypothalamus". PMC4020673: "GLP‐1R is expressed in the arcuate nucleus and other hypothalamic regions involved in regulation of food intake" and "In the brain, both GIP and GLP-1 are thought to be involved in memory formation as well as the control of appetite."
+
+4. NAD+, found in every cell of your body. **Reworded.** The source says all living organisms, not every cell. PMC7050480, Interplay between compartmentalized NAD+ synthesis and consumption: "Nicotinamide adenine dinucleotide (NAD+) is found in all living organisms and is essential for life." New wording: found in all living things.
+
+5. NAD+, carries energy released from that food. **Reworded around electrons,** as the first check asked. PMC7973386, Role of NAD+ in regulating cellular and metabolic signaling pathways: NAD+ and FAD "are responsible for accepting high-energy electrons and carrying them to the electron transport chain (ETC) to synthesize adenosine triphosphate (ATP)", and NAD+ "acts as a cofactor for enzymes involved in cellular energy metabolism and various metabolic pathways such as glycolysis, fatty acid oxidation, and the citric acid cycle". The same paper also speaks of "ATP generated via glycolytic reactions", so that part of the cell does not make all of the cell's usable energy, and the wording says a part. Used again and again: PMC7050480, "This reaction is catalytic and reversible (NADH is reoxidized to NAD+); therefore, NAD+ is not consumed by redox reactions in cells."
+
+6. NAD+, from vitamin B3. **Reworded to name both routes.** PMC7050480: "In humans, the major source of NAD+ is from NA and NAM, collectively referred to as niacin (vitamin B3)." and "dietary tryptophan is also an important source of NAD+ in vivo."
+
+7. Glutathione, one of the main antioxidants. **Reworded, the size word is dropped.** The fetch agent reported "a major antioxidant within the cells" from PMC2821140, but vc-reviewer could not verify that quote. PMC10075255, which the reviewer read, speaks of glutathione's "antioxidant function" and "antioxidant defense". New wording: an antioxidant inside your cells.
+
+8. Glutathione, cells making energy also make unstable molecules as a by-product. **Reworded.** No source read uses the word by-product for these molecules. PMC10075255, verified by the reviewer: "the mitochondrial electron transport chain is the main cellular process of ROS generation in physiological circumstances", and glutathione "directly scavenges various oxidant molecules". The same paper says the first line of defense against the main reactive molecule is an enzyme, so glutathione is not the only one; the wording now says one of the molecules that neutralizes them, as the reviewer required.
+
+9. Sermorelin, GHRH is made in the brain. **Sourced, wording kept.** Endotext, Normal Physiology of Growth Hormone in Normal Adults, NBK279056: "GHRH is a 44 amino-acid polypeptide produced in the arcuate nucleus of the hypothalamus." StatPearls, Physiology, Hypothalamus, NBK535380: "The hypothalamus is the region in the ventral brain which coordinates the endocrine system." The gland at the base of the brain: StatPearls, Physiology, Pituitary Gland, NBK459247: the pituitary "is attached to the base of the brain".
+
+10. Sermorelin, the 29 amino acids are the working part. **Reworded to the count only.** The fetch agent reported quotes for working part from PMC15198 and the MeSH entry, but vc-reviewer could not verify either. Verified: PMC2699646 calls sermorelin "growth hormone releasing factor 1–29 NH2-acetate", and NBK279056 says GHRH is "a 44 amino-acid polypeptide". New wording: a copy of the first 29 of that hormone's 44 amino acids. Working part can return if someone confirms the PMC15198 passage by eye.
+
+11. Sermorelin, acts on the same receptor as the natural hormone. **Reworded, the word same is dropped.** No source that would open says same receptor in so many words. PMC2699646: sermorelin works "by binding to specific receptors". NBK279056: "GHRH acts on the somatotrophs via a seven trans-membrane G protein-coupled stimulatory cell-surface receptor." New wording: it attaches to receptors on that gland.
+
+### The three sections that change
+
+Tirzepatide, Semaglutide and Microdosing GLP-1 stay exactly as in the plain word versions above.
+
+NAD+
+
+> NAD+ is a helper molecule found in all living things. As your cells break down sugars and fats, NAD+ picks up high-energy electrons and carries them to a part of the cell that makes usable energy. Then it goes back for more, so the same molecule is used again and again. Your body makes its own NAD+ from vitamin B3 and from tryptophan, an amino acid in food.
+
+Glutathione
+
+> Glutathione is an antioxidant inside your cells. When cells make energy, they also release reactive molecules, even under normal conditions, and glutathione is one of the molecules that neutralizes them. The cell then recycles the used glutathione so it can work again. Your body makes its own glutathione from three amino acids.
+
+Sermorelin
+
+> Your brain makes a hormone, called GHRH, whose job is to tell a gland at the base of the brain to release growth hormone. Sermorelin is a copy of the first 29 of that hormone's 44 amino acids. It attaches to receptors on that gland.
+
+NAD+ fact line, changed to match: A helper molecule found in all living things. The other five fact lines stand.
+
+### Where this stands
+
+vc-reviewer BLOCKED the first version of this round on five items, Nov 30 2026: the method paragraph overstated what was downloaded; major rested on an unverified quote; neutralizes them read as if glutathione works alone; the part of the cell overstated; working part rested on unverified quotes. All five are fixed above with the reviewer's own suggested wording, and small is dropped from the gland. vc-reviewer then PASSED the fixed version on wording and sources, second pass the same evening: every new quote exact, nothing resting on the three unverified sources, compliance scan 0 fail. Its other notes: PMC2699646 is a commentary in a promotional voice, so a neutral source for the receptor sentence is wanted before the attorney sees it; tryptophan and vitamin B3 are new substance names, so run the scan on the built page; the word antioxidant stays an item for the attorney and LegitScript.
+
+Still not cleared to build. Needed, in order: OpenLoop's approval of the patient-facing wording, the attorney, Dourado's word.
+
+FOR DOURADO, Velacore Health
