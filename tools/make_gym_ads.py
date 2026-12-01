@@ -176,6 +176,9 @@ PEPTIDE_ALSO = '<span class="also">Also: Semaglutide, Microdosing GLP-1 and NAD+
 VERSIONS += [
     ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
     ("peptide-yep-ad-app", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide"),
+    # Crunch Deals listing picture, 1080 by 600 PNG, the size in Matt Wood's Nov 30 2026 email from the gym's marketing
+    # team. Same words as the app strip, laid out for the narrower picture.
+    ("peptide-yep-ad-crunchdeal", "Yep. You're looking at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
@@ -377,6 +380,16 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean.app.flip.big h1{font-size:82px;max-width:760px}
 .poster.clean.app.flip.big .fine{left:880px;width:980px;bottom:22px;height:60px}
 .ad.app{height:768px}
+/* Crunch Deals picture, 1080 by 600. Words on the left half, vials on the right, fine print bottom middle, clear of
+   the red offer tag's bottom-left corner as on the app strip. */
+.ad.deal{width:1080px;height:600px}
+.poster.clean.app.deal .copy{left:44px;top:58px;width:560px}
+.poster.clean.app.deal .lockup img{height:30px}.poster.clean.app.deal .lockup span{font-size:24px;letter-spacing:-.5px}
+.poster.clean.app.big.deal h1{font-size:58px;letter-spacing:-2px;line-height:1.04;margin-top:18px;max-width:560px}
+.poster.clean.app.big.deal .sub{margin-top:20px}
+.deal .pgrid{gap:28px}.deal .pgrid b{font-size:42px;letter-spacing:-1px}.deal .pgrid i,.deal .pnote,.deal .pgrid b small{font-size:20px}
+.peptide.deal .also{font-size:20px;margin-top:14px}
+.poster.clean.app.big.deal .fine{left:250px;right:auto;bottom:16px;width:600px;height:auto;font-size:14px;line-height:1.25}
 .poster.clean.app .copy{top:140px;left:150px;width:1000px}.poster.clean.app h1,.poster.clean.app .sub{max-width:800px}
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
 .poster.clean.app h1{font-size:140px;margin-top:26px;letter-spacing:-5px}
@@ -545,6 +558,7 @@ def main():
     bg["app hero"] = compose_bg(OUT / "_bg-app-hero.png", 1920, 768, 837, 420, -75, src=HERO)
     bg["tv peptide"] = compose_bg(OUT / "_bg-tv-peptide.png", 1920, 1080, 1000, 200, 30, src=PEPTIDE)  # trio placements
     bg["app peptide"] = compose_bg(OUT / "_bg-app-peptide.png", 1920, 768, 949, 283, -118, src=PEPTIDE)
+    bg["deal peptide"] = compose_bg(OUT / "_bg-deal-peptide.png", 1080, 600, 580, 84, 30, src=PEPTIDE)
     base = PAGE.replace("{{FINEPX}}", str(FINEPX)).replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -561,7 +575,7 @@ def main():
                 fine = FINE_BIG
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("app" if "app" in th else "tv") + (" peptide" if "peptide" in th else " five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "") + (" flip" if "flip" in th else "")], "image/png"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("deal" if "deal" in th else "app" if "app" in th else "tv") + (" peptide" if "peptide" in th else " five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "") + (" flip" if "flip" in th else "")], "image/png"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
