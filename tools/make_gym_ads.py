@@ -138,7 +138,20 @@ DUO_GRID = ('<span class="pgrid">'
             f'<span><i>Semaglutide</i><b><small>from </small>${PRICES["semaglutide"]}</b></span>'
             f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span></span>'
             '<span class="pnote">Both every 4 weeks. Cancel any time.</span>')
-VERSIONS = [
+# Fourteenth set, Dec 1 2026: "Yep" lines true of all three vials and more envelope pushers, docs/gym-ads-trio-yep-dec1.md.
+# vc-reviewer passed 12 of 15 and named these five; 9 with its change "walk into an ad", since "walk in" means the gym.
+TRIO_YEP = [
+    ("those-are", "Yep. Those are GLP-1s and NAD+.", "Prices are right there. Scan it.", "Prices are right there. Tap it."),
+    ("rx-ad", "Yep. You're looking at an Rx ad.", "All three need a prescription. Scan it.", "All three need a prescription. Tap it."),
+    ("compounded", "Yep. All three are compounded.", "By a licensed pharmacy. Scan it.", "By a licensed pharmacy. Tap it."),
+    ("not-a-dirty-word", "Prescription isn't a dirty word.", "Neither is GLP-1. Or NAD+. Scan it.", "Neither is GLP-1. Or NAD+. Tap it."),
+    ("walk-into-an-ad", "GLP-1s and NAD+ walk into an ad.", "No punchline. Just prices. Scan it.", "No punchline. Just prices. Tap it."),
+]
+VERSIONS = []
+for _slug, _head, _tv, _app in TRIO_YEP:
+    VERSIONS += [(f"trioyep-{_slug}", _head, f'<span class="line2">{_tv}</span>' + TRIO_GRID, "poster clean vials trio big"),
+                 (f"trioyep-{_slug}-app", _head, f'<span class="line2">{_app}</span>' + TRIO_GRID, "poster clean app vials trio big")]
+VERSIONS += [
     ("duo-yep-glp1-ad", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID, "poster clean vials duo big"),
     ("duo-yep-glp1-ad-app", "Yep. You're looking at a GLP-1 ad.", '<span class="line2">Prices are right there. Tap it.</span>' + DUO_GRID, "poster clean app vials duo big"),
 ]
@@ -491,7 +504,10 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
+        only = sys.argv[1] if len(sys.argv) > 1 else ""  # optional: build only the versions whose name starts with this
         for slug, head, sub, *theme in VERSIONS:
+            if only and not slug.startswith(only):
+                continue
             th = theme[0] if theme else ""
             if slug.startswith("just-look"):
                 th += " loose"  # the y of "okay" touches the k of "look" at the tight line height, vc-reviewer Dec 1
