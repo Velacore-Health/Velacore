@@ -170,9 +170,12 @@ PEPTIDE_GRID = ('<span class="pgrid">'
                 f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span>'
                 f'<span><i>Glutathione</i><b>${PRICES["glutathione"]}</b></span></span>'
                 '<span class="pnote">All every 4 weeks. Cancel any time.</span>')
+# Dourado Dec 1: say there are other options in the open space under the prices, and make the web address much bigger,
+# centred and lower. The three named here are the rest of /gym's list.
+PEPTIDE_ALSO = '<span class="also">Also: Semaglutide, Microdosing GLP-1 and NAD+ programs.</span>'
 VERSIONS += [
-    ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID, "poster clean vials trio big peptide"),
-    ("peptide-yep-ad-app", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID, "poster clean app vials trio big peptide"),
+    ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
+    ("peptide-yep-ad-app", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
@@ -354,6 +357,11 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .line2{display:block;font-size:44px;font-weight:600;line-height:1.15;color:#15302A;margin-bottom:26px;white-space:nowrap}
 .app .line2{font-size:34px;margin-bottom:18px}
 .also{display:block;font-size:30px;font-weight:600;margin-top:14px;color:#15302A}.duo .line2{margin-bottom:16px}.duo .pnote{margin-top:4px}.app .also{font-size:26px;margin-top:14px}
+.peptide .also{font-size:36px;margin-top:34px}.peptide.app .also{font-size:30px;margin-top:22px}
+/* Peptide TV ad, Dourado Dec 1: the web address much bigger, centred on the screen, just above the fine print. The ad
+   is screenshotted at the page's top left, so fixed places it on the ad itself. */
+.poster.clean.big.peptide:not(.app) .scan p{position:fixed;left:0;right:0;bottom:76px;text-align:center;font-size:40px}
+.poster.clean.big.peptide:not(.app) .scan p small{font-size:84px;letter-spacing:-2px;margin-top:2px}
 .pnote{display:block;font-size:30px;font-weight:600;margin-top:8px;color:#3F554D}
 .poster.clean.big.trio .sub{font-size:30px}
 .app .pgrid{gap:44px}.app .pgrid b{font-size:52px}.app .pgrid i,.app .pnote,.app .pgrid b small{font-size:26px}
