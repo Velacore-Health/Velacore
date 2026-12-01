@@ -24,6 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "images" / "products"
 W, H = 2400, 1792
+OVERLAP = 4        # source pixels a hub cut-out reaches into its neighbour, see split_pieces
 # Each job: the photo, the box around the products (left, right, top of the caps, bottom of the bases, measured
 # Nov 30 2026), how many columns at each side are plain backdrop, and the cuts.
 # A cut is name: (stage width over height, share of the stage height the products take, where their top sits,
@@ -132,7 +133,8 @@ def split_pieces(img, mask, bgrow, names):
     at. So each vial is saved as its own cut-out and the page lays the six over the picture, exactly where they
     stand in it. At rest nothing changes; pointed at, one cut-out grows a little from its base and covers its own
     copy in the picture. Emptying the picture instead was tried and left ghosts, the wall is not even enough.
-    Returns a list of (name, left, right, top, bottom) in source pixels."""
+    Later the same night the copy showed beside the grown neck, so the picture is emptied after all, see empty_backdrop.
+    Returns a list of (name, left, right, top, bottom, fade left, fade right) in source pixels."""
     solid = mask > 128
     prof = solid.sum(0).astype(np.float32)
     cols = np.where(prof > 3)[0]
@@ -147,10 +149,48 @@ def split_pieces(img, mask, bgrow, names):
     cuts.append(x1)
     runs = [np.arange(cuts[i], cuts[i + 1]) for i in range(n)]
     boxes = []
-    for name, r in zip(names, runs):
-        rows = np.where(solid[:, r[0]:r[-1] + 1].sum(1) > 0)[0]
-        boxes.append((name, int(r[0]), int(r[-1]) + 1, int(rows[0]) - 4, int(rows[-1]) + 5))
+    # Neighbours touch, and the picture under them is now empty, so each cut-out reaches OVERLAP pixels past its
+    # border into the neighbour and fades out over that reach. Under every fade the neighbour is solid, so no wall
+    # shows through the join. The outer sides of the first and last vial have no neighbour and are not faded.
+    for i, (name, r) in enumerate(zip(names, runs)):
+        l = int(r[0]) - (OVERLAP if i else 0); rr = int(r[-1]) + 1 + (OVERLAP if i < n - 1 else 0)
+        rows = np.where(solid[:, l:rr].sum(1) > 0)[0]
+        boxes.append((name, l, rr, int(rows[0]) - 4, int(rows[-1]) + 5, bool(i), i < n - 1))
     return boxes
+
+
+def empty_backdrop(img, mask):
+    """Nov 30 2026, Dourado: when a vial comes forward, its old copy showed at the neck, beside the grown cut-out.
+    So the picture under the cut-outs is now empty. The first try at emptying it filled the gap with one modelled
+    wall colour and left ghosts. This one fills each row of the gap by running evenly from the real wall just left
+    of the vials to the real wall just right of them, then softens the fill up and down, so it meets the photo
+    with no step. Outside the gap the photo is untouched."""
+    hole = mask > 8
+    # widen the gap by a few pixels all round, and close the slivers between neighbouring vials
+    for axis, reach in ((1, 26), (0, 8)):
+        grown = hole.copy()
+        for s in range(1, reach + 1):
+            grown |= np.roll(hole, s, axis) | np.roll(hole, -s, axis)
+        hole = grown
+    a = img.astype(np.float32)
+    out = a.copy()
+    xs = np.arange(W, dtype=np.float32)
+    for y in np.where(hole.any(1))[0]:
+        cols = np.where(hole[y])[0]
+        l, r = int(cols[0]), int(cols[-1]) + 1
+        lv = a[y, max(0, l - 16):l].mean(0); rv = a[y, r:min(W, r + 16)].mean(0)
+        k = ((xs[l:r] - l) / max(1, r - l))[:, None]
+        out[y, l:r] = lv * (1 - k) + rv * k
+        hole[y, l:r] = True
+    # soften the fill up and down so no row stands out, without touching the photo around it
+    soft = out.copy()
+    pad = np.pad(out, ((12, 12), (0, 0), (0, 0)), mode="edge")
+    acc = np.zeros_like(out)
+    for s in range(25):
+        acc += pad[s:s + H]
+    soft = acc / 25
+    out = np.where(hole[:, :, None], soft, out)
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 def stage_origin(box, ratio, share, top):
@@ -169,17 +209,23 @@ def main():
             boxes = split_pieces(img, mask, bgrow, pieces)
         for name, (ratio, share, top, widths, keep) in job["cuts"].items():
             if pieces:
-                pic, _ = (img, mask) if keep is None else paint_out(img, mask, bgrow, keep)
+                empty = empty_backdrop(img, mask)
+                pic, _ = (empty, mask) if keep is None else paint_out(empty, mask, bgrow, keep)
                 rgb, _ = cut(pic, mask, job["box"], ratio, share, top)
                 for wd in widths:
                     save(rgb, OUT / f"{name}-{wd}.webp", wd)
                 x0, y0, sw, sh = stage_origin(job["box"], ratio, share, top)
                 wd = max(widths)
-                for pname, l, r, t, b in boxes:
+                for pname, l, r, t, b, fade_l, fade_r in boxes:
                     if keep and not (keep[0] < (l + r) / 2 < keep[1]):
                         continue
                     al = mask[t:b, l:r].astype(np.float32)
-                    edge = np.clip(np.minimum(np.arange(r - l), np.arange(r - l)[::-1]) / 10.0, 0, 1)
+                    xs = np.arange(r - l, dtype=np.float32)
+                    edge = np.ones(r - l, np.float32)
+                    if fade_l:
+                        edge *= np.clip(xs / OVERLAP, 0, 1)
+                    if fade_r:
+                        edge *= np.clip(xs[::-1] / OVERLAP, 0, 1)
                     al = (al * edge[None, :]).astype(np.uint8)      # soft sides, where a vial meets its neighbour
                     out = max(2, int(round(wd * (r - l) / sw / 2)) * 2)
                     save(img[t:b, l:r], OUT / f"{name}-{pname}.webp", out, alpha=al)
