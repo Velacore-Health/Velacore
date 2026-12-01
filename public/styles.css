@@ -1468,3 +1468,15 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .nfree-foot{padding-top:14px}
 }
 @media (max-width:700px){.nfree{border-radius:22px}}
+
+/* The four cards under the home picture, Nov 30 2026, Dourado: the colour change was abrupt and the cards felt
+   still. The colour now fades in and out over half a second, and the card lifts a little and its picture grows. */
+.hub-small a{transition:color .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
+.hub-small a::before{transition:opacity .55s var(--ease)}
+.hub-small img{transition:transform .5s var(--ease)}
+@media (hover:hover){
+  .hub-small a:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,48,42,.08),0 18px 34px -16px rgba(21,48,42,.42)}
+  .hub-small a:hover img{transform:scale(1.07)}
+}
+.hub-small a:active{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.hub-small a,.hub-small a::before,.hub-small img{transition:none}.hub-small a:hover,.hub-small a:active{transform:none}.hub-small a:hover img{transform:none}}
