@@ -1653,3 +1653,6 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .gtop .cat:nth-child(-n+2) small{font-size:.86rem;margin-top:5px}
   .hub-plain .hub-stage{margin-top:-30%}
 }
+
+/* The apostrophe in a page top name sits closer to its neighbours, Dec 1 2026; the tuck is APOS_TUCK in tools/build_programs.py */
+.phero .apos{margin:0 -.07em 0 -.09em}

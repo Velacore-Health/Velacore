@@ -764,6 +764,9 @@ HERO_W.update({"sexual-health": 7.76, "womens-hrt": 7.09, "b12": 3.78, "l-carnit
 FORMS_SPAN = {"semaglutide": (29.42, 70.58, 1320), "nad": (22.40, 77.60, 1016)}
 
 
+APOS_TUCK = 0.16   # must match .phero .apos in public/styles.css: .09em on the left, .07em on the right
+
+
 def hero_stage(p, tag="h1", pic=None):
     """tag: h1 on a program page. A Start page has its own h1, so there the name is a p with the same look."""
     # pic: a form's own picture, such as semaglutide-oral on its Start page; the name and its width stay the program's
@@ -777,9 +780,14 @@ def hero_stage(p, tag="h1", pic=None):
     # NAD+ is centred on its A, so the plus sign hangs to the right; the page balances it with room on the left
     lead = " lead-plus" if p["name"].endswith("+") else ""
     width = HERO_W[slug] + (0.642 if lead else 0)
+    # Dec 1 2026, Dourado: the apostrophe in WOMEN'S stood in a wide gap. The style sheet pulls its neighbours in by
+    # APOS_TUCK ems in all, so the name is that much narrower and the measured width drops with it.
+    apos = p["name"].count("'")
+    width -= APOS_TUCK * apos
+    name = p["name"].replace("'", '<span class="apos">\'</span>')
     return (f'<div class="phero{lead}" style="--w:{width:.2f};--n:{len(p["name"]) + (1 if lead else 0)}">'
             + pic("", f'Illustration: {p.get("image_alt", p["name"])}', ' fetchpriority="high"')
-            + (f'<h1>{p["name"]}</h1>' if tag == "h1" else f'<p class="phero-name">{p["name"]}</p>')
+            + (f'<h1>{name}</h1>' if tag == "h1" else f'<p class="phero-name">{name}</p>')
             + pic("-front", "", ' aria-hidden="true"') + '</div>'
             + '<div class="container"><p class="img-note phero-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>')
 
