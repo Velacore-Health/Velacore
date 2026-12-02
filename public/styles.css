@@ -1659,3 +1659,17 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 
 /* Dec 1 2026, Dourado: the note that product images are illustrations is small on every page, 10 px, his call. */
 .img-note,.hub-note,.hub-under .hub-note{font-size:.625rem;line-height:1.45}
+
+/* Goal tiles with a pair of pictures, Dec 1 2026: the product on white, and on hover the same product on the tile's
+   colour. No cut-out. The tile's hover colour is the exact colour read from the second picture by tools/make_tile_shots.py. */
+.cat[data-filter="weight"]{--hov:#89307C}
+.cat .cat-shot{position:relative;display:block;aspect-ratio:3/4;height:64px;justify-self:end}
+.cat .cat-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;transition:opacity .55s var(--ease)}
+.cat .cat-shot .cat-shot-on{opacity:0}
+.cat.is-active .cat-shot .cat-shot-on{opacity:1}
+@media (hover:hover){.cat:hover .cat-shot img{transform:none}.cat:hover .cat-shot .cat-shot-on{opacity:1}}
+.gtop .cat:nth-child(-n+2):has(.cat-shot){grid-template-columns:1fr auto;padding-top:0;padding-bottom:0;padding-right:14px}
+.gtop .cat:nth-child(-n+2) .cat-shot{height:clamp(150px,15vw,200px)}
+.gtop .cat:nth-child(-n+2) .cat-shot img{width:100%;height:100%}
+@media (max-width:700px){.gtop .cat:nth-child(-n+2) .cat-shot{height:112px}.gtop .cat:nth-child(-n+2):has(.cat-shot){padding-right:8px}}
+@media (prefers-reduced-motion:reduce){.cat .cat-shot img{transition:none}}

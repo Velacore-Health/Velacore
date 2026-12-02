@@ -40,9 +40,18 @@ for name in PAGES:
         cols = len(goals) + 1 if len(goals) < 4 else -(-(len(goals) + 1) // 2)
         # Dec 1 2026, Dourado, the Hims order: the first goal and the needle-free tile are the two large tiles, the rest
         # sit in a row under them. Each goal tile carries its program names, shown on the large tile.
-        tiles = [f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}<small>{names}</small></span>{bp.card_img(bp.GOAL_THUMB[g], "")}</button>'
+        # Later that day: a tile with its own pair of pictures from tools/make_tile_shots.py shows them, the product on
+        # white and the same product on the hover colour, faded one to the other, so nothing is cut out. A tile without
+        # a pair keeps its cut-out.
+        def tile_pic(key, cutout):
+            base = ROOT / "public" / "images" / "products"
+            if (base / f"tile-{key}.webp").exists() and (base / f"tile-{key}-on.webp").exists():
+                return (f'<span class="cat-shot"><img src="images/products/tile-{key}.webp" width="600" height="800" alt="" loading="eager" />'
+                        f'<img class="cat-shot-on" src="images/products/tile-{key}-on.webp" width="600" height="800" alt="" loading="eager" /></span>')
+            return bp.card_img(cutout, "")
+        tiles = [f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}<small>{names}</small></span>{tile_pic(g, bp.GOAL_THUMB[g])}</button>'
                  for g, n, names in bp.GOALS]
-        tiles.insert(1, f'<a class="cat cat-link" href="#noneedle"><span>Needle‑free options<small>Tablets, drops and sprays</small></span>{bp.card_img("semaglutide-oral", "")}</a>')
+        tiles.insert(1, f'<a class="cat cat-link" href="#noneedle"><span>Needle‑free options<small>Tablets, drops and sprays</small></span>{tile_pic("needlefree", "semaglutide-oral")}</a>')
         cats = "".join(tiles)
         anchors = "".join(f'<span id="goals-{g}"></span>' for g, n in goals)
         cats = (f'<!-- cats:start -->{anchors}\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}</div>\n'
