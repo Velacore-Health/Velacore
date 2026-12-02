@@ -593,3 +593,25 @@ Exactly one tube, closed. No cream, no applicator, no skin, no people, no hands,
 ```
 
 Reject any of U to Y if: any word on the label differs from its artwork, a second product appears beyond what the prompt names, the product tilts, the words PRESCRIPTION COMPOUNDED or 503A appear, a vial, syringe or needle appears, or anything shows a person, skin or a before and after.
+
+## Sexual Health single-dose vial, Dec 2 2026
+
+Dourado found another Agile partner's page that pictures the Sexual Health single-dose vial as a small clear plastic twist-off vial of liquid, not a glass injection vial. What the patient receives and how it is taken is NOT confirmed by OpenLoop in writing. So this picture is made for the local preview only. It does not go on the live site until Jordan confirms what the vial is. Nothing from that partner's page is copied: not its name, its colours, its label or its words. Only the plain shape of the container is used.
+
+One product per picture. New chat, Images on, aspect ratio 3:4. Save in `assets-in/products/studio/` as `sexual-health-vial`.
+
+### Z. Sexual Health, single-dose vial, save as `sexual-health-vial`
+
+Attach `assets-in/products/studio/womens-hrt.jpg` first, the pill jar scene, then `brand/label/label-sexual-health.png`.
+
+```
+Edit the first attached photo. Keep the scene exactly as it is: the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing.
+
+Replace the pill jar with one small single-dose plastic vial: a slim, clear, soft translucent plastic container, the kind with a flat paddle shaped tab on top that twists off. The body is filled with a clear, colourless liquid. It stands upright and level, centered where the jar stood, about two thirds of the frame height. The tab is clear plastic, flat and plain, with no print on it. Nothing about it looks like glass, a rubber stopper, a metal cap or a syringe.
+
+Put the second attached label artwork on the front of the vial's lower body, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin line, the words Sexual Health, the short dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the front of the body, sharp and fully readable, and the clear liquid shows above it.
+
+Exactly one vial, sealed. No second vial, no people, no hands, no syringe, no needle, no tablets, no sparkles, and no other text anywhere. No orange, no red, no flame or arrow marks.
+```
+
+Reject it if: any word on the label differs from its artwork, the container looks like a glass injection vial or has a metal cap or rubber stopper, the liquid is coloured, a second product appears, the vial tilts, or any text other than the label appears, including any letters on the tab or body.
