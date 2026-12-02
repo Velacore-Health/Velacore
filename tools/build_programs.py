@@ -910,7 +910,7 @@ def page(p):
   <header class="site-header" id="top">
     <div class="container nav">
       <a href="../index.html" class="brand" aria-label="Velacore Health home">
-        <img class="brand-mark" src="../logo-mark.svg" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
+        <img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         {mega_menu("../")}
@@ -1036,7 +1036,7 @@ def page(p):
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="../index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
+        <a href="../index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
         <p>A telehealth platform coordinating access to licensed clinicians and compounding pharmacies.</p>
       </div>
       <nav class="footer-col" aria-label="Programs"><h4>Programs</h4>
@@ -1150,7 +1150,7 @@ def start_page(p, choice=None):
   <header class="site-header sp-header">
     <div class="container nav">
       <a href="../index.html" class="brand" aria-label="Velacore Health home">
-        <img class="brand-mark" src="../logo-mark.svg" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
+        <img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
       </a>
       <a class="sp-back" href="../programs/{p["slug"]}.html{'#forms' if suffix else ''}">Back<span class="sp-back-name"> to {p["name"]}</span></a>
     </div>
