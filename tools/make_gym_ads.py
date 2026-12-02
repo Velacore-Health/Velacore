@@ -179,6 +179,10 @@ VERSIONS += [
     # Crunch Deals listing picture, 1080 by 600 PNG, the size in Matt Wood's Nov 30 2026 email from the gym's marketing
     # team. Same words as the app strip, laid out for the narrower picture.
     ("peptide-yep-ad-crunchdeal", "Yep. You're looking at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal"),
+    # Dec 2 2026, headline B chosen by Dourado: same layouts, "prescription ad" in place of "peptide ad".
+    ("rx-yep-ad", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
+    ("rx-yep-ad-app", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide"),
+    ("rx-yep-ad-crunchdeal", "Yep. You're looking at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
