@@ -14,15 +14,15 @@ I have attached two new pictures. Each one goes in exactly one place:
 
 Picture 1, "TV screens", goes on the gym TVs only. It has a QR code, because people can scan it from across the room.
 
-Picture 2, "App listing", goes in the app, on the Velacore listing under Crunch Deals. It has no QR code, because members cannot scan a code on their own phone.
+Picture 2, "App listing", goes in the app, on the Velacore listing under Crunch Deals. It has no QR code, because members cannot scan a code on their own phone. It says "Visit velacorehealth.com/gym" instead.
 
 Please replace what is running now with these two. Both have a new headline, "Yep. You're looking at a prescription ad.", so please run only these, not the older pictures.
 
 Three small fixes on the app listing:
 
-1. Add a link or button to www.velacorehealth.com/gym.html. Right now there is no way to tap through to us.
+1. Add a link or button to the listing page that goes to https://www.velacorehealth.com/gym.html. Right now there is no way to tap through to us.
 2. Change the name from "Velacore GLP-1s" to "Velacore Health".
-3. Remove the red "As low as $145" badge, or change it to "Prescription required".
+3. Change the red "As low as $145" badge to "Cancel any time", or remove it. The $145 badge could read as our lowest price, and some of our programs start lower.
 
 If you plan to change any other wording on the listing, please send it to me first so I can check it.
 

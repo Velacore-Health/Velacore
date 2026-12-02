@@ -172,6 +172,8 @@ PEPTIDE_GRID = ('<span class="pgrid">'
                 '<span class="pnote">All every 4 weeks. Cancel any time.</span>')
 # Dourado Dec 1: say there are other options in the open space under the prices, and make the web address much bigger,
 # centred and lower. The three named here are the rest of /gym's list.
+# Dec 2 2026, Dourado: the app and listing pictures show the web address as plain text, "Visit", no QR code.
+VISIT = '<span class="visit">Visit <b>velacorehealth.com/gym</b></span>'
 PEPTIDE_ALSO = '<span class="also">Also: Semaglutide, Microdosing GLP-1 and NAD+ programs.</span>'
 VERSIONS += [
     ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
@@ -181,8 +183,8 @@ VERSIONS += [
     ("peptide-yep-ad-crunchdeal", "Yep. You're looking at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal"),
     # Dec 2 2026, headline B chosen by Dourado: same layouts, "prescription ad" in place of "peptide ad".
     ("rx-yep-ad", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
-    ("rx-yep-ad-app", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide"),
-    ("rx-yep-ad-crunchdeal", "Yep. You're looking at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal"),
+    ("rx-yep-ad-app", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO + VISIT, "poster clean app vials trio big peptide"),
+    ("rx-yep-ad-crunchdeal", "Yep. You're looking at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO + VISIT, "poster clean app vials trio big peptide deal"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
@@ -364,7 +366,9 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .line2{display:block;font-size:44px;font-weight:600;line-height:1.15;color:#15302A;margin-bottom:26px;white-space:nowrap}
 .app .line2{font-size:34px;margin-bottom:18px}
 .also{display:block;font-size:30px;font-weight:600;margin-top:14px;color:#15302A}.duo .line2{margin-bottom:16px}.duo .pnote{margin-top:4px}.app .also{font-size:26px;margin-top:14px}
-.peptide .also{font-size:36px;margin-top:34px}.peptide.app .also{font-size:30px;margin-top:22px}
+.peptide .also{font-size:36px;margin-top:34px}
+.visit{display:block;font-size:42px;font-weight:600;color:#15302A;margin-top:26px}.visit b{color:#0A6B55;font-weight:700}
+.peptide.app .visit{font-size:36px;margin-top:20px}.peptide.deal .visit{font-size:30px;margin-top:16px}.peptide.app .also{font-size:30px;margin-top:22px}
 /* Peptide TV ad, Dourado Dec 1: the web address much bigger, centred on the screen, just above the fine print. The ad
    is screenshotted at the page's top left, so fixed places it on the ad itself. */
 /* Dourado Dec 1, after seeing it on a 75 inch TV: the QR code a good bit bigger, nothing else shrunk. The code grows
