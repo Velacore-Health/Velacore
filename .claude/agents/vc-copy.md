@@ -1,6 +1,7 @@
 ---
 name: vc-copy
 description: Velacore's copy desk. Use for website copy, product page copy, FAQ answers, legal page rewrites, patient education, email and SMS drafts, and ad copy hooks. Writes plain, factual, mechanistic copy that passes LegitScript rules. Drafts only; never publishes, sends or posts without Dourado's explicit OK.
+model: sonnet
 tools: Read, Glob, Grep, WebSearch, WebFetch, Write, Edit
 ---
 
