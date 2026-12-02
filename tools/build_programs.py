@@ -727,6 +727,8 @@ def render_start(p, choice=None):
 # the width of the name in capitals, in ems of the headline font, measured in the browser; the page uses it to size
 # and space the name so it runs across the picture. A program without pictures keeps the older two-column top.
 HERO_W = {"tirzepatide": 6.01, "semaglutide": 6.97, "microdosing": 10.68, "nad": 2.81, "glutathione": 6.92, "sermorelin": 6.46}
+# Dec 1 2026: the six newer programs, measured the same way, so their pages carry the same top as the first six.
+HERO_W.update({"sexual-health": 7.76, "womens-hrt": 7.09, "b12": 3.78, "l-carnitine": 6.38, "hair-men": 8.54, "hair-women": 10.41})
 
 
 # Forms picture per program: where the row of products starts and ends, in percent of the width, and the height of

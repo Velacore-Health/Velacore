@@ -22,6 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))   # python -I leaves th
 from make_needlefree_hero import H, OUT, SRC, W, analyse, load, save
 
 SLUGS = ["tirzepatide", "semaglutide", "microdosing", "nad", "glutathione", "sermorelin"]
+# Dec 1 2026, Dourado: the six newer program pages looked different from the first six, so they get the same top.
+# Name them on the command line to make only theirs and leave the first six files untouched:
+#   python -I tools/make_program_hero.py sexual-health womens-hrt b12 l-carnitine hair-men hair-women
+NEW_SLUGS = ["sexual-health", "womens-hrt", "b12", "l-carnitine", "hair-men", "hair-women"]
+# A hair program shows its dropper and its pill jar together: the pair picture from tools/make_draft_images.py.
+SOURCE = {"hair-men": "_pair-hair-men.webp", "hair-women": "_pair-hair-women.webp"}
 # name: (width over height, share of the height the product takes, where its top sits, output width)
 CUTS = {"": (2.5, 0.70, 0.235, 1600), "-phone": (1.0, 0.70, 0.215, 800)}
 
@@ -63,8 +69,11 @@ def compose(img, mask, cx, top, base, r, share, top_at):
 
 
 def main():
-    for s in SLUGS:
-        img = load(SRC / f"{s}.jpg")
+    only = [a for a in sys.argv[1:] if not a.startswith("-")]
+    for s in (only or SLUGS):
+        assert s in SLUGS + NEW_SLUGS, s
+        src = SRC / SOURCE.get(s, f"{s}.jpg")
+        img = load(src if src.exists() else SRC / f"{s}.jpg")
         _, _, mask, cx, top, base = analyse(img)
         for suffix, (r, share, top_at, wd) in CUTS.items():
             pic, m = compose(img, mask.astype(np.float32), cx, top, base, r, share, top_at)
