@@ -109,21 +109,22 @@ def backdrop(height, horizon, wall, table, soft=70):
     return wall_col * (1 - t) + table * t
 
 
-def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None):
+def compose(items, height, base_y, horizon, wall, table, margin=None, pitch=None, centres=None, width=None):
     margin = MARGIN if margin is None else margin
     pitch = PITCH if pitch is None else pitch
     """items: list of (ratio, mask, cx, base, photo). Returns the picture and the product mask on one canvas.
     The factor carries the shadows and the backdrop. The products themselves are put back from their own photos,
     pixel for pixel: run through the factor, a white label picked up a magenta cast wherever its old backdrop row and
     its new one differed, which Dourado spotted on Nov 30 2026."""
-    width = margin * 2 + pitch * len(items)
+    # Dec 1 2026: products of very different widths can be given their own centres and a canvas width.
+    width = width or margin * 2 + pitch * len(items)
     fac = np.ones((height, width, 3), np.float32)
     msk = np.zeros((height, width), np.float32)
     orig = np.zeros((height, width, 3), np.float32)
     wt = np.zeros((height, width), np.float32)
     dist = np.full((height, width), 1e9, np.float32)
     for i, (ratio, mask, cx, base, photo) in enumerate(items):
-        ccx = margin + pitch // 2 + i * pitch
+        ccx = centres[i] if centres else margin + pitch // 2 + i * pitch
         dx, dy = ccx - cx, base_y - base
         x0s, x1s = max(0, -dx), min(W, width - dx)
         y0s, y1s = max(0, -dy), min(H, height - dy)

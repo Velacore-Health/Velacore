@@ -35,13 +35,13 @@ SWAPS = [
 
 DRAFTS = [
     {
-        # Dec 1 2026, Dourado: the picture was an injection style vial with a stopper. OpenLoop's papers name single-dose
-        # vials, dissolving tablets and a daily pack, and never say the vial is injected. The picture files are out of
-        # public/ and every surface shows the plain Velacore tile until pictures of the real forms are made. Do not run
-        # tools/make_draft_images.py or tools/make_program_hero.py for this slug with the old vial source.
+        # Dec 1 2026, Dourado: the first picture was an injection style vial with a stopper. OpenLoop's papers name
+        # single-dose vials, dissolving tablets and a daily pack, and never say the vial is injected. The picture now
+        # shows the tablet pouch and the daily jar. The single-dose vial is not pictured until OpenLoop says what it
+        # looks like and how it is taken. The old vial source is kept only as _old-vial-sexual-health.jpg; never use it.
         "slug": "sexual-health", "name": "Sexual Health", "cat": "Sexual health", "image": "products/sexual-health.webp",
         # vc-reviewer Nov 20 and Dec 1 2026: its plans are medication formats the clinician chooses, so its Start page shows no picker.
-        "no_pick": True, "start_what": "a prescription",
+        "no_pick": True, "start_what": "a prescription", "image_alt": "a sealed pouch and a pill jar, each labeled Sexual Health",
         "title": "Sexual Health Online Visit",
         "meta": "An online visit for sexual health: vials, dissolving tablets or daily tadalafil. A licensed clinician decides. 21 and over. Prescription required.",
         "lede": "Prescription sexual health medications, as single-dose vials, dissolving tablets or a daily tadalafil pack, prescribed only when a licensed clinician decides it is appropriate for you.",
@@ -91,7 +91,7 @@ DRAFTS = [
     },
     {
         "slug": "womens-hrt", "name": "Women's HRT", "cat": "Women's health", "image": "products/womens-hrt.webp",
-        "start_what": "a prescription",
+        "start_what": "a prescription", "image_alt": "a pill jar, a carton with three patches, a pump bottle and a tube, each labeled Women’s HRT",
         "title": "Menopause and Women's HRT Online Visit",
         "meta": "Women's HRT by online visit, estradiol or non-hormonal. A licensed clinician decides. $79 per 4 weeks, billed $237 every 12 weeks. Prescription required.",
         "lede": "Estradiol in several forms, or a non-hormonal option, prescribed only when a licensed clinician decides it is appropriate for you.",

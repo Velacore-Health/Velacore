@@ -30,8 +30,12 @@ NEW_SLUGS = ["sexual-health", "womens-hrt", "b12", "l-carnitine", "hair-men", "h
 FORM_SLUGS = ["semaglutide-oral", "nad-nasal", "nad-oral"]
 # A hair program shows its dropper and its pill jar together: the pair picture from tools/make_draft_images.py.
 SOURCE = {"hair-men": "_pair-hair-men.webp", "hair-women": "_pair-hair-women.webp"}
+# Dec 1 2026, night: Sexual Health and Women's HRT show their forms together too.
+SOURCE.update({"sexual-health": "_pair-sexual-health.webp", "womens-hrt": "_pair-womens-hrt.webp"})
 # name: (width over height, share of the height the product takes, where its top sits, output width)
 CUTS = {"": (2.5, 0.70, 0.235, 1600), "-phone": (1.0, 0.70, 0.215, 800)}
+# Dec 1 2026: four products in a row are wider than the square phone stage, so that row is drawn smaller there.
+CUTS_FOR = {"womens-hrt": {"-phone": (1.0, 0.43, 0.30, 800)}}
 
 
 def smooth_cols(a, k=41):
@@ -89,7 +93,7 @@ def main():
             mask = np.load(outline)
             rows = np.where((mask > 0.5).any(1))[0]; cols = np.where((mask > 0.5).any(0))[0]
             top, base, cx = int(rows[0]), int(rows[-1]), int((cols[0] + cols[-1]) // 2)
-        for suffix, (r, share, top_at, wd) in CUTS.items():
+        for suffix, (r, share, top_at, wd) in {**CUTS, **CUTS_FOR.get(s, {})}.items():
             pic, m = compose(img, mask.astype(np.float32), cx, top, base, r, share, top_at)
             save(pic, OUT / f"phero-{s}{suffix}-{wd}.webp", wd)
             save(pic, OUT / f"phero-{s}{suffix}-{wd}-front.webp", wd, alpha=m)

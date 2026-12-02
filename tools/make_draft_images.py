@@ -26,7 +26,7 @@ from make_thumbs import SIZE, STUDIO_CROP
 
 # The label cut for each shot: from the logo band down to the short line under the name, above the fine print.
 BOXES = {
-    "sexual-health": (580, 905, 640),
+    "sexual-health": (585, 920, 640),   # the pouch, Dec 1 2026
     "womens-hrt": (576, 895, 660),
     "b12": (576, 890, 650),
     "l-carnitine": (590, 920, 680),
@@ -40,7 +40,13 @@ BOXES = {
 # by side, set on one shared backdrop by the same method as the needle-free picture. The small label cut and the
 # cut-out stay the dropper alone, since two products do not fit a 56 pixel square.
 PAIRS = {"hair-men": ["hair-men", "hair-men-foam", "hair-men-oral"], "hair-women": ["hair-women", "hair-women-foam", "hair-women-oral"]}
+# Dec 1 2026, night: Sexual Health shows its tablet pouch and its daily jar, never the injection style vial, whose source
+# is kept only as _old-vial-sexual-health.jpg; sexual-health.jpg is now the pouch. Women's HRT shows its four forms.
+PAIRS.update({"sexual-health": ["sexual-health", "sexual-health-daily"],
+              "womens-hrt": ["womens-hrt", "womens-hrt-patch", "womens-hrt-gel", "womens-hrt-cream"]})
 # Later the same day he asked for the foam spray too, so each hair program shows three forms: dropper, foam, pill jar.
+FITTED = {"sexual-health", "womens-hrt"}   # set by each product's own width, see pair_photo
+FIT_GAP, FIT_MARGIN = 70, 110
 PITCH, MARGIN = 640, 100          # distance between product centres and the empty backdrop at each side, in source pixels
 
 
@@ -58,9 +64,21 @@ def pair_photo(name):
     wall = np.median(np.stack([p[0][120] for p in parts]), 0)
     table = np.median(np.stack([p[0][2300] for p in parts]), 0)
     tallest = max(p[5] - p[4] for p in parts)
-    cw = MARGIN * 2 + PITCH * len(parts); ch = int(round(cw * 2400 / 1792 / 2)) * 2
+    centres = [MARGIN + PITCH // 2 + i * PITCH for i in range(len(parts))]
+    cw = MARGIN * 2 + PITCH * len(parts)
+    if name in FITTED:
+        # Products of very different widths, a carton beside a slim pump bottle: each stands a fixed gap from its
+        # neighbour, measured from its own outline, so no room is wasted and none is cut by the edge.
+        sils = [silhouette(p[6], p[3], p[4], p[5]) > 0.5 for p in parts]
+        ext = [(p[3] - int(np.where(s.any(0))[0][0]), int(np.where(s.any(0))[0][-1]) - p[3]) for p, s in zip(parts, sils)]
+        x = FIT_MARGIN; centres = []
+        for l, r in ext:
+            centres.append(x + l); x += l + r + FIT_GAP
+        cw = (x - FIT_GAP + FIT_MARGIN) // 2 * 2
+        print(name, "widths", [l + r for l, r in ext], "canvas", cw)
+    ch = int(round(cw * 2400 / 1792 / 2)) * 2
     base_y = (ch + tallest) // 2 - 40     # high enough that the square home cut keeps every base
-    pic, _ = compose([(p[1], p[2], p[3], p[5], p[6]) for p in parts], ch, base_y, base_y - int(tallest * 0.56), wall, table, MARGIN, PITCH)
+    pic, _ = compose([(p[1], p[2], p[3], p[5], p[6]) for p in parts], ch, base_y, base_y - int(tallest * 0.56), wall, table, MARGIN, PITCH, centres, cw)
     dst = SRC / f"_pair-{name}.webp"
     # The exact outline of the products on this canvas, for the page top, where the program name passes behind them:
     # each product's row by row outline, moved to where compose() stood it, then brought to the saved picture's size.
@@ -68,7 +86,7 @@ def pair_photo(name):
     for i, p in enumerate(parts):
         m = silhouette(p[6], p[3], p[4], p[5])
         first = int(np.argmax((m > 0.5).any(1))); m[:first + 4] = 0
-        if PAIRS[name][i].endswith("-foam"):
+        if PAIRS[name][i].endswith(("-foam", "-gel")):
             # The white bottle's foot is read late against the pale table, which left a step. Its body is a straight
             # cylinder with a rounded foot, so the last 70 rows are drawn: the body's width, eased in by a 34 pixel corner.
             body = m[p[5] - 400:p[5] - 200] > 0.5
@@ -77,7 +95,7 @@ def pair_photo(name):
                 t = max(0, y - (p[5] - 34)) / 34.0
                 c = int(round(34 * (1 - (1 - min(1, t) ** 2) ** 0.5)))
                 m[y] = 0; m[y, bl + c:br - c + 1] = 1
-        dx, dy = MARGIN + PITCH // 2 + i * PITCH - p[3], base_y - p[5]
+        dx, dy = centres[i] - p[3], base_y - p[5]
         ys = slice(max(0, dy), min(ch, 2400 + dy)); xs = slice(max(0, dx), min(cw, 1792 + dx))
         outline[ys, xs] = np.maximum(outline[ys, xs], m[ys.start - dy:ys.stop - dy, xs.start - dx:xs.stop - dx])
         # compose() rebuilds a product's edge from how it differs from its backdrop, which leaves a step at the foot of a
