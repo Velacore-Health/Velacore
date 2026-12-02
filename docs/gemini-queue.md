@@ -513,3 +513,83 @@ Exactly one bottle, closed. No foam, no hair, no people, no comb, no other objec
 Same as S, with `assets-in/products/studio/hair-women.jpg` first and `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
 
 Reject if: any word on the label differs from its artwork, foam or a second product appears, the bottle tilts, the words PRESCRIPTION COMPOUNDED or 503A appear, or anything shows hair, a person or a before and after.
+
+## Form pictures for Sexual Health and Women's HRT, Dec 1 2026
+
+Dourado saw that the Sexual Health picture was an injection style vial. OpenLoop's papers name three forms for Sexual Health, single-dose vials, dissolving tablets in a pouch, and a daily 28 pack, and never say the vial is injected. The vial picture is off the site. These prompts picture the forms we can show safely. The single-dose vial is not pictured until OpenLoop says what it looks like and how it is taken. Women's HRT already has its pill jar; it gains a patch, a gel and a cream so the forms can be shown together, the way the hair pictures are.
+
+The packaging in each prompt is our illustration of the form, not OpenLoop's real packaging, which we have not seen. The site already says product images are illustrations.
+
+One product per picture. New chat each time, Images on, aspect ratio 3:4. Save each in `assets-in/products/studio/` under the name in its heading.
+
+### U. Sexual Health, dissolving tablets, save as `sexual-health-tablets`
+
+Attach `assets-in/products/studio/womens-hrt.jpg` first, the pill jar scene, then `brand/label/label-sexual-health.png`.
+
+```
+Edit the first attached photo. Keep the scene exactly as it is: the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing.
+
+Replace the pill jar with one stand-up pouch: a flat bottomed, resealable matte white pouch with a pressed zip seal across the top and softly rounded corners, the kind that holds small sealed packets. It stands upright and level on its own base, centered where the jar stood, about two thirds of the frame height.
+
+Put the second attached label artwork on the front of the pouch, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Sexual Health, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label sits flat on the front of the pouch, sharp and fully readable.
+
+Exactly one pouch, sealed. No tablets, no packets outside the pouch, no people, no hands, no vial, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### V. Sexual Health, daily pack, save as `sexual-health-daily`
+
+Attach `assets-in/products/studio/womens-hrt.jpg` first, then `brand/label/label-sexual-health.png`.
+
+```
+Edit the first attached photo. Keep everything exactly as it is: the scene, the light, the shadow, the framing, and the pill jar itself with its shape, its size, its lid and the tablets inside.
+
+Change only the label on the jar. Replace it with the second attached label artwork, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Sexual Health, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the front of the jar, sharp and fully readable.
+
+Exactly one jar, closed. No loose tablets, no people, no hands, no vial, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### W. Women's HRT, patch, save as `womens-hrt-patch`
+
+Attach `assets-in/products/studio/womens-hrt.jpg` first, then `brand/label/label-womens-hrt.png`.
+
+```
+Edit the first attached photo. Keep the scene exactly as it is: the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing.
+
+Replace the pill jar with one small flat carton, the size of a carton that holds skin patches: a slim upright rectangular box in matte white with a deep matte pine green band across its top edge. It stands upright and level, centered where the jar stood, about two thirds of the frame height, turned very slightly so one narrow side shows.
+
+Put the second attached label artwork on the front of the carton, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Women's HRT, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label sits flat on the front, sharp and fully readable.
+
+In front of the carton, lying flat on the surface, one small square translucent patch with rounded corners on its clear backing sheet, plain, with no print on it.
+
+Exactly one carton and one patch. No skin, no people, no hands, no vial, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### X. Women's HRT, gel, save as `womens-hrt-gel`
+
+Attach `assets-in/products/studio/womens-hrt.jpg` first, then `brand/label/label-womens-hrt.png`.
+
+```
+Edit the first attached photo. Keep the scene exactly as it is: the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing.
+
+Replace the pill jar with one pump bottle: a short, straight-sided cylinder bottle in matte white with a deep matte pine green metered pump top and a clear protective cap over the pump. It stands upright and level, centered where the jar stood, about two thirds of the frame height.
+
+Put the second attached label artwork on the front of the bottle, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Women's HRT, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the front of the bottle, sharp and fully readable.
+
+Exactly one bottle, closed. No gel, no skin, no people, no hands, no vial, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### Y. Women's HRT, cream, save as `womens-hrt-cream`
+
+Attach `assets-in/products/studio/womens-hrt.jpg` first, then `brand/label/label-womens-hrt.png`.
+
+```
+Edit the first attached photo. Keep the scene exactly as it is: the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing.
+
+Replace the pill jar with one cream tube: a matte white squeeze tube standing upright on its flat, deep matte pine green screw cap, with the crimped end at the top. It stands level, centered where the jar stood, about two thirds of the frame height.
+
+Put the second attached label artwork on the front of the tube, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Women's HRT, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label reads upright, top to bottom, sharp and fully readable.
+
+Exactly one tube, closed. No cream, no applicator, no skin, no people, no hands, no vial, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+Reject any of U to Y if: any word on the label differs from its artwork, a second product appears beyond what the prompt names, the product tilts, the words PRESCRIPTION COMPOUNDED or 503A appear, a vial, syringe or needle appears, or anything shows a person, skin or a before and after.
