@@ -1573,6 +1573,8 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .cat[data-filter="weight"]{--hov:linear-gradient(135deg,#7E2A7B 0%,#9B3D97 100%)}
 .cat[data-filter="hormone"]{--hov:linear-gradient(135deg,#05594A 0%,#0A8268 100%)}
 .cat[data-filter="vitality"]{--hov:linear-gradient(135deg,#2A4596 0%,#4A6BD0 100%)}
+.cat[data-filter="sexual"]{--hov:linear-gradient(135deg,#8A2C5A 0%,#A8436F 100%)}
+.cat[data-filter="hair"]{--hov:linear-gradient(135deg,#7A4010 0%,#A35E16 100%)}
 .cat::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hov);opacity:0;transition:opacity .55s var(--ease)}
 .cat img{width:56px;height:64px;object-fit:contain;display:block;transition:transform .5s var(--ease)}
 .cat img.panel-logo{object-fit:contain;padding:8px}
@@ -1580,7 +1582,7 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .cat.is-active::before{opacity:1}
 .cat:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
 .cat:active{transform:translateY(-1px)}
-@media (hover:hover){.cat:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,48,42,.08),0 18px 34px -16px rgba(21,48,42,.42)}.cat:hover img{transform:scale(1.07)}}
+@media (hover:hover){.cat:hover{color:#fff;transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,48,42,.08),0 18px 34px -16px rgba(21,48,42,.42)}.cat:hover::before{opacity:1}.cat:hover img{transform:scale(1.07)}}
 .cats-all{text-align:center;margin:0 0 26px}
 .cats-all .filter:not(.is-active){border-color:var(--pine);color:var(--ink)}
 .cats-all .filter.is-active{visibility:hidden}
