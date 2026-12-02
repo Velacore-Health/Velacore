@@ -27,7 +27,7 @@ PROGRAMS = [
     # Nov 18 2026, hidden programs: whether these items are compounded is not confirmed by OpenLoop,
     # so their labels carry only the first prescription line. Colors are Vale's pick from the logo family, in BRAND.md.
     ("sexual-health", "Sexual Health", "#3E5FC0", "For prescription use only"),
-    ("womens-hrt", "Women's HRT", "#7E2A7B", "For prescription use only"),
+    ("womens-hrt", "Women<span class=\"apos\">’</span>s HRT", "#7E2A7B", "For prescription use only"),
     # Nov 25 2026, approved by Dourado from OpenLoop's Service Agreement draft, hidden until it is signed. B12 MIC,
     # L-carnitine and Lipo-C are compounded injections in the Vitality group, so they carry the Vitality violet and the
     # full lines, like Glutathione. Hair mixes compounded blends and plain generics, so only the first line, in jade.
@@ -51,6 +51,8 @@ html,body{margin:0;background:#fff}
 canvas.logo{display:block;width:560px;height:auto}
 .band{height:14px;background:var(--c)}
 .body{padding:110px 120px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+/* Dec 1 2026, Dourado: the apostrophe took too much room. Smaller, lower and tucked in. */
+.name .apos{font-size:.7em;margin:0 -.02em 0 -.01em}
 .name{font-family:'Fraunces',serif;font-weight:560;font-variation-settings:'opsz' 144,'SOFT' 50;font-size:170px;
   line-height:1;white-space:nowrap;letter-spacing:-1px}
 .dash{width:120px;height:6px;background:var(--c);margin:70px 0 64px;border-radius:3px}
