@@ -37,11 +37,13 @@ DRAFTS = [
     {
         # Dec 1 2026, Dourado: the first picture was an injection style vial with a stopper. OpenLoop's papers name
         # single-dose vials, dissolving tablets and a daily pack, and never say the vial is injected. The picture now
-        # shows the tablet pouch and the daily jar. The single-dose vial is not pictured until OpenLoop says what it
-        # looks like and how it is taken. The old vial source is kept only as _old-vial-sexual-health.jpg; never use it.
+        # shows the tablet pouch and the daily jar. The old vial source is kept only as _old-vial-sexual-health.jpg; never use it.
+        # Dec 2 2026, Dourado: the single-dose vial is now pictured as a clear plastic twist-off vial with a flat paddle tab,
+        # from Agile's own page. A group photo of the three forms, _group-sexual-health.jpg, is the picture. OpenLoop has not
+        # confirmed the form in writing to us; this is local only until it does or Dourado decides to push it.
         "slug": "sexual-health", "name": "Sexual Health", "cat": "Sexual health", "image": "products/sexual-health.webp",
         # vc-reviewer Nov 20 and Dec 1 2026: its plans are medication formats the clinician chooses, so its Start page shows no picker.
-        "no_pick": True, "start_what": "a prescription", "image_alt": "a sealed pouch and a pill jar, each labeled Sexual Health",
+        "no_pick": True, "start_what": "a prescription", "image_alt": "a single-dose plastic vial, a sealed pouch and a pill jar, each labeled Sexual Health",
         "title": "Sexual Health Online Visit",
         "meta": "An online visit for sexual health: vials, dissolving tablets or daily tadalafil. A licensed clinician decides. 21 and over. Prescription required.",
         "lede": "Prescription sexual health medications, as single-dose vials, dissolving tablets or a daily tadalafil pack, prescribed only when a licensed clinician decides it is appropriate for you.",
