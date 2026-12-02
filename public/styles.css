@@ -1689,8 +1689,8 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
     linear-gradient(180deg,rgba(255,255,255,.36) 0,rgba(255,255,255,.1) 8%,rgba(255,255,255,0) 26%),
-    radial-gradient(circle 310px at var(--px) 46%,rgba(255,255,255,.6) 0,rgba(255,255,255,.34) 30%,rgba(255,255,255,.1) 58%,rgba(255,255,255,0) 78%),
-    radial-gradient(circle 520px at 104% 128%,rgba(255,255,255,.7) 0,rgba(255,255,255,.2) 45%,rgba(255,255,255,0) 70%),
+    radial-gradient(circle calc(var(--th) * 1.6) at var(--px) 46%,rgba(255,255,255,.6) 0,rgba(255,255,255,.34) 30%,rgba(255,255,255,.1) 58%,rgba(255,255,255,0) 78%),
+    radial-gradient(circle calc(var(--th) * 2.6) at 104% 128%,rgba(255,255,255,.7) 0,rgba(255,255,255,.2) 45%,rgba(255,255,255,0) 70%),
     linear-gradient(118deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.34) 34%,rgba(0,0,0,0) 62%)}
 .cat:has(.cat-shot)>span:first-child{position:relative;z-index:2}
 .cat:has(.cat-shot) .cat-shot{transition:transform .7s var(--ease);transform-origin:50% 92%}
@@ -1708,3 +1708,11 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
    wherever the picture's width fell on half a pixel. */
 .cat.is-active .cat-shot img:first-child{opacity:0}
 @media (hover:hover){.cat:hover .cat-shot img:first-child{opacity:0}}
+
+/* Small goal tiles with a picture pair, Dec 1 2026. --rx is the oval kept clear of the glow: the product's width over the
+   picture's height from tools/make_tile_shots.py, halved, plus a little, over .66. */
+.cat[data-filter="sexual"]{--hov:#8F3059;--rx:.45}
+.cat:has(.cat-shot){grid-template-columns:1fr auto}
+.gtop .cat:nth-child(n+3):has(.cat-shot){--th:80px;--pr:12px;padding-top:6px;padding-bottom:6px}
+.gtop .cat:nth-child(n+3) .cat-shot{height:80px}
+@media (max-width:700px){.gtop .cat:nth-child(n+3):has(.cat-shot){--th:62px;--pr:10px}.gtop .cat:nth-child(n+3) .cat-shot{height:62px}}

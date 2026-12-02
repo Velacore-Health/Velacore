@@ -41,6 +41,19 @@ def frame(a, bg):
     return x, y, cw, ch, round((x1 - x0) / ch, 3)
 
 
+def panel(a):
+    """The dark green panel at the top of the label: left, top and width. It is the one part of every product that looks
+    the same on any background."""
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    d = (r < 75) & (g < 95) & (b < 90) & (g >= r) & (g > 30)
+    rows = np.where(d.sum(1) > a.shape[1] * 0.08)[0]
+    # the longest run of rows: the panel, not a dark lid above it
+    runs = np.split(rows, np.where(np.diff(rows) > 3)[0] + 1)
+    best = max(runs, key=len)
+    cols = np.where(d[best[0]:best[-1] + 1].sum(0) > len(best) * 0.5)[0]
+    return float(cols[0]), float(best[0]), float(cols[-1] - cols[0])
+
+
 def load(path):
     w, h = [int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)],
                                             capture_output=True, text=True).stdout.strip().split(",")]
@@ -71,8 +84,18 @@ def main():
         on = SRC / f"{goal}-on.jpg"
         if (only and goal not in only) or not on.exists():
             continue
-        box = None
-        for src, name, fixed in ((white, f"tile-{goal}.webp", np.array([255.0, 255.0, 255.0], np.float32)), (on, f"tile-{goal}-on.webp", None)):
+        # The coloured picture is framed first: against a colour every product shows its whole outline, where a white
+        # pouch on white does not. The white picture then takes the same frame, carried over by the label's dark green
+        # panel, which is the same in both pictures: its place and width give the shift and the scale between the two.
+        A = load(on); edge = np.concatenate([A[:30].reshape(-1, 3), A[-30:].reshape(-1, 3), A[:, :30].reshape(-1, 3)])
+        bg_on = np.round(np.median(edge, 0))
+        x, y, cw, ch, ratio = frame(A, bg_on)
+        pa, pb = panel(A), panel(load(white))
+        k = pb[2] / pa[2]
+        wx, wy, wcw, wch = pb[0] + (x - pa[0]) * k, pb[1] + (y - pa[1]) * k, cw * k, ch * k
+        print(goal, "product width over picture height", ratio, "| white picture scale", round(k, 4), "| hover colour", "#%02X%02X%02X" % tuple(int(v) for v in bg_on))
+        for src, name, fixed, box in ((white, f"tile-{goal}.webp", np.array([255.0, 255.0, 255.0], np.float32), (wx, wy, wcw, wch)),
+                                      (on, f"tile-{goal}-on.webp", None, (x, y, cw, ch))):
             a = load(src); h, w = a.shape[:2]
             edge = np.concatenate([a[:30].reshape(-1, 3), a[-30:].reshape(-1, 3), a[:, :30].reshape(-1, 3)])
             bg = np.median(edge, 0)
@@ -81,20 +104,16 @@ def main():
                 bg = fixed
             bg = np.round(bg)
             a = flat(a, bg)
-            box = frame(a, bg)
-            print(goal, name, "product width over picture height", box[4])
-            x, y, cw, ch = box[:4]
-            pad = max(0, -x, -y, x + cw - w, y + ch - h)
+            bx, by, bw, bh = [int(round(v)) for v in box]
+            pad = max(0, -bx, -by, bx + bw - w, by + bh - h)
             if pad:                                       # the frame may reach past the photo: the flat background carries on
                 big = np.empty((h + 2 * pad, w + 2 * pad, 3), np.float32); big[:] = bg; big[pad:pad + h, pad:pad + w] = a
-                a, x, y = big, x + pad, y + pad
-            crop = a[y:y + ch, x:x + cw]
-            # the last trace of shadow eases to the background over the outer 60 pixels, so the rim is the exact colour
-            ry = np.minimum(np.arange(ch), ch - 1 - np.arange(ch)); rx = np.minimum(np.arange(cw), cw - 1 - np.arange(cw))
+                a, bx, by = big, bx + pad, by + pad
+            crop = a[by:by + bh, bx:bx + bw]
+            # the last trace of shadow eases to the background over the outer rim, so the rim is the exact colour
+            ry = np.minimum(np.arange(bh), bh - 1 - np.arange(bh)); rx = np.minimum(np.arange(bw), bw - 1 - np.arange(bw))
             win = np.clip(np.minimum(ry[:, None], rx[None, :]) / 60.0, 0, 1)[:, :, None]
             crop = bg + (crop - bg) * win
-            rim = np.concatenate([crop[0], crop[-1], crop[:, 0], crop[:, -1]])
-            print(goal, name, "background", "#%02X%02X%02X" % tuple(int(v) for v in bg), "rim off background by", float(np.abs(rim - bg).max()))
             save(crop, OUT / name)
     return 0
 
