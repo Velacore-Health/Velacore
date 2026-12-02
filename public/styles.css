@@ -1655,4 +1655,4 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 }
 
 /* The apostrophe in a page top name sits closer to its neighbours, Dec 1 2026; the tuck is APOS_TUCK in tools/build_programs.py */
-.phero .apos{margin:0 -.07em 0 -.09em}
+.phero .apos{margin:0 -.12em 0 -.14em}

@@ -764,7 +764,7 @@ HERO_W.update({"sexual-health": 7.76, "womens-hrt": 7.09, "b12": 3.78, "l-carnit
 FORMS_SPAN = {"semaglutide": (29.42, 70.58, 1320), "nad": (22.40, 77.60, 1016)}
 
 
-APOS_TUCK = 0.16   # must match .phero .apos in public/styles.css: .09em on the left, .07em on the right
+APOS_TUCK = 0.26   # must match .phero .apos in public/styles.css: .14em on the left, .12em on the right; tightened twice Dec 1 2026
 
 
 def hero_stage(p, tag="h1", pic=None):
