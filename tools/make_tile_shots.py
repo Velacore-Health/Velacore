@@ -19,7 +19,26 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "assets-in" / "products" / "tiles"
 OUT = ROOT / "public" / "images" / "products"
-CROP = (0.23, 0.10, 0.60, 0.80)      # left, top, width, height as shares of the square: the product and its whole shadow
+# Each pair is framed on its own product, measured on the white picture: the product takes 84 percent of the height and
+# stands a little left of centre, 44 percent across, which leaves room for its shadow on the right. public/styles.css relies on these two numbers for where the glow sits.
+TALL, ACROSS = 0.84, 0.44
+
+
+def frame(a, bg):
+    """Where the product stands in one picture. Each picture of a pair is framed on its own product, because an edit
+    in Gemini can leave the product a little larger or smaller than before, and the two must sit exactly on each other.
+    The shadow is left out: the sides are read in the upper 70 percent of the product, above where the shadow lies, and
+    the foot is read only between those sides."""
+    d = np.abs(a - bg).max(2) > 28
+    rows = np.where(d.sum(1) > 20)[0]
+    y0 = int(rows[0]); upper = d[y0:y0 + int((rows[-1] - y0) * 0.7)]
+    cols = np.where(upper.sum(0) > 20)[0]
+    x0, x1 = int(cols[0]), int(cols[-1])
+    inner = np.where(d[:, x0:x1 + 1].sum(1) > (x1 - x0) * 0.5)[0]
+    y1 = int(inner[-1])
+    ch = int(round((y1 - y0) / TALL)); cw = int(round(ch * 0.75))
+    x = int(round((x0 + x1) / 2 - ACROSS * cw)); y = int(round(y0 - (1 - TALL) * 0.45 * ch))
+    return x, y, cw, ch, round((x1 - x0) / ch, 3)
 
 
 def load(path):
@@ -52,6 +71,7 @@ def main():
         on = SRC / f"{goal}-on.jpg"
         if (only and goal not in only) or not on.exists():
             continue
+        box = None
         for src, name, fixed in ((white, f"tile-{goal}.webp", np.array([255.0, 255.0, 255.0], np.float32)), (on, f"tile-{goal}-on.webp", None)):
             a = load(src); h, w = a.shape[:2]
             edge = np.concatenate([a[:30].reshape(-1, 3), a[-30:].reshape(-1, 3), a[:, :30].reshape(-1, 3)])
@@ -61,7 +81,13 @@ def main():
                 bg = fixed
             bg = np.round(bg)
             a = flat(a, bg)
-            x, y, cw, ch = int(CROP[0] * w), int(CROP[1] * h), int(CROP[2] * w), int(CROP[3] * h)
+            box = frame(a, bg)
+            print(goal, name, "product width over picture height", box[4])
+            x, y, cw, ch = box[:4]
+            pad = max(0, -x, -y, x + cw - w, y + ch - h)
+            if pad:                                       # the frame may reach past the photo: the flat background carries on
+                big = np.empty((h + 2 * pad, w + 2 * pad, 3), np.float32); big[:] = bg; big[pad:pad + h, pad:pad + w] = a
+                a, x, y = big, x + pad, y + pad
             crop = a[y:y + ch, x:x + cw]
             # the last trace of shadow eases to the background over the outer 60 pixels, so the rim is the exact colour
             ry = np.minimum(np.arange(ch), ch - 1 - np.arange(ch)); rx = np.minimum(np.arange(cw), cw - 1 - np.arange(cw))

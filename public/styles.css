@@ -1681,9 +1681,10 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 /* --th is the picture's height; the product stands 40 percent of it in from the picture's right edge. The light is
    masked off the product itself, in an oval its size with a soft rim, so the label and glass keep their true colours:
    Dourado, Dec 1 2026, the bottle looked washed out under the glow. */
-.cat:has(.cat-shot){--th:64px;--pr:12px;--px:calc(100% - var(--pr) - var(--th) * .4)}
+.cat:has(.cat-shot){--th:64px;--pr:12px;--rx:.32;--px:calc(100% - var(--pr) - var(--th) * .42)}
+.cat.cat-link{--hov:#117984;--rx:.38}   /* Needle-free: the teal read from its picture; a jar is wider than a vial */
 .gtop .cat:nth-child(-n+2):has(.cat-shot){--th:clamp(150px,15vw,200px);--pr:14px}
-.cat:has(.cat-shot)::after{-webkit-mask-image:radial-gradient(ellipse calc(var(--th) * .3) calc(var(--th) * .7) at var(--px) 49%,transparent 0,transparent 66%,#000 100%);mask-image:radial-gradient(ellipse calc(var(--th) * .3) calc(var(--th) * .7) at var(--px) 49%,transparent 0,transparent 66%,#000 100%)}
+.cat:has(.cat-shot)::after{-webkit-mask-image:radial-gradient(ellipse calc(var(--th) * var(--rx)) calc(var(--th) * .7) at var(--px) 49%,transparent 0,transparent 66%,#000 100%);mask-image:radial-gradient(ellipse calc(var(--th) * var(--rx)) calc(var(--th) * .7) at var(--px) 49%,transparent 0,transparent 66%,#000 100%)}
 .cat:has(.cat-shot)::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);mix-blend-mode:soft-light;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
