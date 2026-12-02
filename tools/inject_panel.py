@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("bp", ROOT / "tools" / "build_programs.py")
 bp = importlib.util.module_from_spec(spec); spec.loader.exec_module(bp)
+spec = importlib.util.spec_from_file_location("launch_swaps", ROOT / "tools" / "launch_swaps.py")
+ls = importlib.util.module_from_spec(spec); spec.loader.exec_module(ls)
 PAGES = ["index.html", "learn.html", "faq.html", "terms.html", "privacy.html", "telehealth-consent.html", "refund-policy.html"]
 TOGGLE = re.compile(r'<button class="nav-toggle" id="navToggle"[^>]*>\s*(?:<span></span>\s*)+</button>')
 for name in PAGES:
@@ -99,5 +101,10 @@ for name in PAGES:
         else:
             j = s.index("    <!-- Please note -->")
             s = s[:j] + band + "\n\n" + s[j:]
+    # Dec 1 2026: the lines that are true only for the first six programs follow LIVE, see tools/launch_swaps.py
+    if name == "index.html":
+        s = ls.swap(s, ls.INDEX, bool(bp.LIVE_DRAFTS), name)
+    if name == "faq.html":
+        s = ls.swap(s, ls.FAQ, bool(bp.LIVE_DRAFTS), name)
     f.write_text(s, encoding="utf-8")
     print("panel on", name)

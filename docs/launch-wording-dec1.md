@@ -211,3 +211,21 @@ Launch blockers the reviewer found in other lines. Each must be fixed in the sam
 - public/faq.html line 127, labs: must say Women's HRT labs are paid by the patient.
 
 Tidy-ups, not blockers: the keywords tags on the home, FAQ and Learn pages, the eligibility and review schedule lines on How it works, and the Also offered block on the gym page, which is Dourado's decision and goes back to the reviewer before any gym screen runs.
+
+## Built as a switch, Dec 1 2026, late
+
+Dourado said to fix the blocking lines in the local copy. They are built as one switch in tools/launch_swaps.py. Each line is kept in two versions, the wording for the first six programs and the wording for when the newer programs are live. The builders pick the side from LIVE in tools/draft_programs.py. Switching the newer programs off and rebuilding puts the first wording back; this was tested and gives back the committed home page and FAQ exactly.
+
+On the launch side now: the home title, description and headline, the About sentence, the pricing title and description, the line under the Pricing heading, the home note under the cards, the needle-free count, the fees answer on the home page and the FAQ, the FAQ age and labs answers, the What one price includes opening, the two plan types line and the longer plans line. The six newer pricing cards link with About this program, and the hair rows in the full year table say From.
+
+The reviewer blocked the first build on three points and gave the replacement wording, which is what is built: no line may say each program page lists what its price includes, because four of the newer pages do not; the line under the Pricing heading was typed in the builder and had not changed; and the fees answer contradicted the new labs answer.
+
+Still blocking the launch, each waits on OpenLoop in writing. Add these to the next OpenLoop email.
+
+- No separate consultation or physician fee on L-Carnitine and the two hair programs. Today that rests on the unsigned agreement draft.
+- Shipping included for the six newer programs. Until then the launch side does not say it, and the refund policy and terms pages still say it with no limit: public/refund-policy.html lines 74 and 92, public/terms.html line 92.
+- Refund if not prescribed for Sexual Health and Women's HRT. The site says it everywhere while those two pages say refund terms to be confirmed.
+- A video visit at no extra cost for the newer programs: public/faq.html line 107, public/how-it-works.html line 92.
+- Which newer items are compounded, and whether they ship to all 50 states. Licensed compounding pharmacy and the 50 states line stay as they are until then.
+- Whether 24-week and 52-week plans exist on the newer programs, and how often Sexual Health packs refill and ship.
+- The placeholders and safety text on the six newer program pages, the agreement signature and OpenLoop's approval of the pages.

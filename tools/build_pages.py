@@ -26,7 +26,15 @@ def load(name):
 
 
 bp = load("build_programs")
-PAGES = load("pages").PAGES
+# Dec 1 2026: with the newer programs live, the lines that are true only for the first six take the launch wording.
+ls = load("launch_swaps")
+PAGES = ls.pages(load("pages").PAGES, bp)
+NEWER = {d["slug"] for d in bp.LIVE_DRAFTS}
+
+
+def card_link(p):
+    """vc-reviewer Dec 1 2026: several newer program pages do not yet say what the price includes, so their card does not promise it."""
+    return "About this program" if p["slug"] in NEWER else "What the price includes"
 
 
 def price_table():
@@ -227,7 +235,9 @@ def year_table():
                 continue
             name = p["name"] + (", oral" if pl["id"] == "oral" else bp.injection(p))
             price = int(pl["price"].lstrip("$"))
-            rows.append(f'<tr><th scope="row">{name}</th><td>{money(price)}</td><td>{money(price * bp.CHARGES_PER_YEAR)}</td></tr>')
+            # A From price is a floor, so both figures say From. vc-reviewer, Dec 1 2026.
+            frm = "From " if pl.get("from") else ""
+            rows.append(f'<tr><th scope="row">{name}</th><td>{frm}{money(price)}</td><td>{frm}{money(price * bp.CHARGES_PER_YEAR)}</td></tr>')
     return ('<div class="yr"><h2>What a full year costs</h2>'
             f'<p class="hw-line">Month to month plans are charged {bp.PERIOD}, so a full year is {bp.CHARGES_PER_YEAR} charges, not 12.</p>'
             '<div class="yr-wrap"><table class="yr-table"><thead><tr><th scope="col">Program</th>'
@@ -260,7 +270,7 @@ def price_cards():
             f'<div class="tcard-body"><h3>{p["name"]}</h3><p class="tcard-mech">{p["chips"][1]}. {p["chips"][2]}.</p>'
             f'<div class="tcard-meta">{bp.tcard_price(p)}<span class="tcard-rx">Rx only</span></div>'
             f'<p class="tcard-plan">{bp.week12_line(p)}</p>'
-            f'<a class="tcard-link" href="programs/{p["slug"]}.html">What the price includes</a>'
+            f'<a class="tcard-link" href="programs/{p["slug"]}.html">{card_link(p)}</a>'
             f'<a href="start/{p["slug"]}.html" class="btn btn-primary btn-block btn-sm" data-start="{p["slug"]}">{CARD_BUTTON}</a></div></article>')
     return ('<div class="tgrid pr-grid">' + "".join(cards) + "</div>"
             + '<div class="section-head center pr-forms-head"><h2>Needle-free forms</h2><p class="section-sub">Each of these forms is taken '
@@ -329,7 +339,7 @@ def pack_card(p):
             f'<div class="tcard-body"><h3>{p["name"]}</h3><p class="tcard-mech">{p["chips"][1]}. {p["chips"][2]}.</p>'
             f'<div class="tcard-meta"><span class="tcard-price">{big} <small>{small}</small></span><span class="tcard-rx">Rx only</span></div>'
             + (f'<p class="tcard-plan">{plans}</p>' if plans else "") +
-            f'<a class="tcard-link" href="programs/{p["slug"]}.html">What the price includes</a>'
+            f'<a class="tcard-link" href="programs/{p["slug"]}.html">{card_link(p)}</a>'
             f'<a href="start/{p["slug"]}.html" class="btn btn-primary btn-block btn-sm" data-start="{p["slug"]}">Start visit</a></div></article>')
 
 
@@ -351,7 +361,7 @@ def pricing_main(a, faq_html):
     <section class="section on-cream page-top hw-top">
       <div class="container">
         <h1>{a["h1"]}</h1>
-        <p class="hw-sub">One price per program, shown before you start. No consultation fee, no physician fee, shipping included. Prescription required.</p>
+        <p class="hw-sub">{ls.PRICING_SUB[1 if NEWER else 0]}</p>
         <div class="hw-cta"><a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a> <a href="how-it-works.html" class="btn btn-ghost">How it works</a></div>
       </div>
     </section>
