@@ -35,6 +35,10 @@ SWAPS = [
 
 DRAFTS = [
     {
+        # Dec 1 2026, Dourado: the picture was an injection style vial with a stopper. OpenLoop's papers name single-dose
+        # vials, dissolving tablets and a daily pack, and never say the vial is injected. The picture files are out of
+        # public/ and every surface shows the plain Velacore tile until pictures of the real forms are made. Do not run
+        # tools/make_draft_images.py or tools/make_program_hero.py for this slug with the old vial source.
         "slug": "sexual-health", "name": "Sexual Health", "cat": "Sexual health", "image": "products/sexual-health.webp",
         # vc-reviewer Nov 20 and Dec 1 2026: its plans are medication formats the clinician chooses, so its Start page shows no picker.
         "no_pick": True, "start_what": "a prescription",

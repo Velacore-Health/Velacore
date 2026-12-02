@@ -440,6 +440,10 @@ for _d in LIVE_DRAFTS:
     if _g not in [name for _, name, _ in GOALS]:
         GOALS.append((goal_key(_g), _g, ""))
         GOAL_THUMB[goal_key(_g)] = _d["slug"]
+    # Dec 1 2026: a goal's small picture comes from the first program in the group that has one. Sexual Health has no
+    # picture for now, so its group shows the Women's HRT one.
+    elif not (ROOT / "public" / "images" / "products" / "thumbs" / f"{GOAL_THUMB[goal_key(_g)]}.webp").exists():
+        GOAL_THUMB[goal_key(_g)] = _d["slug"]
 # Dec 1 2026, Dourado, from the Hims home page: weight first, then sexual health, hair, hormone support, then the rest.
 GOAL_ORDER = ["weight", "sexual", "hair", "hormone", "vitality"]
 GOALS.sort(key=lambda t: GOAL_ORDER.index(t[0]) if t[0] in GOAL_ORDER else len(GOAL_ORDER))
