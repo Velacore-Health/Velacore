@@ -652,9 +652,8 @@ def price_tiers(p, tag="h2"):
         f'<li><div class="tier-price"><b>{m}</b> <span>{PERIOD_NB}</span><small>12-week plan: {w} per 4&nbsp;weeks, {up} up front</small></div>'
         f'<div class="tier-what">{f"<b>{label}</b>" if label else ""}<ul>{"".join(f"<li>{o}</li>" for o in opts)}</ul></div></li>'
         for m, w, up, label, opts in p["tiers"])
-    count = {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(p["tiers"]), str(len(p["tiers"])))
     return (f'<div class="tiers"><{tag}>What sets your price</{tag}>'
-            f'<p class="tiers-lede">One thing: the option your clinician prescribes. There are {count} prices, and each option below has one of them. You are charged only for the option you are prescribed.</p>'
+            f'<p class="tiers-lede">Your price depends on the option your clinician prescribes. Each option is listed below under its price.</p>'
             f'<ul class="tier-list">{rows}</ul>'
             + (f'<p class="tiers-note">{p["tiers_note"]}</p>' if p.get("tiers_note") else "") + '</div>')
 

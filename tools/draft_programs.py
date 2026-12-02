@@ -230,7 +230,7 @@ NEW_DRAFTS = [
             ("$65", "$62", "$186", "", ["Oral minoxidil 2.5 mg", "Oral dutasteride 0.5 mg"]),
             ("$75", "$72", "$216", "", ["Minoxidil 5% foam spray"]),
             ("$85", "$82", "$246", "", ["Topical finasteride 0.1%, minoxidil 7% and tretinoin 0.025%", "Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%", "Topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%", "Minoxidil 5% foam spray with oral finasteride 1 mg", "Oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg and nutrients 100 mg"]),
-            ("$120", "$110", "$330", "Liposomal formulas", ["Topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01% and tretinoin 0.005%", "Topical minoxidil 5%, finasteride 0.25% and biotin 1%", "Oral minoxidil 2.5 mg, finasteride 1 mg and biotin 2.5 mg"]),
+            ("$120", "$110", "$330", "Liposomal formulas", ["Topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01% and tretinoin 0.005%, liposomal formula", "Topical minoxidil 5%, finasteride 0.25% and biotin 1%, liposomal formula", "Oral minoxidil 2.5 mg, finasteride 1 mg and biotin 2.5 mg, liposomal formula"]),
         ],
         "tiers_note": "A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks.",
         "what_h": "What the men's hair loss program is",
@@ -281,11 +281,14 @@ NEW_DRAFTS = [
             {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
         ],
         # Dec 1 2026: the price list, see the men's program above. Same facts as the first FAQ answer below.
+        # vc-reviewer Dec 1 2026: the same topical combination is sold at $85 and, as a liposomal formula, at $120, so each
+        # liposomal option says so in its own line. Also to confirm against the agreement PDF: biotin 25 mg in the $75 row,
+        # where every other oral combination says 2.5 mg.
         "tiers": [
             ("$65", "$62", "$186", "", ["Oral minoxidil 2.5 mg", "Oral spironolactone 50 mg or 100 mg"]),
             ("$75", "$72", "$216", "", ["Minoxidil 5% foam spray", "Oral minoxidil 1 mg, biotin 25 mg and nutrients 100 mg"]),
             ("$85", "$82", "$246", "", ["Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%", "Topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%"]),
-            ("$120", "$110", "$330", "Liposomal formulas", ["Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%", "Oral minoxidil 2.5 mg and biotin 2.5 mg"]),
+            ("$120", "$110", "$330", "Liposomal formulas", ["Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%, liposomal formula", "Oral minoxidil 2.5 mg and biotin 2.5 mg, liposomal formula"]),
         ],
         "tiers_note": "A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks.",
         "what_h": "What the women's hair loss program is",
