@@ -6,7 +6,7 @@ Before a slug goes in LIVE, every open item below must be closed in writing and 
 The launch steps are in docs/launch-sexual-health-hrt.md.
 """
 
-LIVE = []
+LIVE = ["sexual-health", "womens-hrt", "b12", "l-carnitine", "hair-men", "hair-women"]
 
 # Template lines that state facts not yet confirmed for these categories, swapped on the program page and the Start page.
 # vc-reviewer Nov 18 2026: the pharmacy fill, shipping and the refund if not prescribed are unconfirmed for these categories.

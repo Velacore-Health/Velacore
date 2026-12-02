@@ -440,6 +440,9 @@ for _d in LIVE_DRAFTS:
     if _g not in [name for _, name, _ in GOALS]:
         GOALS.append((goal_key(_g), _g, ""))
         GOAL_THUMB[goal_key(_g)] = _d["slug"]
+# Dec 1 2026, Dourado, from the Hims home page: weight first, then sexual health, hair, hormone support, then the rest.
+GOAL_ORDER = ["weight", "sexual", "hair", "hormone", "vitality"]
+GOALS.sort(key=lambda t: GOAL_ORDER.index(t[0]) if t[0] in GOAL_ORDER else len(GOAL_ORDER))
 if LIVE_DRAFTS:
     GOALS = [(g, name, ", ".join(p["name"] for p in PROGRAMS if group_of(p) == name)) for g, name, _ in GOALS]
 

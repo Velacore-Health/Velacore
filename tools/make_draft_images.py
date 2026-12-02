@@ -1,0 +1,73 @@
+"""Makes every site picture for the programs that started as hidden drafts, from their studio shots.
+
+Run from the repo root:  python -I tools/make_draft_images.py            all six
+                         python -I tools/make_draft_images.py b12 hair-men   only the ones named
+
+Dec 1 2026, Dourado: the six programs get their pictures so they can be seen on the site. The older tools remake the six
+first programs and their forms; running them again can change files that are live, so the new programs have this tool
+of their own and nothing it writes belongs to another program. Source: assets-in/products/studio/<name>.jpg, 1792 by 2400.
+It writes, under public/images/products:
+  <name>.webp and <name>-800.webp   the program page photo, same recipe as tools/prepare_images.py
+  sq/<name>-800 and -1200.webp      the square home card photo, same recipe as prepare_images.py --home
+  thumbs/<name>.webp                the label cut for menus, box measured on each shot: left, top, side
+  thumbs/<name>-full.webp           the whole product for the price box on phones, same recipe as tools/make_thumbs.py
+  card-<name>.webp                  the cut-out for the goal cards and menus, from tools/make_card_cutouts.py
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # python -I leaves the tools folder off the path
+from make_card_cutouts import silhouette
+from make_needlefree_hero import OUT, ROOT, SRC, analyse, load, save
+from make_thumbs import SIZE, STUDIO_CROP
+
+# The label cut for each shot: from the logo band down to the short line under the name, above the fine print.
+BOXES = {
+    "sexual-health": (580, 905, 640),
+    "womens-hrt": (576, 895, 660),
+    "b12": (576, 890, 650),
+    "l-carnitine": (590, 920, 680),
+    "hair-men": (600, 1080, 580),
+    "hair-women": (615, 1080, 550),
+}
+
+
+def ff(src, vf, dst, q="92"):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", vf, "-c:v", "libwebp", "-quality", q, str(dst)],
+                       capture_output=True, text=True)
+    print(("FAILED " if r.returncode else "wrote ") + dst.relative_to(ROOT).as_posix() + (" " + r.stderr.strip()[:160] if r.returncode else ""))
+
+
+def main():
+    only = [a for a in sys.argv[1:] if not a.startswith("-")]
+    for name, (x, y, side) in BOXES.items():
+        if only and name not in only:
+            continue
+        src = SRC / f"{name}.jpg"
+        if not src.exists():
+            print(f"MISSING {src.relative_to(ROOT).as_posix()}")
+            continue
+        ff(src, "scale=1200:-2:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / f"{name}.webp")
+        ff(src, "scale=800:-2:flags=lanczos,unsharp=5:5:0.6:5:5:0", OUT / f"{name}-800.webp")
+        for w in (800, 1200):
+            ff(src, "pad=2200:2495:204:95,fillborders=left=204:right=204:top=95:mode=smear,crop=2200:2200:0:0,"
+                    f"scale={w}:{w}:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / "sq" / f"{name}-{w}.webp", "90")
+        ff(src, f"crop={side}:{side}:{x}:{y},scale={SIZE}:{SIZE}:flags=lanczos,unsharp=3:3:0.7:3:3:0", OUT / "thumbs" / f"{name}.webp")
+        ff(src, STUDIO_CROP, OUT / "thumbs" / f"{name}-full.webp", "90")
+        img = load(src)
+        _, _, _, cx, top, base = analyse(img)
+        m = silhouette(img, cx, top, base)
+        cols = np.where((m > 0.5).any(0))[0]; rws = np.where((m > 0.5).any(1))[0]
+        x0, x1, y0, y1 = cols[0] - 6, cols[-1] + 7, rws[0] - 6, rws[-1] + 7
+        crop = img[y0:y1, x0:x1].astype(np.uint8); al = (m[y0:y1, x0:x1] * 255).astype(np.uint8)
+        save(crop, OUT / f"card-{name}.webp", max(2, int(round(400 * crop.shape[1] / crop.shape[0] / 2)) * 2), alpha=al)
+        print(f"wrote public/images/products/card-{name}.webp")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

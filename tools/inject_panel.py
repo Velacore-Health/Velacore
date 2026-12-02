@@ -38,7 +38,8 @@ for name in PAGES:
         cols = len(goals) + 1 if len(goals) < 4 else -(-(len(goals) + 1) // 2)
         cats = "".join(f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}</span>{bp.card_img(bp.GOAL_THUMB[g], "")}</button>'
                        for g, n in goals)
-        cats = (f'<!-- cats:start -->\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}'
+        anchors = "".join(f'<span id="goals-{g}"></span>' for g, n in goals)
+        cats = (f'<!-- cats:start -->{anchors}\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}'
                 f'<a class="cat" href="#noneedle"><span>Needle‑free options</span>{bp.card_img("semaglutide-oral", "")}</a></div>\n'
                 f'        <p class="cats-all"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true" aria-controls="tgrid">Show all programs</button></p>\n        <!-- cats:end -->')
         s, n = re.subn(r"<!-- cats:start -->.*?<!-- cats:end -->", lambda m: cats, s, count=1, flags=re.S); assert n == 1, "goal cards"

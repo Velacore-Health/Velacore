@@ -134,7 +134,7 @@ def audit_local():
         seen.add(prod)
         # Since Nov 13 2026 every card's Start visit goes to the program's Start page, and the Start page's
         # Continue button carries the intake link. See docs/funnel-plan.md.
-        slug = "nad" if prod == "nad+" else prod
+        slug = "nad" if prod == "nad+" else CFG.get("product_slugs", {}).get(prod, prod)
         want_page = f"start/{slug}.html"
         if c["href"] != want_page:
             add("FAIL", f"{c['name']}: Start visit goes to '{c['href']}', expected its Start page {want_page}")
