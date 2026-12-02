@@ -38,14 +38,11 @@ for name in PAGES:
         # Dec 1 2026: the goal cards of the one chooser, a card per group in bp.GOALS, and a card for each launched draft.
         goals = [(g, n) for g, n, _ in bp.GOALS]
         cols = len(goals) + 1 if len(goals) < 4 else -(-(len(goals) + 1) // 2)
-        # Dec 1 2026, Dourado, the Hims order: the first goal and the needle-free tile are the two large tiles, the rest
-        # sit in a row under them. Each goal tile carries its program names, shown on the large tile.
-        tiles = [f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}<small>{names}</small></span>{bp.card_img(bp.GOAL_THUMB[g], "")}</button>'
-                 for g, n, names in bp.GOALS]
-        tiles.insert(1, f'<a class="cat cat-link" href="#noneedle"><span>Needle‑free options<small>Tablets, drops and sprays</small></span>{bp.card_img("semaglutide-oral", "")}</a>')
-        cats = "".join(tiles)
+        cats = "".join(f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}</span>{bp.card_img(bp.GOAL_THUMB[g], "")}</button>'
+                       for g, n in goals)
         anchors = "".join(f'<span id="goals-{g}"></span>' for g, n in goals)
-        cats = (f'<!-- cats:start -->{anchors}\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}</div>\n'
+        cats = (f'<!-- cats:start -->{anchors}\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}'
+                f'<a class="cat" href="#noneedle"><span>Needle‑free options</span>{bp.card_img("semaglutide-oral", "")}</a></div>\n'
                 f'        <p class="cats-all"><button type="button" class="filter is-active" data-filter="all" aria-pressed="true" aria-controls="tgrid">Show all programs</button></p>\n        <!-- cats:end -->')
         s, n = re.subn(r"<!-- cats:start -->.*?<!-- cats:end -->", lambda m: cats, s, count=1, flags=re.S); assert n == 1, "goal cards"
         def draft_card(p):

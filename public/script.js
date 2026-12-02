@@ -279,14 +279,6 @@
       sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       return true;
     }
-    // Dec 1 2026: the goal tiles sit at the top with the picture under them, so pressing one brings the program row up.
-    var row = document.getElementById('programs');
-    if (row) Array.prototype.forEach.call(sec.querySelectorAll('.cat[data-filter]'), function (b) {
-      b.addEventListener('click', function (e) {
-        if (!e.isTrusted) return;
-        row.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      });
-    });
     Array.prototype.forEach.call(document.querySelectorAll('a[data-pick-goal]'), function (a) {
       a.addEventListener('click', function (e) { if (pick(a.getAttribute('data-pick-goal'))) e.preventDefault(); });
     });
