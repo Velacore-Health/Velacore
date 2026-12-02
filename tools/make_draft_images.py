@@ -47,6 +47,7 @@ PAIRS.update({"sexual-health": ["sexual-health", "sexual-health-daily"],
 # Later the same day he asked for the foam spray too, so each hair program shows three forms: dropper, foam, pill jar.
 FITTED = {"sexual-health", "womens-hrt"}   # set by each product's own width, see pair_photo
 FIT_GAP, FIT_MARGIN = 70, 110
+GROUP_FILL = 0.92                 # how much of the picture's width a group photo's products take, see group_photo
 PITCH, MARGIN = 640, 100          # distance between product centres and the empty backdrop at each side, in source pixels
 
 
@@ -119,20 +120,37 @@ def group_photo(name):
     src = SRC / f"_group-{name}.jpg"
     w, h = [int(v) for v in sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(src)],
                                     capture_output=True, text=True).stdout.strip().split(",")]
-    gh = int(round(1792 * h / w / 2)) * 2
-    raw = sp.run(["ffmpeg", "-v", "error", "-i", str(src), "-vf", f"scale=1792:{gh}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-                 capture_output=True, check=True).stdout
-    g = np.frombuffer(raw, np.uint8).reshape(gh, 1792, 3).astype(np.float32)
-    # the backdrop of each row, read at the two empty sides and run straight across between them
-    left = np.median(g[:, 8:48], axis=1); right = np.median(g[:, -48:-8], axis=1)
-    t = np.linspace(0, 1, 1792, dtype=np.float32)[None, :, None]
-    bg = left[:, None, :] * (1 - t) + right[:, None, :] * t
-    dev = np.abs(g / np.maximum(bg, 1) - 1).max(2)
-    hit = dev > 0.05
-    run = hit.copy()
-    for k in range(1, 6):                      # six rows in a line, so grain is not taken for a product
-        run[:-k] &= hit[k:]
-    run[:int(gh * 0.12)] = False               # nothing stands in the top of the wall
+    def read(cx0, cy0, cw_, ch_):
+        """One part of the photo, brought to 1792 wide, with the mask of what stands in front of the backdrop."""
+        gh = int(round(1792 * ch_ / cw_ / 2)) * 2
+        raw = sp.run(["ffmpeg", "-v", "error", "-i", str(src), "-vf", f"crop={cw_}:{ch_}:{cx0}:{cy0},scale=1792:{gh}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                     capture_output=True, check=True).stdout
+        g = np.frombuffer(raw, np.uint8).reshape(gh, 1792, 3).astype(np.float32)
+        # the backdrop of each row, read at the two empty sides and run straight across between them
+        left = np.median(g[:, 8:48], axis=1); right = np.median(g[:, -48:-8], axis=1)
+        t = np.linspace(0, 1, 1792, dtype=np.float32)[None, :, None]
+        bg = left[:, None, :] * (1 - t) + right[:, None, :] * t
+        dev = np.abs(g / np.maximum(bg, 1) - 1).max(2)
+        hit = dev > 0.05
+        run = hit.copy()
+        for k in range(1, 6):                      # six rows in a line, so grain is not taken for a product
+            run[:-k] &= hit[k:]
+        run[:int(gh * 0.12)] = False               # nothing stands in the top of the wall
+        return gh, g, run
+
+    # Dec 1 2026, Dourado: the group looked small on its card beside the other programs, zoom in and make it a hero.
+    # The whole photo is read once to find the group, then the photo is cut so the group takes GROUP_FILL of the width,
+    # with the cut centred on the group and kept inside the photo.
+    gh, g, run = read(0, 0, w, h)
+    k = w / 1792.0
+    cols = np.where(run.sum(0) > 12)[0]; rws = np.where(run.sum(1) > 12)[0]
+    gx0, gx1, gy0, gy1 = cols[0] * k, cols[-1] * k, rws[0] * k, rws[-1] * k
+    cw_ = int(min(w, (gx1 - gx0) / GROUP_FILL) // 2 * 2)
+    ch_ = int(min(h, cw_ * 2000 / 1792) // 2 * 2)
+    cx0 = int(min(max(0, (gx0 + gx1) / 2 - cw_ / 2), w - cw_))
+    cy0 = int(min(max(0, (gy0 + gy1) / 2 - ch_ * 0.56), h - ch_))     # a little more wall above than table below
+    print(name, "group takes", round((gx1 - gx0) / w, 3), "of the photo's width; cut", cw_, "by", ch_, "at", cx0, cy0)
+    gh, g, run = read(cx0, cy0, cw_, ch_)
     m = (np.cumsum(run, axis=0) > 0).astype(np.float32)
     y0 = (2400 - gh) // 2 + 120
     pic = np.empty((2400, 1792, 3), np.float32)
