@@ -1673,3 +1673,32 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .gtop .cat:nth-child(-n+2) .cat-shot img{width:100%;height:100%}
 @media (max-width:700px){.gtop .cat:nth-child(-n+2) .cat-shot{height:112px}.gtop .cat:nth-child(-n+2):has(.cat-shot){padding-right:8px}}
 @media (prefers-reduced-motion:reduce){.cat .cat-shot img{transition:none}}
+
+/* Dec 1 2026, Dourado: the colour block gets a gradient, a halo, depth and a finer finish. The picture's background is
+   one flat colour, so the light is laid over the whole tile, picture included, and no seam can show. Layers, top down:
+   a fine grain; a thin sheen along the top edge; a soft round glow behind the product; a bloom rising from the lower right corner; and a deep shade toward the far corner, behind the
+   words. All of it is white or black in soft light, so each tile keeps its own colour. */
+.cat:has(.cat-shot){--px:calc(100% - 96px)}
+.cat:has(.cat-shot)::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);mix-blend-mode:soft-light;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,rgba(255,255,255,.36) 0,rgba(255,255,255,.1) 8%,rgba(255,255,255,0) 26%),
+    radial-gradient(circle 310px at var(--px) 46%,rgba(255,255,255,.6) 0,rgba(255,255,255,.34) 30%,rgba(255,255,255,.1) 58%,rgba(255,255,255,0) 78%),
+    radial-gradient(circle 520px at 104% 128%,rgba(255,255,255,.7) 0,rgba(255,255,255,.2) 45%,rgba(255,255,255,0) 70%),
+    linear-gradient(118deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.34) 34%,rgba(0,0,0,0) 62%)}
+.cat:has(.cat-shot)>span:first-child{position:relative;z-index:2}
+.cat:has(.cat-shot) .cat-shot{transition:transform .7s var(--ease);transform-origin:50% 92%}
+.cat.is-active:has(.cat-shot)::after{opacity:1}
+.cat.is-active:has(.cat-shot){box-shadow:0 2px 6px rgba(21,48,42,.10),0 34px 60px -26px color-mix(in srgb,var(--hov) 78%,#000),inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.08)}
+@media (hover:hover){
+  .cat:hover:has(.cat-shot)::after{opacity:1}
+  .cat:hover:has(.cat-shot){box-shadow:0 2px 6px rgba(21,48,42,.10),0 34px 60px -26px color-mix(in srgb,var(--hov) 78%,#000),inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.08)}
+  .cat:hover:has(.cat-shot) .cat-shot{transform:scale(1.05)}
+}
+@media (max-width:700px){.cat:has(.cat-shot){--px:calc(100% - 58px)}}
+@media (prefers-reduced-motion:reduce){.cat:has(.cat-shot)::after,.cat:has(.cat-shot) .cat-shot{transition:none}.cat:hover:has(.cat-shot) .cat-shot{transform:none}}
+
+/* The white picture fades out as the coloured one fades in. Left in place under it, its edge showed as a hairline
+   wherever the picture's width fell on half a pixel. */
+.cat.is-active .cat-shot img:first-child{opacity:0}
+@media (hover:hover){.cat:hover .cat-shot img:first-child{opacity:0}}
