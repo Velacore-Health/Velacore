@@ -42,8 +42,10 @@ def frame(a, bg):
 
 
 def panel(a):
-    """The dark green panel at the top of the label: left, top and width. It is the one part of every product that looks
-    the same on any background."""
+    """The dark green panel at the top of the label: right edge, top and height. It is the one part of every product
+    that looks the same on any background. The left edge is not used: the light comes from the left, the panel fades
+    into a highlight there, and where that fade crosses the threshold moved by 70 px between two pictures of one
+    Sermorelin vial, Dec 1 2026. The right edge and the height stay put."""
     r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
     d = (r < 75) & (g < 95) & (b < 90) & (g >= r) & (g > 30)
     rows = np.where(d.sum(1) > a.shape[1] * 0.08)[0]
@@ -51,7 +53,7 @@ def panel(a):
     runs = np.split(rows, np.where(np.diff(rows) > 3)[0] + 1)
     best = max(runs, key=len)
     cols = np.where(d[best[0]:best[-1] + 1].sum(0) > len(best) * 0.5)[0]
-    return float(cols[0]), float(best[0]), float(cols[-1] - cols[0])
+    return float(cols[-1]), float(best[0]), float(len(best))
 
 
 def load(path):
@@ -86,7 +88,7 @@ def main():
             continue
         # The coloured picture is framed first: against a colour every product shows its whole outline, where a white
         # pouch on white does not. The white picture then takes the same frame, carried over by the label's dark green
-        # panel, which is the same in both pictures: its place and width give the shift and the scale between the two.
+        # panel, which is the same in both pictures: its place and height give the shift and the scale between the two.
         A = load(on); edge = np.concatenate([A[:30].reshape(-1, 3), A[-30:].reshape(-1, 3), A[:, :30].reshape(-1, 3)])
         bg_on = np.round(np.median(edge, 0))
         x, y, cw, ch, ratio = frame(A, bg_on)
