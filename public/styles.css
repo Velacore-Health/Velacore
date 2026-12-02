@@ -1678,7 +1678,12 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
    one flat colour, so the light is laid over the whole tile, picture included, and no seam can show. Layers, top down:
    a fine grain; a thin sheen along the top edge; a soft round glow behind the product; a bloom rising from the lower right corner; and a deep shade toward the far corner, behind the
    words. All of it is white or black in soft light, so each tile keeps its own colour. */
-.cat:has(.cat-shot){--px:calc(100% - 96px)}
+/* --th is the picture's height; the product stands 40 percent of it in from the picture's right edge. The light is
+   masked off the product itself, in an oval its size with a soft rim, so the label and glass keep their true colours:
+   Dourado, Dec 1 2026, the bottle looked washed out under the glow. */
+.cat:has(.cat-shot){--th:64px;--pr:12px;--px:calc(100% - var(--pr) - var(--th) * .4)}
+.gtop .cat:nth-child(-n+2):has(.cat-shot){--th:clamp(150px,15vw,200px);--pr:14px}
+.cat:has(.cat-shot)::after{-webkit-mask-image:radial-gradient(ellipse calc(var(--th) * .3) calc(var(--th) * .7) at var(--px) 49%,transparent 0,transparent 66%,#000 100%);mask-image:radial-gradient(ellipse calc(var(--th) * .3) calc(var(--th) * .7) at var(--px) 49%,transparent 0,transparent 66%,#000 100%)}
 .cat:has(.cat-shot)::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);mix-blend-mode:soft-light;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),
@@ -1695,7 +1700,7 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .cat:hover:has(.cat-shot){box-shadow:0 2px 6px rgba(21,48,42,.10),0 34px 60px -26px color-mix(in srgb,var(--hov) 78%,#000),inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.08)}
   .cat:hover:has(.cat-shot) .cat-shot{transform:scale(1.05)}
 }
-@media (max-width:700px){.cat:has(.cat-shot){--px:calc(100% - 58px)}}
+@media (max-width:700px){.gtop .cat:nth-child(-n+2):has(.cat-shot){--th:112px;--pr:8px}}
 @media (prefers-reduced-motion:reduce){.cat:has(.cat-shot)::after,.cat:has(.cat-shot) .cat-shot{transition:none}.cat:hover:has(.cat-shot) .cat-shot{transform:none}}
 
 /* The white picture fades out as the coloured one fades in. Left in place under it, its edge showed as a hairline
