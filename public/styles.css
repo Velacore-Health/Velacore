@@ -1391,18 +1391,18 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .phero{position:relative;margin:0 clamp(8px,1vw,14px) 14px;border-radius:28px;overflow:hidden;aspect-ratio:1600/640;container-type:inline-size;background:#F7F2EC}
 .phero picture,.phero img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .phero img{object-fit:cover}
-.phero h1{--fs:min(11.5cqw,calc(88cqw / var(--w)));--ls:clamp(0em,calc((88cqw - var(--w) * 1em) / var(--n)),.32em);position:absolute;left:0;right:0;top:0;height:10.5cqw;margin:0;padding-left:calc(var(--ls) + var(--lead,0em));display:flex;align-items:flex-end;justify-content:center;white-space:nowrap;text-transform:uppercase;font-size:var(--fs);line-height:.8;letter-spacing:var(--ls);color:var(--ink)}
+.phero h1,.phero .phero-name{--fs:min(11.5cqw,calc(88cqw / var(--w)));--ls:clamp(0em,calc((88cqw - var(--w) * 1em) / var(--n)),.32em);position:absolute;left:0;right:0;top:0;height:10.5cqw;margin:0;padding-left:calc(var(--ls) + var(--lead,0em));display:flex;align-items:flex-end;justify-content:center;white-space:nowrap;text-transform:uppercase;font-size:var(--fs);line-height:.8;letter-spacing:var(--ls);color:var(--ink)}
 .prog-hero.has-stage .crumbs{margin-bottom:14px}
 .phero-note{margin:0 0 4px}
 @media (max-width:700px){
   .phero{border-radius:22px;aspect-ratio:1/1}
-  .phero h1{--fs:min(17cqw,calc(88cqw / var(--w)));height:23.2cqw}
+  .phero h1,.phero .phero-name{--fs:min(17cqw,calc(88cqw / var(--w)));height:23.2cqw}
 }
 @media (max-width:940px){.prog-hero.has-stage .prog-cat{order:1}}
 
 /* Nov 30 2026, Dourado: the names sat too far behind the vials, so they are raised until the caps only touch the
    foot of the letters. NAD+ is centred on its A: the plus sign hangs to the right, balanced by the same room on the left. */
-.phero.lead-plus h1{--lead:calc(.642em + var(--ls))}
+.phero.lead-plus h1,.phero.lead-plus .phero-name{--lead:calc(.642em + var(--ls))}
 
 /* Home top, each vial its own link, Nov 30 2026. The cut-outs lie exactly over the vials in the picture, so at rest
    nothing shows; pointed at or focused, one grows a little from its base. Positions are set inline, in percent. */
@@ -1618,3 +1618,14 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .sp-card .tier-price b{font-size:1.3rem}
 .sp-card .tier-what{font-size:.93rem}
 @media (max-width:700px){.tier-list>li{grid-template-columns:1fr;padding:14px}}
+
+/* Start pages with the layered top, Dec 1 2026: the picture runs across, the card sits under it on its own */
+.phero .phero-name{font-family:var(--display);font-weight:600}
+.sp-staged{padding-top:14px}
+.sp-staged .phero{background:#F7F2EC}
+.sp-staged .sp-grid{grid-template-columns:1fr;max-width:760px;margin-top:18px}
+/* The hair price list follows the plan picked above it */
+.tiers-pick .tier-w{display:none}
+.sp-card:has(input[name="plan"][value="12week"]:checked) .tiers-pick .tier-w{display:block}
+.sp-card:has(input[name="plan"][value="12week"]:checked) .tiers-pick .tier-m{display:none}
+@supports not selector(:has(*)){.tiers-pick .tier-w{display:block;margin-top:8px}}

@@ -489,3 +489,27 @@ Exactly one jar, closed. No hair, no people, no comb, no loose tablets, no other
 Same as Q, with `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
 
 Reject if: any word on the label differs from its artwork, the words PRESCRIPTION COMPOUNDED or 503A appear, a second product appears, the jar tilts, or anything shows hair, a person or a before and after.
+
+## Foam spray pictures for the hair programs, Dec 1 2026
+
+Dourado saw the foam spray in the hair price list and asked for a picture of it. Both hair programs list a minoxidil 5% foam spray. One product per picture. New chat each time, Images on, aspect ratio 3:4. Save in `assets-in/products/studio/` as `hair-men-foam.jpg` and `hair-women-foam.jpg`. Check every label word against its artwork before keeping it.
+
+### S. Hair for Men, foam spray, save as `hair-men-foam`
+
+Attach `assets-in/products/studio/hair-men.jpg` first, the dropper bottle, then `brand/label/label-hair-men.png`.
+
+```
+Edit the first attached photo. Keep the scene exactly as it is: the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing.
+
+Replace the dropper bottle with one foam pump bottle: a tall, slim, straight-sided cylinder bottle in matte white, with a deep matte pine green foaming pump top and a clear protective cap over the pump. It stands upright and level, centered where the dropper bottle stood, about three quarters of the frame height.
+
+Put the second attached label artwork on the front of the bottle, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Hair for Men, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the front of the bottle, sharp and fully readable.
+
+Exactly one bottle, closed. No foam, no hair, no people, no comb, no other objects, no hands, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### T. Hair for Women, foam spray, save as `hair-women-foam`
+
+Same as S, with `assets-in/products/studio/hair-women.jpg` first and `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
+
+Reject if: any word on the label differs from its artwork, foam or a second product appears, the bottle tilts, the words PRESCRIPTION COMPOUNDED or 503A appear, or anything shows hair, a person or a before and after.

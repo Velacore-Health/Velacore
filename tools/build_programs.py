@@ -642,17 +642,25 @@ def plan_row(pl):
     return f'{pl["price"]}{pl["unit"]}', pl["note"]
 
 
-def price_tiers(p, tag="h2"):
+def price_tiers(p, tag="h2", pick=False):
     """Dec 1 2026, Dourado found the hair prices confusing: four prices in one sentence and nothing saying what moves
     the price. This is the plain list: one row per price, the options at that price under it, read from the program's
     "tiers". Programs with one price have no tiers and get nothing."""
     if not p.get("tiers"):
         return ""
+    # Dec 1 2026, Dourado: on the Start page the plan picker and the list did not line up, the picker said From $65 while
+    # the list showed every price for both plans. With pick, each row carries both plans' prices and the page shows the
+    # one for the plan picked above it, by a style rule, no script.
+    def price(m, w, up):
+        if pick:
+            return (f'<div class="tier-m"><b>{m}</b> <span>{PERIOD_NB}</span><small>Month to month</small></div>'
+                    f'<div class="tier-w"><b>{w}</b> <span>per 4&nbsp;weeks</span><small>12-week plan, {up} charged up front</small></div>')
+        return f'<b>{m}</b> <span>{PERIOD_NB}</span><small>12-week plan: {w} per 4&nbsp;weeks, {up} up front</small>'
     rows = "".join(
-        f'<li><div class="tier-price"><b>{m}</b> <span>{PERIOD_NB}</span><small>12-week plan: {w} per 4&nbsp;weeks, {up} up front</small></div>'
+        f'<li><div class="tier-price">{price(m, w, up)}</div>'
         f'<div class="tier-what">{f"<b>{label}</b>" if label else ""}<ul>{"".join(f"<li>{o}</li>" for o in opts)}</ul></div></li>'
         for m, w, up, label, opts in p["tiers"])
-    return (f'<div class="tiers"><{tag}>What sets your price</{tag}>'
+    return (f'<div class="tiers{" tiers-pick" if pick else ""}"><{tag}>What sets your price</{tag}>'
             f'<p class="tiers-lede">Your price depends on the option your clinician prescribes. Each option is listed below under its price.</p>'
             f'<ul class="tier-list">{rows}</ul>'
             + (f'<p class="tiers-note">{p["tiers_note"]}</p>' if p.get("tiers_note") else "") + '</div>')
@@ -752,7 +760,8 @@ HERO_W.update({"sexual-health": 7.76, "womens-hrt": 7.09, "b12": 3.78, "l-carnit
 FORMS_SPAN = {"semaglutide": (29.42, 70.58, 1320), "nad": (22.40, 77.60, 1016)}
 
 
-def hero_stage(p):
+def hero_stage(p, tag="h1"):
+    """tag: h1 on a program page. A Start page has its own h1, so there the name is a p with the same look."""
     slug = p["slug"]
     img = ROOT / "public" / "images" / "products"
     if slug not in HERO_W or not (img / f"phero-{slug}-1600-front.webp").exists():
@@ -765,7 +774,7 @@ def hero_stage(p):
     width = HERO_W[slug] + (0.642 if lead else 0)
     return (f'<div class="phero{lead}" style="--w:{width:.2f};--n:{len(p["name"]) + (1 if lead else 0)}">'
             + pic("", f'Illustration: {p["name"]}', ' fetchpriority="high"')
-            + f'<h1>{p["name"]}</h1>'
+            + (f'<h1>{p["name"]}</h1>' if tag == "h1" else f'<p class="phero-name">{p["name"]}</p>')
             + pic("-front", "", ' aria-hidden="true"') + '</div>'
             + '<div class="container"><p class="img-note phero-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>')
 
@@ -1088,8 +1097,8 @@ def start_page(p, choice=None):
             + '</label>' for i, pl in enumerate(picks))
         other = (f'\n        <p class="sp-other">{START["other_forms"]} <a href="../programs/{p["slug"]}.html#forms">{START["other_forms_link"] if sum(1 for sfx, _, _, _ in choices(p) if sfx) > 1 else START["other_form_link"]}</a></p>'
                  if not suffix and any(sfx for sfx, _, _, _ in choices(p)) else "")
-        price_block = (f'{price_tiers(p)}<fieldset class="sp-plans"><legend>{START["plans_legend"]}</legend>{rows}</fieldset>{other}\n'
-                       f'        <p class="sp-price">{START["plans_ship"]}</p>')
+        price_block = (f'<fieldset class="sp-plans"><legend>{START["plans_legend"]}</legend>{rows}</fieldset>{other}\n'
+                       f'        <p class="sp-price">{START["plans_ship"]}</p>{price_tiers(p, pick=True)}')
         handoff = START["handoff_pick"]
     else:
         price_block = f'<p class="sp-price">{fill(START["price"])}</p>'
@@ -1102,6 +1111,10 @@ def start_page(p, choice=None):
         button = f'<a class="btn btn-primary btn-block" href="#" data-intake="{key}" aria-disabled="true">{fill(START["button"])}</a>'
         pending = f'<p class="sp-pending">{fill(START["pending"]).replace("hello@velacorehealth.com", "<a href=\"mailto:hello@velacorehealth.com\">hello@velacorehealth.com</a>")}</p>'
     media = f'<img src="../images/{image}"{prod_srcset(image, "../", "(max-width:700px) 80vw, 400px")} width="{img_size(image)[0]}" height="{img_size(image)[1]}" alt="" />' if image and (ROOT / "public" / "images" / image).exists() else ""
+    # Dec 1 2026, Dourado: the Start page should open like the program page, the name in capitals behind the product.
+    # A form's own Start page, such as Semaglutide oral, has no such picture yet and keeps the photo beside the card.
+    stage = "" if suffix else hero_stage(p, tag="p")
+    side = "" if stage else f'<div class="sp-side"><div class="sp-media" aria-hidden="true">{media}</div><p class="img-note">Illustrative image. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1127,7 +1140,8 @@ def start_page(p, choice=None):
       <a class="sp-back" href="../programs/{p["slug"]}.html{'#forms' if suffix else ''}">Back<span class="sp-back-name"> to {p["name"]}</span></a>
     </div>
   </header>
-  <main class="section sp-main">
+  <main class="section sp-main{" sp-staged" if stage else ""}">
+    {stage}
     <div class="container sp-grid">
       <div class="sp-card">
         <h1>{fill(START["h1"])}</h1>{chose}
@@ -1138,7 +1152,7 @@ def start_page(p, choice=None):
         {pending}
         <p class="price-fine">{DISCLAIMER}</p>
       </div>
-      <div class="sp-side"><div class="sp-media" aria-hidden="true">{media}</div><p class="img-note">Illustrative image. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>
+      {side}
     </div>
   </main>
   <footer class="site-footer sp-footer">
