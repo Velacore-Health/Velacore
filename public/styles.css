@@ -1704,10 +1704,19 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 @media (max-width:700px){.gtop .cat:nth-child(-n+2):has(.cat-shot){--th:112px;--pr:8px}}
 @media (prefers-reduced-motion:reduce){.cat:has(.cat-shot)::after,.cat:has(.cat-shot) .cat-shot{transition:none}.cat:hover:has(.cat-shot) .cat-shot{transform:none}}
 
-/* The white picture fades out as the coloured one fades in. Left in place under it, its edge showed as a hairline
-   wherever the picture's width fell on half a pixel. */
-.cat.is-active .cat-shot img:first-child{opacity:0}
-@media (hover:hover){.cat:hover .cat-shot img:first-child{opacity:0}}
+/* The white picture stays solid under the coloured one while that fades in, and only drops out once the fade is done.
+   Dec 1 2026, Dourado filmed a square around the product during the fade: with both pictures half faded the box was
+   more coloured than the tile around it. With the white one solid, the box and the tile are the same mix at every
+   moment, because the coloured picture and the tile's colour fade together at one speed. It still drops out at the
+   end, since left under the coloured one its edge showed as a hairline where the width fell on half a pixel. Leaving,
+   it is back at once and the coloured one fades off it. */
+.cat .cat-shot img:first-child{transition:none}
+.cat.is-active .cat-shot img:first-child{opacity:0;transition:opacity 0s .6s}
+@media (hover:hover){.cat:hover .cat-shot img:first-child{opacity:0;transition:opacity 0s .6s}}
+/* The outer 4 px of the picture box fade to nothing, so the box has no edge to show. The two pictures are mixed first
+   and feathered as one, which removes the hairline that a sharp edge on half a pixel drew during the fade. The
+   pictures' own rim is already plain background, so nothing of the product is lost. */
+.cat .cat-shot{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4px,#000 calc(100% - 4px),transparent 100%),linear-gradient(transparent 0,#000 4px,#000 calc(100% - 4px),transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4px,#000 calc(100% - 4px),transparent 100%),linear-gradient(transparent 0,#000 4px,#000 calc(100% - 4px),transparent 100%);mask-composite:intersect}
 
 /* Small goal tiles with a picture pair, Dec 1 2026. --rx is the oval kept clear of the glow: the product's width over the
    picture's height from tools/make_tile_shots.py, halved, plus a little, over .66. */
