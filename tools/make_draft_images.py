@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))   # python -I leaves the tools folder off the path
 from make_card_cutouts import silhouette
-from make_needlefree_hero import OUT, ROOT, SRC, analyse, load, save
+from make_needlefree_hero import OUT, ROOT, SRC, analyse, compose, load, save
 from make_thumbs import SIZE, STUDIO_CROP
 
 # The label cut for each shot: from the logo band down to the short line under the name, above the fine print.
@@ -34,6 +34,29 @@ BOXES = {
     "hair-women": (615, 1080, 550),
 }
 
+
+# Dec 1 2026, Dourado asked whether hair is only a dropper. It is not: both hair programs have topical options and
+# options taken by mouth. So the program photo and the home card for each show its dropper bottle and its pill jar side
+# by side, set on one shared backdrop by the same method as the needle-free picture. The small label cut and the
+# cut-out stay the dropper alone, since two products do not fit a 56 pixel square.
+PAIRS = {"hair-men": ["hair-men", "hair-men-oral"], "hair-women": ["hair-women", "hair-women-oral"]}
+
+
+def pair_photo(name):
+    """The two forms on one 1792 by 2400 canvas, saved beside the studio shots as _pair-<name>.webp."""
+    parts = []
+    for n in PAIRS[name]:
+        photo = load(SRC / f"{n}.jpg")
+        bg, ratio, mask, cx, top, base = analyse(photo)
+        parts.append((bg, ratio, mask.astype(np.float32), cx, top, base, photo))
+    wall = np.median(np.stack([p[0][120] for p in parts]), 0)
+    table = np.median(np.stack([p[0][2300] for p in parts]), 0)
+    tallest = max(p[5] - p[4] for p in parts)
+    base_y = (2400 + tallest) // 2 - 70   # high enough that the square home cut keeps both bases
+    pic, _ = compose([(p[1], p[2], p[3], p[5], p[6]) for p in parts], 2400, base_y, base_y - int(tallest * 0.56), wall, table, 176, 720)
+    dst = SRC / f"_pair-{name}.webp"
+    save(pic, dst, 1792)
+    return dst
 
 def ff(src, vf, dst, q="92"):
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -51,10 +74,13 @@ def main():
         if not src.exists():
             print(f"MISSING {src.relative_to(ROOT).as_posix()}")
             continue
-        ff(src, "scale=1200:-2:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / f"{name}.webp")
-        ff(src, "scale=800:-2:flags=lanczos,unsharp=5:5:0.6:5:5:0", OUT / f"{name}-800.webp")
+        big = src
+        if name in PAIRS and all((SRC / f"{n}.jpg").exists() for n in PAIRS[name]):
+            big = pair_photo(name)
+        ff(big, "scale=1200:-2:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / f"{name}.webp")
+        ff(big, "scale=800:-2:flags=lanczos,unsharp=5:5:0.6:5:5:0", OUT / f"{name}-800.webp")
         for w in (800, 1200):
-            ff(src, "pad=2200:2495:204:95,fillborders=left=204:right=204:top=95:mode=smear,crop=2200:2200:0:0,"
+            ff(big, "pad=2200:2495:204:95,fillborders=left=204:right=204:top=95:mode=smear,crop=2200:2200:0:0,"
                     f"scale={w}:{w}:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / "sq" / f"{name}-{w}.webp", "90")
         ff(src, f"crop={side}:{side}:{x}:{y},scale={SIZE}:{SIZE}:flags=lanczos,unsharp=3:3:0.7:3:3:0", OUT / "thumbs" / f"{name}.webp")
         ff(src, STUDIO_CROP, OUT / "thumbs" / f"{name}-full.webp", "90")
