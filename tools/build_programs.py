@@ -760,15 +760,16 @@ HERO_W.update({"sexual-health": 7.76, "womens-hrt": 7.09, "b12": 3.78, "l-carnit
 FORMS_SPAN = {"semaglutide": (29.42, 70.58, 1320), "nad": (22.40, 77.60, 1016)}
 
 
-def hero_stage(p, tag="h1"):
+def hero_stage(p, tag="h1", pic=None):
     """tag: h1 on a program page. A Start page has its own h1, so there the name is a p with the same look."""
-    slug = p["slug"]
+    # pic: a form's own picture, such as semaglutide-oral on its Start page; the name and its width stay the program's
+    slug = p["slug"]; shot = pic or slug
     img = ROOT / "public" / "images" / "products"
-    if slug not in HERO_W or not (img / f"phero-{slug}-1600-front.webp").exists():
+    if slug not in HERO_W or not (img / f"phero-{shot}-1600-front.webp").exists():
         return ""
     def pic(suffix, alt, extra):
-        return (f'<picture><source media="(max-width:700px)" srcset="../images/products/phero-{slug}-phone-800{suffix}.webp" width="800" height="800" />'
-                f'<img src="../images/products/phero-{slug}-1600{suffix}.webp" width="1600" height="640" alt="{alt}"{extra} /></picture>')
+        return (f'<picture><source media="(max-width:700px)" srcset="../images/products/phero-{shot}-phone-800{suffix}.webp" width="800" height="800" />'
+                f'<img src="../images/products/phero-{shot}-1600{suffix}.webp" width="1600" height="640" alt="{alt}"{extra} /></picture>')
     # NAD+ is centred on its A, so the plus sign hangs to the right; the page balances it with room on the left
     lead = " lead-plus" if p["name"].endswith("+") else ""
     width = HERO_W[slug] + (0.642 if lead else 0)
@@ -1112,8 +1113,8 @@ def start_page(p, choice=None):
         pending = f'<p class="sp-pending">{fill(START["pending"]).replace("hello@velacorehealth.com", "<a href=\"mailto:hello@velacorehealth.com\">hello@velacorehealth.com</a>")}</p>'
     media = f'<img src="../images/{image}"{prod_srcset(image, "../", "(max-width:700px) 80vw, 400px")} width="{img_size(image)[0]}" height="{img_size(image)[1]}" alt="" />' if image and (ROOT / "public" / "images" / image).exists() else ""
     # Dec 1 2026, Dourado: the Start page should open like the program page, the name in capitals behind the product.
-    # A form's own Start page, such as Semaglutide oral, has no such picture yet and keeps the photo beside the card.
-    stage = "" if suffix else hero_stage(p, tag="p")
+    # A form's own Start page, such as Semaglutide oral, shows the form's picture under the program's name.
+    stage = hero_stage(p, tag="p", pic=start_slug(p, suffix) if suffix else None)
     side = "" if stage else f'<div class="sp-side"><div class="sp-media" aria-hidden="true">{media}</div><p class="img-note">Illustrative image. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>'
     return f"""<!DOCTYPE html>
 <html lang="en">

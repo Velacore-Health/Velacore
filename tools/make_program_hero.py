@@ -26,6 +26,8 @@ SLUGS = ["tirzepatide", "semaglutide", "microdosing", "nad", "glutathione", "ser
 # Name them on the command line to make only theirs and leave the first six files untouched:
 #   python -I tools/make_program_hero.py sexual-health womens-hrt b12 l-carnitine hair-men hair-women
 NEW_SLUGS = ["sexual-health", "womens-hrt", "b12", "l-carnitine", "hair-men", "hair-women"]
+# The needle-free forms that have a Start page of their own. Their top picture shows the form, under the program's name.
+FORM_SLUGS = ["semaglutide-oral", "nad-nasal", "nad-oral"]
 # A hair program shows its dropper and its pill jar together: the pair picture from tools/make_draft_images.py.
 SOURCE = {"hair-men": "_pair-hair-men.webp", "hair-women": "_pair-hair-women.webp"}
 # name: (width over height, share of the height the product takes, where its top sits, output width)
@@ -71,13 +73,13 @@ def compose(img, mask, cx, top, base, r, share, top_at):
 def main():
     only = [a for a in sys.argv[1:] if not a.startswith("-")]
     for s in (only or SLUGS):
-        assert s in SLUGS + NEW_SLUGS, s
+        assert s in SLUGS + NEW_SLUGS + FORM_SLUGS, s
         src = SRC / SOURCE.get(s, f"{s}.jpg")
         img = load(src if src.exists() else SRC / f"{s}.jpg")
         _, _, mask, cx, top, base = analyse(img)
         # Dec 1 2026, Dourado saw a ragged cap edge on the Women's HRT page where the name passes behind it: the finder's
         # mask is coarse. A single product among the newer six takes the row by row outline the card cut-outs use.
-        if s in NEW_SLUGS and s not in SOURCE:
+        if s in NEW_SLUGS + FORM_SLUGS and s not in SOURCE:
             from make_card_cutouts import silhouette
             mask = silhouette(img, cx, top, base)
             first = int(np.argmax((mask > 0.5).any(1)))          # the outline starts a hair above the cap: drop that sliver of wall
