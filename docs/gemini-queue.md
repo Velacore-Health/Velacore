@@ -615,3 +615,15 @@ Exactly one vial, sealed. No second vial, no people, no hands, no syringe, no ne
 ```
 
 Reject it if: any word on the label differs from its artwork, the container looks like a glass injection vial or has a metal cap or rubber stopper, the liquid is coloured, a second product appears, the vial tilts, or any text other than the label appears, including any letters on the tab or body.
+
+### AA. Sexual Health, group photo of the three forms, save as `_group-sexual-health`
+
+The vial picture, `sexual-health-vial`, passed its label check Dec 2 2026 and is backed up to the Drive. This one replaces the stitched pouch and jar pair with one photo of all three forms. Local preview only until the single-dose vial is confirmed. New chat, Images on, aspect ratio 3:4. Attach, in this order: `assets-in/products/studio/_group-womens-hrt.jpg` for the arrangement, then `sexual-health-tablets.jpg`, `sexual-health-daily.jpg` and `sexual-health-vial.jpg`.
+
+```
+Make one new photo in the same seamless warm white surface and soft mint to white background as the attached pictures, with the daylight from the upper left, one soft shadow to the lower right, and a vertical 3 by 4 frame. Arrange the three products from the last three attached pictures together, close, staggered and not in a straight line, the way the first attached picture arranges its products: the white stand-up pouch, the pill jar, and the clear plastic single-dose vial with its wide flat tab. Keep each product exactly as it appears in its own picture, with its own shape, size, colour and label. Every label is fully visible and sharp, with every word exactly as in its own picture, and no label is hidden behind another product. The products take about 90 percent of the picture's width. The shadows agree with each other.
+
+Exactly three products. No tablets, no loose packets, no people, no hands, no syringe, no needle, no sparkles, no flame or arrow marks, and no text anywhere except the three labels.
+```
+
+Reject it if: any label word differs from its own picture, a product is hidden, cut off or changed in shape, a fourth product appears, the vial gets a metal cap or a stopper, or the words PRESCRIPTION COMPOUNDED or 503A appear.
