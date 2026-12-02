@@ -809,7 +809,7 @@ def page(p):
         <div class="blk-card prog-does-card">
           <h2>What it does in the body</h2>
           <p>{p["does"]}</p>
-          <p class="prog-does-note">{DOES_NOTE}</p>
+          <p class="prog-does-note">{p.get("does_note", DOES_NOTE)}</p>
         </div>
       </div>
     </section>
