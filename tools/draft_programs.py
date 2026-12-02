@@ -70,7 +70,7 @@ DRAFTS = [
             ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
             ("Can I cancel?", "Draft placeholder, to be confirmed in writing by OpenLoop: cancel any time for any reason by messaging patient support, and anything whose medication has not shipped is refunded."),
         ],
-        "safety": "Important safety information for every medication on this page will come from OpenLoop's clinical team, approved in writing, before the page goes live.",
+        "safety": "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911.",
         "open_items": [
             "Which items are compounded and which are FDA-approved products, including tadalafil daily. The template prints the compounded disclaimer on every program page, so each item must be labeled correctly before launch.",
             "The pharmacy that fills each item, its state licenses, and its LegitScript or NABP status.",
@@ -117,7 +117,7 @@ DRAFTS = [
             ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
             ("Can I cancel?", "Draft placeholder, to be confirmed in writing by OpenLoop: cancel any time for any reason by messaging patient support, and anything whose medication has not shipped is refunded."),
         ],
-        "safety": "Important safety information for every medication on this page will come from OpenLoop's clinical team, approved in writing, before the page goes live.",
+        "safety": "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911.",
         "open_items": [
             "The eligibility age. The page says only that the clinician decides.",
             "Which items are compounded and which are FDA-approved products, including each estradiol form. The template prints the compounded disclaimer on every program page, so each item must be labeled correctly before launch.",
@@ -138,7 +138,10 @@ DRAFTS = [
 # Service Agreement draft, which prices each in writing. Copy by vc-copy, checked by Vale. Vitality pages use the live
 # template lines, licensed pharmacy and shipping included, as the live Glutathione page does. Hair keeps the refund line, which the
 # agreement's refund terms cover, and swaps out the pharmacy line and shipping until OpenLoop confirms them for hair.
-NEW_SAFETY = "Important safety information for every medication on this page will come from OpenLoop's clinical team, approved in writing, before the page goes live."
+# Dec 1 2026: Dourado said push the six newer programs live. The line that said safety information would come before
+# the page goes live could not be published, so every newer page carries this general statement, written by Vale and not
+# reviewed. It is a stand-in: OpenLoop's clinical team still owes the safety information for each medication.
+NEW_SAFETY = "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911."
 
 NEW_DRAFTS = [
     {
