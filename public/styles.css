@@ -1723,6 +1723,7 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .cat[data-filter="sexual"]{--hov:#8F3059;--rx:.45}
 .cat[data-filter="hair"]{--hov:#AB4D1C;--rx:.25}
 .cat[data-filter="hormone"]{--hov:#1A74A4;--rx:.29}
+.cat[data-filter="vitality"]{--hov:#5A54BE;--rx:.29}
 .cat:has(.cat-shot){grid-template-columns:1fr auto}
 .gtop .cat:nth-child(n+3):has(.cat-shot){--th:80px;--pr:12px;padding-top:6px;padding-bottom:6px}
 .gtop .cat:nth-child(n+3) .cat-shot{height:80px}
