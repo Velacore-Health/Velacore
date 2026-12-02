@@ -229,3 +229,9 @@ Still blocking the launch, each waits on OpenLoop in writing. Add these to the n
 - Which newer items are compounded, and whether they ship to all 50 states. Licensed compounding pharmacy and the 50 states line stay as they are until then.
 - Whether 24-week and 52-week plans exist on the newer programs, and how often Sexual Health packs refill and ship.
 - The placeholders and safety text on the six newer program pages, the agreement signature and OpenLoop's approval of the pages.
+
+## Same terms assumed, Dec 1 2026
+
+Assume the newer programs are treated the same way as everything else. Built as SAME_TERMS = True in tools/draft_programs.py. The six newer program pages and Start pages now carry the same service lines as the first six: shipping included, refund in full if not prescribed, licensed compounding pharmacy, cancel any time, and the Draft placeholder wording is gone from the Sexual Health and Women's HRT answers. The home top, the note under the cards, the fees answer and the line under the Pricing heading say shipping is included for every program again. What is in writing as different stays different: Sexual Health is 21 and over and priced per pack, Women's HRT labs are paid by the patient, hair prices are From prices. This is an assumption, not OpenLoop's word in writing. vc-reviewer had held these lines back the same day and has not ruled on this version. Before any push, check each line against the signed agreement; setting SAME_TERMS to False and rebuilding puts the held back wording in place. The safety information on the six newer pages still waits for OpenLoop's clinical team.
+
+So the list above, still blocking the launch, is no longer a list of questions to send. It is the list of lines to check against the signed agreement: consult fee, shipping, refund if not prescribed, video visit cost, compounding and the 50 states, and the longer plans.

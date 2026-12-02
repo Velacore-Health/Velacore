@@ -11,6 +11,16 @@ Used by tools/inject_panel.py for public/index.html and public/faq.html, and by 
 pages in tools/pages.py. Never edit these lines by hand in public/.
 """
 
+import importlib.util
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location("draft_programs", Path(__file__).resolve().parent / "draft_programs.py")
+_dp = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_dp)
+# Dec 1 2026, Dourado: assume the newer programs are treated the same way as the first six. With SAME the launch side
+# keeps shipping included and the compounding pharmacy line for every program. Without it those lines are held back,
+# the wording vc-reviewer ruled on the same day. Either way it is checked against the signed agreement before a push.
+SAME = _dp.SAME_TERMS
+
 TITLE = ("Velacore Health | GLP-1 and Peptide Telehealth",
          "Velacore Health | Telehealth for Weight, Hair and Hormones")
 DESC = ("Online visits for Tirzepatide, Semaglutide, Microdosing GLP-1, NAD+, Glutathione and Sermorelin. A licensed clinician decides. Prescription required.",
@@ -23,10 +33,13 @@ INDEX = [
      '<h1 id="hubTitle">Weight, hair and hormone <span>programs online</span></h1>'),
     # Shipping is not confirmed in writing for the newer programs, so the launch side does not state it.
     ('<span>No consultation fee.</span> <span>Shipping included.</span> <a',
-     '<span>No consultation fee.</span> <a'),
+     '<span>No consultation fee.</span> <span>Shipping included.</span> <a' if SAME else '<span>No consultation fee.</span> <a'),
     ("Prices are the full program cost. Shipping is included and there is no separate consultation or physician fee. "
      "Prepaid plans of 12 weeks or longer are charged up front and ship every 4 weeks. All medications are prescription only, "
      "prepared by a licensed compounding pharmacy to a clinician's prescription.",
+     "Each program's price is shown on its page. Shipping is included and there is no separate consultation or physician fee. "
+     "Prepaid plans of 12 weeks or longer are charged up front. All medications are prescription only, "
+     "prepared by a licensed compounding pharmacy to a clinician's prescription." if SAME else
      "Each program's price is shown on its page. There is no separate consultation or physician fee. "
      "Prepaid plans of 12 weeks or longer are charged up front. All medications are prescription only "
      "and are dispensed by a licensed pharmacy to a clinician's prescription."),
@@ -47,14 +60,16 @@ FEES = ("No. The price you see is the whole program price. The one exception is 
         "which you pay for there. There is no separate consultation or physician fee, shipping is included, and for the semaglutide and tirzepatide programs "
         "baseline labs at a national laboratory are included too when the clinician orders them.",
         "There is no separate consultation or physician fee on any program. Two costs can fall outside the program price. An optional medication a clinician may "
-        "prescribe for pickup at a local pharmacy is paid for there. Labs for the Women's HRT program are paid by the patient. On the Tirzepatide, Semaglutide, "
-        "Microdosing GLP-1, NAD+, Glutathione and Sermorelin programs, shipping is included, and for the semaglutide and tirzepatide programs baseline labs at a "
-        "national laboratory are included too when the clinician orders them.")
+        "prescribe for pickup at a local pharmacy is paid for there. Labs for the Women's HRT program are paid by the patient. "
+        + ("Shipping is included on every program, " if SAME else
+           "On the Tirzepatide, Semaglutide, Microdosing GLP-1, NAD+, Glutathione and Sermorelin programs, shipping is included, ")
+        + "and for the semaglutide and tirzepatide programs baseline labs at a national laboratory are included too when the clinician orders them.")
 INDEX.append(FEES)
 FAQ.append(FEES)
 
 # The line under the Pricing heading is typed in tools/build_pages.py, which picks the side itself.
 PRICING_SUB = ("One price per program, shown before you start. No consultation fee, no physician fee, shipping included. Prescription required.",
+               "Every program's price is shown before you start. No consultation fee, no physician fee, shipping included. Prescription required." if SAME else
                "Every program's price is shown before you start. No consultation fee and no physician fee. Prescription required.")
 
 PAGES = [

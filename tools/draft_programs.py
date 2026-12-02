@@ -8,6 +8,14 @@ The launch steps are in docs/launch-sexual-health-hrt.md.
 
 LIVE = ["sexual-health", "womens-hrt", "b12", "l-carnitine", "hair-men", "hair-women"]
 
+# Dec 1 2026, Dourado's decision: assume the newer programs are treated the same way as the first six. So their pages
+# carry the same service lines as every other program page: shipping included, refund in full if not prescribed, licensed
+# compounding pharmacy, cancel any time. It is an assumption, not yet in writing from OpenLoop: check each line against
+# the signed agreement before any push, see docs/launch-wording-dec1.md. Set to False to hold those lines back again.
+# What is in writing as different stays different: Sexual Health is 21 and over and priced per pack, Women's HRT labs
+# are paid by the patient. The safety information is not a service term and still waits for OpenLoop's clinical team.
+SAME_TERMS = True
+
 # Template lines that state facts not yet confirmed for these categories, swapped on the program page and the Start page.
 # vc-reviewer Nov 18 2026: the pharmacy fill, shipping and the refund if not prescribed are unconfirmed for these categories.
 # Remove a swap once OpenLoop confirms the template's own line in writing.
@@ -359,3 +367,7 @@ DRAFTS += NEW_DRAFTS
 
 for _d in DRAFTS:
     _d.setdefault("swaps", SWAPS)
+    if SAME_TERMS:
+        _d["swaps"] = []
+        _lead = "Draft placeholder, to be confirmed in writing by OpenLoop: "
+        _d["faq"] = [(q, a[len(_lead)].upper() + a[len(_lead) + 1:] if a.startswith(_lead) else a) for q, a in _d["faq"]]
