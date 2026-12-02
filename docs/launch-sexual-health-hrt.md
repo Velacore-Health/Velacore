@@ -89,3 +89,7 @@ Extra launch-day steps for these four, on top of the list above:
 - Hair's jade stripe lives in the draft style in `tools/build_drafts.py`; on launch day move `body.prog-hair-men,body.prog-hair-women{--cap:var(--cap-jade)}` and the jade chip dot rule beside it into `public/styles.css`, and give the hair menu and pricing cards jade dots the way Microdosing has them.
 - Add the B12, L-Carnitine and hair prices to `.claude/skills/vc-site-audit/audit-config.json` so the audit checks them, and teach the audit that hair prices read From.
 - The hair price lines read From $65, through the `from` flag on the hair plans and `from_` in `tools/build_programs.py`. If OpenLoop says the $35 biotin supplement can be bought on its own, the lowest price changes.
+
+## Site wide wording on launch day, added Dec 1 2026
+
+When the newer programs launch, the lines where the site describes itself change in the same batch: the home title, description and headline, the About sentence and the pricing title. The reviewed wording, the standing rule for goal words in a title, and the list of other lines that block the launch are in docs/launch-wording-dec1.md. Nothing there is switched on until the agreement is signed and Dourado says yes.
