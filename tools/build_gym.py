@@ -33,10 +33,10 @@ MORE = ["nad", "glutathione", "sermorelin"] + [d["slug"] for d in bp.LIVE_DRAFTS
 
 PAGE = {
     "slug": "gym",
-    "title": "Before You Start a GLP-1 Program",
+    "title": "Before You Start a Program",
     "meta": "How Velacore works, what each program costs every 4 weeks, and how to start online. An independent licensed clinician decides. Prescription required.",
     "h1": "What to know before you start",
-    "lede": "You scanned the code at the gym. Here is how Velacore works, what each program costs, and how to begin. "
+    "lede": "You found us at the gym. Here is how Velacore works, what each program costs, and how to begin. "
             "An independent licensed clinician decides whether a program is appropriate for you. Prescription required.",
     "sections": [
         ("How it works", [
