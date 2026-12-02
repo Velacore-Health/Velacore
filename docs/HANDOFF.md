@@ -47,7 +47,7 @@ Bryan is non-technical: explain steps plainly and don't assume knowledge.
 
 ## Status as of Nov 13, 2026 (newest; read first)
 
-Dec 2 2026, 12:30 AM, Women's HRT home card cut closer, LOCAL ONLY, not pushed. After the first zoom went live Dourado said it needs more without making it too tight. Only the square home card cut changed: a group photo now gets GROUP_SIDE, 70 px, of backdrop at each side in place of 204, in tools/make_draft_images.py. The products span about 81 percent of the card picture, up from 71.
+Dec 2 2026, 12:30 AM, Women's HRT home card cut closer, PUSHED on Dourado's word, "Yes, push it", live at commit 9457d31, both card pictures checked byte for byte. After the first zoom went live Dourado said it needs more without making it too tight. Only the square home card cut changed: a group photo now gets GROUP_SIDE, 70 px, of backdrop at each side in place of 204, in tools/make_draft_images.py. The products span about 81 percent of the card picture, up from 71.
 
 Dec 2 2026, just after midnight, Women's HRT picture zoomed in, PUSHED on Dourado's word, "Yes, push it", live at commit 1340239, six live pictures checked byte for byte. Dourado: the group looked too small on its card beside the other programs, zoom in and make it more of a hero. tools/make_draft_images.py group_photo now cuts the group photo so the products take GROUP_FILL, 0.92, of the picture's width, centred on the group. On the home card the products now span about 71 percent of the picture, the same as the Sexual Health pair. The page top, the Start page and the phone cuts were rebuilt from it and looked at.
 
