@@ -47,6 +47,11 @@ Bryan is non-technical: explain steps plainly and don't assume knowledge.
 
 ## Status as of Nov 13, 2026 (newest; read first)
 
+Dec 2 2026, 12:45 AM, TO DO LIST, Dourado's word: "lets just keep this on the to do list". Nothing built for it yet.
+1. Sexual Health single-dose vial. Dourado found another Agile partner's page on Agile's own web address that pictures it as a small plastic twist-off vial of liquid, not a glass injection vial. Google's AI summary says it is taken under the tongue; that is unconfirmed. Not in writing from OpenLoop to us. To do: ask Jordan to confirm what the patient receives and how it is taken, the one line question is in the Dec 2 chat; make one Gemini group photo of the three forms, pouch, daily jar and twist-off vial, to replace the stitched pair; after Jordan confirms, change the card line that says Vials so it cannot read as an injection. Never copy that page's outcome lines or its product names.
+2. Vitality goal tile: the indigo violet hover picture, prompt in the Dec 1 chat, once Gemini's image limit resets.
+3. Back up the tile source pictures to the business Drive, then vc-reviewer on the tiles.
+
 Dec 2 2026, 12:30 AM, Women's HRT home card cut closer, PUSHED on Dourado's word, "Yes, push it", live at commit 9457d31, both card pictures checked byte for byte. After the first zoom went live Dourado said it needs more without making it too tight. Only the square home card cut changed: a group photo now gets GROUP_SIDE, 70 px, of backdrop at each side in place of 204, in tools/make_draft_images.py. The products span about 81 percent of the card picture, up from 71.
 
 Dec 2 2026, just after midnight, Women's HRT picture zoomed in, PUSHED on Dourado's word, "Yes, push it", live at commit 1340239, six live pictures checked byte for byte. Dourado: the group looked too small on its card beside the other programs, zoom in and make it more of a hero. tools/make_draft_images.py group_photo now cuts the group photo so the products take GROUP_FILL, 0.92, of the picture's width, centred on the group. On the home card the products now span about 71 percent of the picture, the same as the Sexual Health pair. The page top, the Start page and the phone cuts were rebuilt from it and looked at.
