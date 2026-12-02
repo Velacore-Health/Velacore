@@ -1,30 +1,34 @@
-# Reply to Kevin Neely, Dec 2 2026, final draft, not sent
+# Reply to Kevin Neely, Dec 2 2026, simple version, not sent
 
-Attach these three files from _private/crunch/ads:
-1. velacore-gym-rx-yep-ad-crunchdeal.png, 1080 by 600, for the Deals listing in the app
-2. velacore-gym-rx-yep-ad-app.png, 1920 by 768, for the app strip if the app uses one
-3. velacore-gym-rx-yep-ad.png, 1920 by 1080, for the TVs only
+Attach these two files from _private/crunch/send-to-kevin:
+1. 1 - TV screens - 1920x1080.png
+2. 2 - App listing - 1080x600.png
 
-Subject: Re: Velacore ad, thank you and a few quick updates
+Subject: Velacore ad, two new pictures and three small fixes
 
 Hi Kevin,
 
-Thank you for getting our ad onto the TVs and into the app so quickly, and for the suggestion about a member offer. We appreciate you thinking about what will work for your members.
+Thank you for getting our ad up so quickly, and for the idea about a member offer. We are keeping the ad to plain facts, so we will not add gifts or free items. Because every Velacore program is a prescription, a free item that comes with starting a visit can look like an incentive to get a prescription, and that could get the ad pulled.
 
-We looked at gifts and free accessories closely and decided to hold off. Because Velacore is a telehealth platform and every program is a prescription, a free item that comes with starting a visit can look like an incentive to get a prescription. That is something the clinicians, the pharmacy and the advertising rules we operate under are all strict about, and it could put the ad itself at risk of being pulled. We would rather keep the ad clean and make sure it lasts for the full run. If you have ideas for a member perk that does not depend on buying anything, such as a guide to the programs, we are glad to look at it together.
+I have attached two new pictures. Each one goes in exactly one place:
 
-A few updates on the listing:
+Picture 1, "TV screens", goes on the gym TVs only. It has a QR code, because people can scan it from across the room.
 
-1. The listing in the app shows the TV picture, which has a QR code and "Scan or visit". Members cannot scan a code on their own phones, and there is no link or button anywhere on the listing page, so a member has no way to reach us. Could you add a website link or button to www.velacorehealth.com/gym.html?
-2. We made a separate version for each place, at the sizes you gave us. Please use the 1080 by 600 file for the Deals listing and the 1920 by 768 file for the app strip. Both have no QR code. The 1920 by 1080 file is for the TVs only. These also carry a new headline, "Yep. You're looking at a prescription ad." Could you replace the TV picture with the new one too, so the TVs and the app match and only one version runs at a time?
-3. The campaign is listed as "Velacore GLP-1s". Could it read "Velacore Health"? We offer more than GLP-1s, and the name should match our brand.
-4. The red badge on the listing reads "As low as $145". Could you remove it, or change it to "Prescription required"? Some of our programs start lower than that, so the badge could mislead members.
-5. Please send us any change to the listing wording before it goes up, so we can check it against our rules.
-6. How large does the picture show on a phone? The fine print on it is small, so if it shows as a small card we will change the layout.
+Picture 2, "App listing", goes in the app, on the Velacore listing under Crunch Deals. It has no QR code, because members cannot scan a code on their own phone.
 
-If you can also share weekly views and taps once the new version is live, that will help us see what is working.
+Please replace what is running now with these two. Both have a new headline, "Yep. You're looking at a prescription ad.", so please run only these, not the older pictures.
 
-Thanks again, Kevin.
+Three small fixes on the app listing:
+
+1. Add a link or button to www.velacorehealth.com/gym.html. Right now there is no way to tap through to us.
+2. Change the name from "Velacore GLP-1s" to "Velacore Health".
+3. Remove the red "As low as $145" badge, or change it to "Prescription required".
+
+If you plan to change any other wording on the listing, please send it to me first so I can check it.
+
+If it is easy, I would also like the weekly views and taps once the new pictures are up.
+
+Thank you, Kevin.
 
 Bryan Dourado
 Velacore Health
