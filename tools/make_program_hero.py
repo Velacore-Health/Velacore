@@ -35,7 +35,7 @@ SOURCE.update({"sexual-health": "_pair-sexual-health.webp", "womens-hrt": "_pair
 # name: (width over height, share of the height the product takes, where its top sits, output width)
 CUTS = {"": (2.5, 0.70, 0.235, 1600), "-phone": (1.0, 0.70, 0.215, 800)}
 # Dec 1 2026: four products in a row are wider than the square phone stage, so that row is drawn smaller there.
-CUTS_FOR = {"womens-hrt": {"-phone": (1.0, 0.43, 0.30, 800)}}
+CUTS_FOR = {"womens-hrt": {"-phone": (1.0, 0.54, 0.27, 800)}}   # the group photo is closer to square than the old row
 
 
 def smooth_cols(a, k=41):

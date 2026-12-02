@@ -108,6 +108,45 @@ def pair_photo(name):
     return dst
 
 
+def group_photo(name):
+    """Dec 1 2026, Dourado: the row stitched from separate photos had shadows that did not agree and soft cut edges, so
+    Gemini photographed the forms together in one shot, _group-<name>.jpg, 2400 by 1792. This sets that photo on the
+    tall 1792 by 2400 canvas the other tools expect: the photo across the full width, its top row carried up as wall
+    and its bottom row carried down as table. It also saves the outline of the group for the page top, where the name
+    passes behind the products: a pixel belongs to the group when anything above it in its column differs from the
+    backdrop, which is exact along the tops, the only place the name reaches."""
+    import subprocess as sp
+    src = SRC / f"_group-{name}.jpg"
+    w, h = [int(v) for v in sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(src)],
+                                    capture_output=True, text=True).stdout.strip().split(",")]
+    gh = int(round(1792 * h / w / 2)) * 2
+    raw = sp.run(["ffmpeg", "-v", "error", "-i", str(src), "-vf", f"scale=1792:{gh}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                 capture_output=True, check=True).stdout
+    g = np.frombuffer(raw, np.uint8).reshape(gh, 1792, 3).astype(np.float32)
+    # the backdrop of each row, read at the two empty sides and run straight across between them
+    left = np.median(g[:, 8:48], axis=1); right = np.median(g[:, -48:-8], axis=1)
+    t = np.linspace(0, 1, 1792, dtype=np.float32)[None, :, None]
+    bg = left[:, None, :] * (1 - t) + right[:, None, :] * t
+    dev = np.abs(g / np.maximum(bg, 1) - 1).max(2)
+    hit = dev > 0.05
+    run = hit.copy()
+    for k in range(1, 6):                      # six rows in a line, so grain is not taken for a product
+        run[:-k] &= hit[k:]
+    run[:int(gh * 0.12)] = False               # nothing stands in the top of the wall
+    m = (np.cumsum(run, axis=0) > 0).astype(np.float32)
+    y0 = (2400 - gh) // 2 + 120
+    pic = np.empty((2400, 1792, 3), np.float32)
+    pic[:y0] = g[2:6].mean(0)[None]; pic[y0 + gh:] = g[-6:-2].mean(0)[None]; pic[y0:y0 + gh] = g
+    outline = np.zeros((2400, 1792), np.float32)
+    outline[y0:y0 + gh] = m
+    rows = np.where(run.any(1))[0]
+    outline[y0 + rows[-1] + 1:] = 0            # nothing below the lowest product pixel
+    dst = SRC / f"_pair-{name}.webp"
+    save(pic.astype(np.uint8), dst, 1792)
+    np.save(SRC / f"_pair-{name}-outline.npy", outline)
+    return dst
+
+
 def ff(src, vf, dst, q="92"):
     dst.parent.mkdir(parents=True, exist_ok=True)
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", vf, "-c:v", "libwebp", "-quality", q, str(dst)],
@@ -125,7 +164,9 @@ def main():
             print(f"MISSING {src.relative_to(ROOT).as_posix()}")
             continue
         big = src
-        if name in PAIRS and all((SRC / f"{n}.jpg").exists() for n in PAIRS[name]):
+        if (SRC / f"_group-{name}.jpg").exists():
+            big = group_photo(name)
+        elif name in PAIRS and all((SRC / f"{n}.jpg").exists() for n in PAIRS[name]):
             big = pair_photo(name)
         ff(big, "scale=1200:-2:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / f"{name}.webp")
         ff(big, "scale=800:-2:flags=lanczos,unsharp=5:5:0.6:5:5:0", OUT / f"{name}-800.webp")
