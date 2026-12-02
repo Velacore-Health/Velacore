@@ -21,12 +21,15 @@ SWAPS = [
     # Start page
     ("Full refund if not prescribed. ", ""),
     (" Shipping included.</p>", "</p>"),
+    ('<p class="sp-price">Shipping included.</p>', ""),   # Dec 1 2026, vc-reviewer: the plan picker's own shipping line
     ("a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.", "a licensed pharmacy fills your order and ships it to you."),
 ]
 
 DRAFTS = [
     {
         "slug": "sexual-health", "name": "Sexual Health", "cat": "Sexual health", "image": "products/sexual-health.webp",
+        # vc-reviewer Nov 20 and Dec 1 2026: its plans are medication formats the clinician chooses, so its Start page shows no picker.
+        "no_pick": True, "start_what": "a prescription",
         "title": "Sexual Health Online Visit",
         "meta": "An online visit for sexual health: vials, dissolving tablets or daily tadalafil. A licensed clinician decides. 21 and over. Prescription required.",
         "lede": "Prescription sexual health medications, as single-dose vials, dissolving tablets or a daily tadalafil pack, prescribed only when a licensed clinician decides it is appropriate for you.",
@@ -69,17 +72,17 @@ DRAFTS = [
             "Price range: the Nov 2 summary says $99 to $156 per pack, the Nov 12 pages list dissolving tablets from $96.",
             "Whether the category is in the signed Agile order.",
             "What the single-dose vials are, taken by mouth or by injection. The page must state the form before launch.",
-            "Product image products/sexual-health.webp is not made yet.",
         ],
     },
     {
         "slug": "womens-hrt", "name": "Women's HRT", "cat": "Women's health", "image": "products/womens-hrt.webp",
+        "start_what": "a prescription",
         "title": "Menopause and Women's HRT Online Visit",
-        "meta": "Women's HRT by online visit, estradiol or non-hormonal. A licensed clinician decides. $79 a month, billed $237 every 12 weeks. Prescription required.",
+        "meta": "Women's HRT by online visit, estradiol or non-hormonal. A licensed clinician decides. $79 per 4 weeks, billed $237 every 12 weeks. Prescription required.",
         "lede": "Estradiol in several forms, or a non-hormonal option, prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Hormonal or non-hormonal", "Billed every 12 weeks"],
         "plans": [
-            {"id": "12week", "label": "Billed every 12 weeks", "price": "$79", "unit": "/mo", "note": "$237 charged every 12 weeks."},
+            {"id": "12week", "label": "Billed every 12 weeks", "price": "$79", "unit": "/4 wks", "note": "$237 charged every 12 weeks."},
         ],
         "what_h": "What the women's HRT program is",
         "what": [
@@ -95,7 +98,7 @@ DRAFTS = [
         "eligibility": "The clinician decides who is eligible from your intake and makes the final decision on every intake.",
         "faq": [
             ("Which medications are offered?", "Estradiol as a pill, patch or gel; estradiol vaginal cream, plus progesterone if needed; or a non-hormonal paroxetine pill or desvenlafaxine pill. Your clinician decides which, if any, is appropriate."),
-            ("How am I billed?", "$79 a month, charged as $237 every 12 weeks. Labs are not included."),
+            ("How am I billed?", "$79 per 4 weeks, charged as $237 every 12 weeks. Labs are not included."),
             ("Do I need labs?", "Your clinician orders labs when they are merited. Labs are not in the program price and are paid by the patient."),
             ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
             ("Can I cancel?", "Draft placeholder, to be confirmed in writing by OpenLoop: cancel any time for any reason by messaging patient support, and anything whose medication has not shipped is refunded."),
@@ -113,7 +116,6 @@ DRAFTS = [
             "Whether the category is in the signed Agile order.",
             "How the two non-hormonal pills, paroxetine and desvenlafaxine, may be named in a menopause program. The attorney and OpenLoop's clinical team must clear the wording, and the safety block must cover both.",
             "Menopause in the page title was cleared by vc-reviewer on Nov 18 2026, on condition the page never names a symptom or a result.",
-            "Product image products/womens-hrt.webp is not made yet.",
         ],
     },
 ]
@@ -166,7 +168,6 @@ NEW_DRAFTS = [
             "First prescription length. The agreement says 24 weeks, then a refill review at 24 weeks with 12-week refills; the Nov 2 proposal said 12-week prescriptions. The page follows the agreement.",
             "Clinician days. The agreement says every day, the live site says Monday to Friday from Jordan's Nov 24 answer. The page states hours only.",
             "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
-            "Product image products/b12.webp is not made yet.",
         ],
     },
     {
@@ -210,11 +211,12 @@ NEW_DRAFTS = [
             "First prescription length. The page follows the agreement, 24 weeks then 12-week refills, the same as B12 MIC. The live Glutathione page, which the agreement gives the same journey, still says 4 weeks; settle both together.",
             "Clinician days. The agreement says every day, the live site says Monday to Friday. The page states hours only.",
             "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
-            "Product image products/l-carnitine.webp is not made yet.",
         ],
     },
     {
         "slug": "hair-men", "name": "Men's Hair Loss", "cat": "Hair", "group": "Hair", "image": "products/hair-men.webp",
+        # vc-reviewer Dec 1 2026: the program name is a condition, not a medication; and the alt text says what the picture shows.
+        "start_what": "a prescription", "image_alt": "a dropper bottle, a foam spray bottle and a pill jar, each labeled Hair for Men",
         "title": "Hair Loss Online Visit for Men",
         "meta": "Hair loss online visit for men. Topical or oral options, no needle. A licensed clinician decides. From $65 every 4 weeks. Prescription required.",
         "lede": "An online visit about hair loss, with prescription options in topical forms or taken by mouth, prescribed only when a licensed clinician decides one is appropriate for you.",
@@ -267,11 +269,12 @@ NEW_DRAFTS = [
             "Whether the biotin supplement is sold on its own or only with a prescription option. If it is sold on its own, the lowest price is $35, not $65, and the price box must change. A supplement may also need its own wording on a prescription-only page.",
             "Whether the minoxidil 5% foam spray is a prescription item or an over-the-counter product filled through the program.",
             "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
-            "Product image products/hair-men.webp is not made yet.",
         ],
     },
     {
         "slug": "hair-women", "name": "Women's Hair Loss", "cat": "Hair", "group": "Hair", "image": "products/hair-women.webp",
+        # vc-reviewer Dec 1 2026: the program name is a condition, not a medication; and the alt text says what the picture shows.
+        "start_what": "a prescription", "image_alt": "a dropper bottle, a foam spray bottle and a pill jar, each labeled Hair for Women",
         "title": "Hair Loss Online Visit for Women",
         "meta": "Hair loss online visit for women. Topical or oral options, no needle. A licensed clinician decides. From $65 every 4 weeks. Prescription required.",
         "lede": "An online visit about hair loss, with prescription options in topical forms or taken by mouth, prescribed only when a licensed clinician decides one is appropriate for you.",
@@ -326,7 +329,6 @@ NEW_DRAFTS = [
             "Whether the biotin supplement is sold on its own or only with a prescription option. If it is sold on its own, the lowest price is $35, not $65, and the price box must change.",
             "Whether the minoxidil 5% foam spray is a prescription item or an over-the-counter product filled through the program.",
             "OpenLoop's approval of this page before use, per the agreement's rule on patient-facing materials.",
-            "Product image products/hair-women.webp is not made yet.",
         ],
     },
 ]

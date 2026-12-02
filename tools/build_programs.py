@@ -309,7 +309,7 @@ def price_line(p):
     first = p["plans"][0]
     m = re.match(r"^(\$\d+) charged every (\d+ weeks)", first["note"])
     if len(p["plans"]) == 1 and m:
-        return f'{first["price"]} a month, billed {m.group(1)} every {m.group(2)}'
+        return f'{first["price"]} per 4 weeks, billed {m.group(1)} every {m.group(2)}'
     assert all(x["unit"] == "/pack" for x in p["plans"]), p["slug"]
     return f'From ${min(int(x["price"].lstrip("$")) for x in p["plans"])} a pack'
 
@@ -622,7 +622,7 @@ def start_plans(p, suffix="", plan_id=None):
     Semaglutide oral, is left out because that form has its own Start page, and that form's page has no picker since
     it has one plan. A form sold at the program's own plans, such as the NAD+ nasal spray, gets the same picker; the
     pricing page already lists the 12-week plan on those form cards."""
-    if suffix and plan_id not in (None, p["plans"][0]["id"]):
+    if p.get("no_pick") or (suffix and plan_id not in (None, p["plans"][0]["id"])):
         return []
     tied = {plan for sfx, _, plan, _ in choices(p) if sfx and plan != p["plans"][0]["id"]}
     out = [pl for pl in p["plans"] if pl["id"] not in tied]
@@ -774,7 +774,7 @@ def hero_stage(p, tag="h1", pic=None):
     lead = " lead-plus" if p["name"].endswith("+") else ""
     width = HERO_W[slug] + (0.642 if lead else 0)
     return (f'<div class="phero{lead}" style="--w:{width:.2f};--n:{len(p["name"]) + (1 if lead else 0)}">'
-            + pic("", f'Illustration: {p["name"]}', ' fetchpriority="high"')
+            + pic("", f'Illustration: {p.get("image_alt", p["name"])}', ' fetchpriority="high"')
             + (f'<h1>{p["name"]}</h1>' if tag == "h1" else f'<p class="phero-name">{p["name"]}</p>')
             + pic("-front", "", ' aria-hidden="true"') + '</div>'
             + '<div class="container"><p class="img-note phero-note">Product images on this page are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p></div>')
@@ -1104,7 +1104,9 @@ def start_page(p, choice=None):
     else:
         price_block = f'<p class="sp-price">{fill(START["price"])}</p>'
         handoff = START["handoff"]
-    steps = "".join(f'<li><span class="sp-num" aria-hidden="true">{i}</span><p>{fill(s)}</p></li>' for i, s in enumerate(START["steps"], 1))
+    # A program that is not a single medication, such as hair, says "whether a prescription is appropriate".
+    what = p.get("start_what")
+    steps = "".join(f'<li><span class="sp-num" aria-hidden="true">{i}</span><p>{fill(s.replace("whether {Program} is", f"whether {what} is") if what else s)}</p></li>' for i, s in enumerate(START["steps"], 1))
     if link:
         button = f'<a class="btn btn-primary btn-block" href="{link}" data-intake="{key}" rel="noopener">{fill(START["button"])}</a>'
         pending = ""
