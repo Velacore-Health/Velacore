@@ -1656,3 +1656,6 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 
 /* The apostrophe in a page top name sits closer to its neighbours, Dec 1 2026; the tuck is APOS_TUCK in tools/build_programs.py */
 .phero .apos{margin:0 -.12em 0 -.14em}
+
+/* Dec 1 2026, Dourado: the note that product images are illustrations is smaller on every page. 12 px is the floor. */
+.img-note,.hub-note,.hub-under .hub-note{font-size:.75rem;line-height:1.45}
