@@ -1629,3 +1629,27 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
 .sp-card:has(input[name="plan"][value="12week"]:checked) .tiers-pick .tier-w{display:block}
 .sp-card:has(input[name="plan"][value="12week"]:checked) .tiers-pick .tier-m{display:none}
 @supports not selector(:has(*)){.tiers-pick .tier-w{display:block;margin-top:8px}}
+
+/* Home top, Dec 1 2026, Dourado: headline, goal tiles, then the picture. Two large tiles, four small under them. */
+.gtop{padding:clamp(22px,3.4vw,44px) 0 6px}
+.gtop h1{margin:0 0 clamp(16px,2vw,26px);font-size:clamp(2.2rem,5vw,3.9rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.gtop h1 span{color:var(--jade-deep,var(--jade))}
+.gtop .cats{grid-template-columns:repeat(4,1fr);max-width:none;margin:0 0 6px;gap:12px}
+.gtop .cat{min-height:96px;grid-template-columns:1fr 60px;font-size:1.05rem;box-shadow:0 1px 0 rgba(21,48,42,.06)}
+.gtop .cat small{display:none}
+.gtop .cat:nth-child(-n+2){grid-column:span 2;min-height:clamp(150px,15vw,200px);grid-template-columns:1fr clamp(84px,9vw,120px);padding:18px 26px;font-size:clamp(1.35rem,2.1vw,1.8rem);letter-spacing:-.01em;border-radius:22px}
+.gtop .cat:nth-child(-n+2) img{width:100%;height:clamp(120px,13vw,170px)}
+.gtop .cat:nth-child(-n+2) small{display:block;margin-top:8px;font-size:.95rem;font-weight:500;letter-spacing:0;opacity:.82}
+.gtop .cats-all{margin:10px 0 0;min-height:44px}
+.hub-plain{padding-top:6px}
+.hub-plain .hub-stage{margin-top:-11%}
+.gprog{padding-top:clamp(36px,5vw,64px)}
+.gprog .section-head{margin-bottom:28px}
+@media (max-width:700px){
+  .gtop .cats{grid-template-columns:1fr 1fr;gap:10px}
+  .gtop .cat{min-height:76px;grid-template-columns:1fr 44px;font-size:.95rem}
+  .gtop .cat:nth-child(-n+2){grid-column:span 2;min-height:112px;grid-template-columns:1fr 72px;padding:14px 16px 14px 18px;font-size:1.3rem}
+  .gtop .cat:nth-child(-n+2) img{height:96px}
+  .gtop .cat:nth-child(-n+2) small{font-size:.86rem;margin-top:5px}
+  .hub-plain .hub-stage{margin-top:-30%}
+}

@@ -29,8 +29,6 @@ DESC = ("Online visits for Tirzepatide, Semaglutide, Microdosing GLP-1, NAD+, Gl
 INDEX = [
     TITLE,
     DESC,
-    ('<h1 id="hubTitle">GLP-1 and peptide <span>programs online</span></h1>',
-     '<h1 id="hubTitle">Weight, hair and hormone <span>programs online</span></h1>'),
     # Shipping is not confirmed in writing for the newer programs, so the launch side does not state it.
     ('<span>No consultation fee.</span> <span>Shipping included.</span> <a',
      '<span>No consultation fee.</span> <span>Shipping included.</span> <a' if SAME else '<span>No consultation fee.</span> <a'),
