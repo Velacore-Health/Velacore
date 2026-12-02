@@ -642,6 +642,23 @@ def plan_row(pl):
     return f'{pl["price"]}{pl["unit"]}', pl["note"]
 
 
+def price_tiers(p, tag="h2"):
+    """Dec 1 2026, Dourado found the hair prices confusing: four prices in one sentence and nothing saying what moves
+    the price. This is the plain list: one row per price, the options at that price under it, read from the program's
+    "tiers". Programs with one price have no tiers and get nothing."""
+    if not p.get("tiers"):
+        return ""
+    rows = "".join(
+        f'<li><div class="tier-price"><b>{m}</b> <span>{PERIOD_NB}</span><small>12-week plan: {w} per 4&nbsp;weeks, {up} up front</small></div>'
+        f'<div class="tier-what">{f"<b>{label}</b>" if label else ""}<ul>{"".join(f"<li>{o}</li>" for o in opts)}</ul></div></li>'
+        for m, w, up, label, opts in p["tiers"])
+    count = {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(p["tiers"]), str(len(p["tiers"])))
+    return (f'<div class="tiers"><{tag}>What sets your price</{tag}>'
+            f'<p class="tiers-lede">One thing: the option your clinician prescribes. There are {count} prices, and each option below has one of them. You are charged only for the option you are prescribed.</p>'
+            f'<ul class="tier-list">{rows}</ul>'
+            + (f'<p class="tiers-note">{p["tiers_note"]}</p>' if p.get("tiers_note") else "") + '</div>')
+
+
 def plan_param(p, pl):
     """A plan the Start page can show as picked gets its id carried there in the link, so a plan chosen on the program
     page is the one selected on the Start page. The first plan is the default and needs nothing."""
@@ -788,6 +805,7 @@ def page(p):
       </div>
     </section>
 '''
+    tiers_section = f'    <section class="section blk prog-tiers" id="prices"><div class="container"><div class="blk-card blk-card-mint">{price_tiers(p)}</div></div></section>\n' if p.get("tiers") else ""
     forms = ""
     if p.get("forms"):
         tiles = "".join(
@@ -923,7 +941,7 @@ def page(p):
     </section>
 
 {TRUST}
-{forms}
+{tiers_section}{forms}
     <!-- Program cards, Nov 17 2026: what it is, who it is for, the four steps, each one card -->
     <section class="section blk prog-blocks">
       <div class="container prog-two">
@@ -1071,7 +1089,7 @@ def start_page(p, choice=None):
             + '</label>' for i, pl in enumerate(picks))
         other = (f'\n        <p class="sp-other">{START["other_forms"]} <a href="../programs/{p["slug"]}.html#forms">{START["other_forms_link"] if sum(1 for sfx, _, _, _ in choices(p) if sfx) > 1 else START["other_form_link"]}</a></p>'
                  if not suffix and any(sfx for sfx, _, _, _ in choices(p)) else "")
-        price_block = (f'<fieldset class="sp-plans"><legend>{START["plans_legend"]}</legend>{rows}</fieldset>{other}\n'
+        price_block = (f'{price_tiers(p)}<fieldset class="sp-plans"><legend>{START["plans_legend"]}</legend>{rows}</fieldset>{other}\n'
                        f'        <p class="sp-price">{START["plans_ship"]}</p>')
         handoff = START["handoff_pick"]
     else:

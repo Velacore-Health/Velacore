@@ -75,6 +75,18 @@ def main():
         src = SRC / SOURCE.get(s, f"{s}.jpg")
         img = load(src if src.exists() else SRC / f"{s}.jpg")
         _, _, mask, cx, top, base = analyse(img)
+        # Dec 1 2026, Dourado saw a ragged cap edge on the Women's HRT page where the name passes behind it: the finder's
+        # mask is coarse. A single product among the newer six takes the row by row outline the card cut-outs use.
+        if s in NEW_SLUGS and s not in SOURCE:
+            from make_card_cutouts import silhouette
+            mask = silhouette(img, cx, top, base)
+            first = int(np.argmax((mask > 0.5).any(1)))          # the outline starts a hair above the cap: drop that sliver of wall
+            mask[:first + 4] = 0
+        outline = SRC / f"_pair-{s}-outline.npy"
+        if s in SOURCE and outline.exists():              # a pair: the outline made with it by tools/make_draft_images.py
+            mask = np.load(outline)
+            rows = np.where((mask > 0.5).any(1))[0]; cols = np.where((mask > 0.5).any(0))[0]
+            top, base, cx = int(rows[0]), int(rows[-1]), int((cols[0] + cols[-1]) // 2)
         for suffix, (r, share, top_at, wd) in CUTS.items():
             pic, m = compose(img, mask.astype(np.float32), cx, top, base, r, share, top_at)
             save(pic, OUT / f"phero-{s}{suffix}-{wd}.webp", wd)

@@ -1597,3 +1597,24 @@ p,.hub-text span,.tcard-mech,.form-tiles p{text-wrap:pretty}
   .why-provider>.tcard{display:none}
 }
 @media (prefers-reduced-motion:reduce){.cat,.cat::before,.cat img{transition:none}.cat:hover{transform:none}}
+
+/* Price list for a program with more than one price, Dec 1 2026: one row per price, what is in it beside it */
+.tiers h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 8px}
+.tiers-lede{color:var(--ink-soft);margin:0 0 18px;max-width:46rem}
+.tier-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tier-list>li{display:grid;grid-template-columns:minmax(170px,230px) 1fr;gap:6px 22px;align-items:start;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm)}
+.tier-price b{font-family:var(--display);font-size:1.6rem;font-weight:600;color:var(--ink);line-height:1.1}
+.tier-price span{font-weight:600;color:var(--ink)}
+.tier-price small{display:block;margin-top:4px;font-size:.86rem;color:var(--ink-soft);line-height:1.35}
+.tier-what>b{display:block;font-weight:600;margin-bottom:4px}
+.tier-what ul{margin:0;padding-left:1.2em;color:var(--ink);line-height:1.5;list-style:disc}
+.tier-what li::marker{color:var(--jade)}
+.tier-what li+li{margin-top:2px}
+.tiers-note{margin:14px 0 0;font-size:.92rem;color:var(--ink-soft)}
+.sp-card .tiers{margin:18px 0 22px}
+.sp-card .tiers h2{font-size:1.15rem;margin-bottom:6px}
+.sp-card .tiers-lede{font-size:.95rem;margin-bottom:12px}
+.sp-card .tier-list>li{grid-template-columns:1fr;padding:12px 14px}
+.sp-card .tier-price b{font-size:1.3rem}
+.sp-card .tier-what{font-size:.93rem}
+@media (max-width:700px){.tier-list>li{grid-template-columns:1fr;padding:14px}}

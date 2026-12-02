@@ -220,9 +220,19 @@ NEW_DRAFTS = [
         "lede": "An online visit about hair loss, with prescription options in topical forms or taken by mouth, prescribed only when a licensed clinician decides one is appropriate for you.",
         "chips": ["Prescription only", "Topical or oral, no needle", "Ships every 4 weeks"],
         "plans": [
-            {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "From $65. Options are $65, $75, $85 or $120 every 4 weeks, depending on what your clinician prescribes. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "From $62. Options are $62, $72, $82 or $110 per 4 weeks, charged up front as $186, $216, $246 or $330 and shipped every 4 weeks."},
+            {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "Charged every 4 weeks at the price of the option your clinician prescribes. Cancel any time."},
+            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
         ],
+        # Dec 1 2026, Dourado: the price list, one row per price, so a patient sees at once what sets the price. Each row is
+        # (every 4 weeks, 12-week plan per 4 weeks, 12-week plan up front, label or "", the options at that price). Same
+        # facts as the first FAQ answer below; change both together.
+        "tiers": [
+            ("$65", "$62", "$186", "", ["Oral minoxidil 2.5 mg", "Oral dutasteride 0.5 mg"]),
+            ("$75", "$72", "$216", "", ["Minoxidil 5% foam spray"]),
+            ("$85", "$82", "$246", "", ["Topical finasteride 0.1%, minoxidil 7% and tretinoin 0.025%", "Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%", "Topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%", "Minoxidil 5% foam spray with oral finasteride 1 mg", "Oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg and nutrients 100 mg"]),
+            ("$120", "$110", "$330", "Liposomal formulas", ["Topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01% and tretinoin 0.005%", "Topical minoxidil 5%, finasteride 0.25% and biotin 1%", "Oral minoxidil 2.5 mg, finasteride 1 mg and biotin 2.5 mg"]),
+        ],
+        "tiers_note": "A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks.",
         "what_h": "What the men's hair loss program is",
         "what": [
             "The program is a clinician review for hair loss in men. If the clinician decides to prescribe, the options include minoxidil or dutasteride on their own, and combinations of minoxidil with finasteride or dutasteride, some with tretinoin, fluocinolone, biotin or added nutrients. They come in topical forms, including a foam spray, or are taken by mouth. There is no injection.",
@@ -267,9 +277,17 @@ NEW_DRAFTS = [
         "lede": "An online visit about hair loss, with prescription options in topical forms or taken by mouth, prescribed only when a licensed clinician decides one is appropriate for you.",
         "chips": ["Prescription only", "Topical or oral, no needle", "Ships every 4 weeks"],
         "plans": [
-            {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "From $65. Options are $65, $75, $85 or $120 every 4 weeks, depending on what your clinician prescribes. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "From $62. Options are $62, $72, $82 or $110 per 4 weeks, charged up front as $186, $216, $246 or $330 and shipped every 4 weeks."},
+            {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "Charged every 4 weeks at the price of the option your clinician prescribes. Cancel any time."},
+            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
         ],
+        # Dec 1 2026: the price list, see the men's program above. Same facts as the first FAQ answer below.
+        "tiers": [
+            ("$65", "$62", "$186", "", ["Oral minoxidil 2.5 mg", "Oral spironolactone 50 mg or 100 mg"]),
+            ("$75", "$72", "$216", "", ["Minoxidil 5% foam spray", "Oral minoxidil 1 mg, biotin 25 mg and nutrients 100 mg"]),
+            ("$85", "$82", "$246", "", ["Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%", "Topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%"]),
+            ("$120", "$110", "$330", "Liposomal formulas", ["Topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%", "Oral minoxidil 2.5 mg and biotin 2.5 mg"]),
+        ],
+        "tiers_note": "A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks.",
         "what_h": "What the women's hair loss program is",
         "what": [
             "The program is a clinician review for hair loss in women. If the clinician decides to prescribe, the options include minoxidil on its own or combined with tretinoin, fluocinolone, biotin or added nutrients, a topical combination with dutasteride, and spironolactone taken by mouth. They come in topical forms, including a foam spray, or are taken by mouth. There is no injection.",

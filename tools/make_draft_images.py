@@ -56,6 +56,16 @@ def pair_photo(name):
     pic, _ = compose([(p[1], p[2], p[3], p[5], p[6]) for p in parts], 2400, base_y, base_y - int(tallest * 0.56), wall, table, 176, 720)
     dst = SRC / f"_pair-{name}.webp"
     save(pic, dst, 1792)
+    # The exact outline of the two products on this canvas, for the page top, where the program name passes behind
+    # them: each product's row by row outline, moved to where compose() stood it.
+    outline = np.zeros((2400, 1792), np.float32)
+    for i, p in enumerate(parts):
+        m = silhouette(p[6], p[3], p[4], p[5])
+        first = int(np.argmax((m > 0.5).any(1))); m[:first + 4] = 0
+        dx, dy = 176 + 720 // 2 + i * 720 - p[3], base_y - p[5]
+        ys = slice(max(0, dy), min(2400, 2400 + dy)); xs = slice(max(0, dx), min(1792, 1792 + dx))
+        outline[ys, xs] = np.maximum(outline[ys, xs], m[ys.start - dy:ys.stop - dy, xs.start - dx:xs.stop - dx])
+    np.save(SRC / f"_pair-{name}-outline.npy", outline)
     return dst
 
 def ff(src, vf, dst, q="92"):
