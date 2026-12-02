@@ -39,34 +39,56 @@ BOXES = {
 # options taken by mouth. So the program photo and the home card for each show its dropper bottle and its pill jar side
 # by side, set on one shared backdrop by the same method as the needle-free picture. The small label cut and the
 # cut-out stay the dropper alone, since two products do not fit a 56 pixel square.
-PAIRS = {"hair-men": ["hair-men", "hair-men-oral"], "hair-women": ["hair-women", "hair-women-oral"]}
+PAIRS = {"hair-men": ["hair-men", "hair-men-foam", "hair-men-oral"], "hair-women": ["hair-women", "hair-women-foam", "hair-women-oral"]}
+# Later the same day he asked for the foam spray too, so each hair program shows three forms: dropper, foam, pill jar.
+PITCH, MARGIN = 640, 100          # distance between product centres and the empty backdrop at each side, in source pixels
 
 
 def pair_photo(name):
-    """The two forms on one 1792 by 2400 canvas, saved beside the studio shots as _pair-<name>.webp."""
+    """The forms of one program on one canvas, saved beside the studio shots as _pair-<name>.webp at 1792 by 2400. The
+    canvas is as wide as the row needs and keeps the 3 by 4 shape, so three products are drawn a little smaller than two."""
     parts = []
     for n in PAIRS[name]:
         photo = load(SRC / f"{n}.jpg")
         bg, ratio, mask, cx, top, base = analyse(photo)
-        parts.append((bg, ratio, mask.astype(np.float32), cx, top, base, photo))
+        # A white bottle on the pale table barely differs from its backdrop, so the finder's mask can miss part of its
+        # body and compose() then trims the foot to the wrong width. The row by row outline fills the body in.
+        mask = np.maximum(mask.astype(np.float32), (silhouette(photo, cx, top, base) > 0.5).astype(np.float32))
+        parts.append((bg, ratio, mask, cx, top, base, photo))
     wall = np.median(np.stack([p[0][120] for p in parts]), 0)
     table = np.median(np.stack([p[0][2300] for p in parts]), 0)
     tallest = max(p[5] - p[4] for p in parts)
-    base_y = (2400 + tallest) // 2 - 70   # high enough that the square home cut keeps both bases
-    pic, _ = compose([(p[1], p[2], p[3], p[5], p[6]) for p in parts], 2400, base_y, base_y - int(tallest * 0.56), wall, table, 176, 720)
+    cw = MARGIN * 2 + PITCH * len(parts); ch = int(round(cw * 2400 / 1792 / 2)) * 2
+    base_y = (ch + tallest) // 2 - 40     # high enough that the square home cut keeps every base
+    pic, _ = compose([(p[1], p[2], p[3], p[5], p[6]) for p in parts], ch, base_y, base_y - int(tallest * 0.56), wall, table, MARGIN, PITCH)
     dst = SRC / f"_pair-{name}.webp"
-    save(pic, dst, 1792)
-    # The exact outline of the two products on this canvas, for the page top, where the program name passes behind
-    # them: each product's row by row outline, moved to where compose() stood it.
-    outline = np.zeros((2400, 1792), np.float32)
+    # The exact outline of the products on this canvas, for the page top, where the program name passes behind them:
+    # each product's row by row outline, moved to where compose() stood it, then brought to the saved picture's size.
+    outline = np.zeros((ch, cw), np.float32)
     for i, p in enumerate(parts):
         m = silhouette(p[6], p[3], p[4], p[5])
         first = int(np.argmax((m > 0.5).any(1))); m[:first + 4] = 0
-        dx, dy = 176 + 720 // 2 + i * 720 - p[3], base_y - p[5]
-        ys = slice(max(0, dy), min(2400, 2400 + dy)); xs = slice(max(0, dx), min(1792, 1792 + dx))
+        if PAIRS[name][i].endswith("-foam"):
+            # The white bottle's foot is read late against the pale table, which left a step. Its body is a straight
+            # cylinder with a rounded foot, so the last 70 rows are drawn: the body's width, eased in by a 34 pixel corner.
+            body = m[p[5] - 400:p[5] - 200] > 0.5
+            bl = int(np.median(np.argmax(body, 1))); br = int(np.median(body.shape[1] - 1 - np.argmax(body[:, ::-1], 1)))
+            for y in range(p[5] - 70, p[5] + 1):
+                t = max(0, y - (p[5] - 34)) / 34.0
+                c = int(round(34 * (1 - (1 - min(1, t) ** 2) ** 0.5)))
+                m[y] = 0; m[y, bl + c:br - c + 1] = 1
+        dx, dy = MARGIN + PITCH // 2 + i * PITCH - p[3], base_y - p[5]
+        ys = slice(max(0, dy), min(ch, 2400 + dy)); xs = slice(max(0, dx), min(cw, 1792 + dx))
         outline[ys, xs] = np.maximum(outline[ys, xs], m[ys.start - dy:ys.stop - dy, xs.start - dx:xs.stop - dx])
-    np.save(SRC / f"_pair-{name}-outline.npy", outline)
+        # compose() rebuilds a product's edge from how it differs from its backdrop, which leaves a step at the foot of a
+        # white bottle. Inside the exact outline the product's own pixels go back as photographed.
+        a = m[ys.start - dy:ys.stop - dy, xs.start - dx:xs.stop - dx][:, :, None]
+        pic[ys, xs] = (pic[ys, xs] * (1 - a) + p[6][ys.start - dy:ys.stop - dy, xs.start - dx:xs.stop - dx] * a).astype(np.uint8)
+    save(pic, dst, 1792)
+    yi = np.minimum((np.arange(2400) * ch / 2400).astype(int), ch - 1); xi = np.minimum((np.arange(1792) * cw / 1792).astype(int), cw - 1)
+    np.save(SRC / f"_pair-{name}-outline.npy", outline[yi][:, xi])
     return dst
+
 
 def ff(src, vf, dst, q="92"):
     dst.parent.mkdir(parents=True, exist_ok=True)
