@@ -47,6 +47,7 @@ PAIRS.update({"sexual-health": ["sexual-health", "sexual-health-daily"],
 # Later the same day he asked for the foam spray too, so each hair program shows three forms: dropper, foam, pill jar.
 FITTED = {"sexual-health", "womens-hrt"}   # set by each product's own width, see pair_photo
 FIT_GAP, FIT_MARGIN = 70, 110
+GROUP_SIDE = 70                   # backdrop added at each side of a group photo for the square home card cut
 GROUP_FILL = 0.92                 # how much of the picture's width a group photo's products take, see group_photo
 PITCH, MARGIN = 640, 100          # distance between product centres and the empty backdrop at each side, in source pixels
 
@@ -188,8 +189,19 @@ def main():
             big = pair_photo(name)
         ff(big, "scale=1200:-2:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / f"{name}.webp")
         ff(big, "scale=800:-2:flags=lanczos,unsharp=5:5:0.6:5:5:0", OUT / f"{name}-800.webp")
+        # The square home card cut. A single product or a stitched row gets 204 px of backdrop added at each side.
+        # A group photo is a wide, low row, so that much side room left it small on its card: Dec 2 2026, Dourado asked
+        # for more without making it tight. It gets GROUP_SIDE at each side, and the square is set so the group's
+        # middle stands 57 percent of the way down.
+        side_pad, sq_top = 204, 0
+        if (SRC / f"_group-{name}.jpg").exists():
+            side_pad = GROUP_SIDE
+            rows = np.where(np.load(SRC / f"_pair-{name}-outline.npy").any(1))[0]
+            sq = 1792 + 2 * side_pad
+            sq_top = int(min(max(0, 95 + (rows[0] + rows[-1]) / 2 - 0.57 * sq), 2495 - sq))
+        sq = 1792 + 2 * side_pad
         for w in (800, 1200):
-            ff(big, "pad=2200:2495:204:95,fillborders=left=204:right=204:top=95:mode=smear,crop=2200:2200:0:0,"
+            ff(big, f"pad={sq}:2495:{side_pad}:95,fillborders=left={side_pad}:right={side_pad}:top=95:mode=smear,crop={sq}:{sq}:0:{sq_top},"
                     f"scale={w}:{w}:flags=lanczos,unsharp=5:5:0.5:5:5:0", OUT / "sq" / f"{name}-{w}.webp", "90")
         ff(src, f"crop={side}:{side}:{x}:{y},scale={SIZE}:{SIZE}:flags=lanczos,unsharp=3:3:0.7:3:3:0", OUT / "thumbs" / f"{name}.webp")
         ff(src, STUDIO_CROP, OUT / "thumbs" / f"{name}-full.webp", "90")
