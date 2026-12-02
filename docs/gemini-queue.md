@@ -467,3 +467,25 @@ Exactly one bottle, closed. No hair, no people, no comb, no other objects, no ha
 Same as O, with `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
 
 Reject if: any word on the label differs from its artwork, a second product appears, 503A appears anywhere, the product is smaller than about three quarters of the frame, or anything shows hair, a person or a before and after.
+
+## Two pill jar pictures for the hair programs, Dec 1 2026
+
+Dourado asked whether hair is only a dropper. It is not: both hair programs have topical options, a foam spray, and options taken by mouth. The dropper picture shows one form only, so each hair program gets a pill jar picture too, and the two are set side by side by the site tools, the way the Semaglutide page shows its two forms. One product per picture, as with every studio shot. New chat each time, Images on, aspect ratio 3:4. Save in `assets-in/products/studio/` as `hair-men-oral.jpg` and `hair-women-oral.jpg`. Check every label word against its artwork before keeping it.
+
+### Q. Hair for Men, pill jar, save as `hair-men-oral`
+
+Attach `assets-in/products/studio/semaglutide-oral.jpg` first, then `brand/label/label-hair-men.png`.
+
+```
+Edit the first attached photo. Keep everything exactly as it is: the frosted green pill jar with the tablets inside, its deep matte pine cap, the seamless warm white surface curving up into the soft mint to white background, the daylight from the upper left, the one soft shadow to the lower right, the camera height and the vertical 3 by 4 framing. The jar stays the same size and stands level.
+
+Change only the label. Replace it with the second attached label artwork, exactly as designed: the dark green top panel with the white Velacore Health logo, the thin green line, the words Hair for Men, the short green dash, FOR PRESCRIPTION USE ONLY, and Rx ONLY in its outlined pill. Do not add, remove or change any word. The label wraps the front of the jar, sharp and fully readable.
+
+Exactly one jar, closed. No hair, no people, no comb, no loose tablets, no other objects, no hands, no syringe, no needle, no sparkles, and no other text anywhere.
+```
+
+### R. Hair for Women, pill jar, save as `hair-women-oral`
+
+Same as Q, with `brand/label/label-hair-women.png` second, and the words Hair for Women in place of Hair for Men in the prompt.
+
+Reject if: any word on the label differs from its artwork, the words PRESCRIPTION COMPOUNDED or 503A appear, a second product appears, the jar tilts, or anything shows hair, a person or a before and after.
