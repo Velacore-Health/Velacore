@@ -98,3 +98,12 @@ Dourado picked the peptide headline and rejected prescription, No 3-month plan a
 - Rules: Available online to adults 18 and over where Velacore Health services are offered. GLP-1 programs are for adults 18 to 74 to start. Prescription required. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations. No discount or member code applies. Prices are every 4 weeks, with no plan or prepay required, and are subject to change. Subject to clinician review and applicable terms. Listed prices current as of December 2026.
 
 The reviewer says keep the GLP-1 age sentence because Tirzepatide is a GLP-1. Worth asking Crunch whether the days-left countdown can be hidden. Still owed: OpenLoop in writing on no plan and no prepay; the gym gate.
+
+## Programs starting at $65, vc-reviewer rulings, Dec 3 2026
+
+Dourado asked twice for Programs starting at $65.
+
+- No true wording covers the whole catalog. Hair is the only program at $65. B12 MIC and L-Carnitine are $145. Sexual Health is priced per pack, $96 to $156. Women's HRT is billed $237 every 12 weeks. The biotin line at $35 is lower than $65. "$65mo" also breaks the every 4 weeks rule. L-Carnitine's price is in audit-config.json but has no source in the proposal notes yet.
+- The badge Hair From $65 on the peptide listing G is BLOCKED: it reads as where the peptide offer starts, and hair is not a peptide. G keeps Ships To Your Door.
+- The badge Hair From $65 passes on a picture that already shows the labeled hair price and Every 4 weeks. No prepay., such as F. F's headline Start online. Cancel any time. was rejected by Dourado, so F needs a new headline that is not peptide, prescription, No 3-month plan or cancel.
+- Description line: Hair programs from $65 and GLP-1 programs from $179, every 4 weeks. No prepay. PASSES; the shorter form without billing terms is blocked.
