@@ -196,7 +196,8 @@ VERSIONS += [
     # the right inside rows 92 to 472, clear of the bookmark.
     # Dec 3 2026, Dourado: compete with the GLP-1 listing above ours in the Crunch Deals list. vc-ads option 1,
     # docs/crunch-listing-vs-thrive-dec3.md: lead with the one true edge, no 3-month plan to sign, on the two GLP-1 vials.
-    ("noplan-dealcard", "No 3-month plan.<br>Cancel any time.", NOPLAN_GRID + VISIT, "poster clean app vials duo big deal card noplan"),
+    # vc-reviewer Dec 3: "No 3-month plan." alone is false, a 12-week plan is sold; "needed" makes it true.
+    ("noplan-dealcard", "No 3-month<br>plan needed.<br>Cancel any time.", NOPLAN_GRID + VISIT, "poster clean app vials duo big deal card noplan"),
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
@@ -413,7 +414,9 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean.app.big.deal .fine{left:250px;right:auto;bottom:16px;width:600px;height:auto;font-size:14px;line-height:1.25}
 /* Card layout for the Crunch Deals list, Dec 3 2026, see the note at the dealcard versions. */
 .deal.card .visit{font-size:30px;margin-top:14px}
-.poster.clean.app.big.deal.card.noplan h1{font-size:46px;letter-spacing:-1.5px}
+.poster.clean.app.big.deal.card.noplan h1{font-size:46px;letter-spacing:-1.5px;line-height:1.02;margin-top:8px}
+.poster.clean.app.big.deal.card.noplan .sub{margin-top:10px}.deal.card.noplan .visit{margin-top:8px}
+.poster.clean.app.big.deal.card.noplan .fine{bottom:96px}
 .deal.card.noplan .pgrid{gap:36px}.deal.card.noplan .pgrid b{font-size:52px}.deal.card.noplan .pgrid i,.deal.card.noplan .pnote{font-size:22px}
 .deal.card.noplan .pgrid b small{font-size:22px}
 .poster.clean.app.deal.card .copy{left:486px;top:94px;width:570px}

@@ -64,3 +64,17 @@ Left out on purpose: "discreet", not a usable fact, Dec 1. "Price never changes"
 vc-ads
 
 FOR DOURADO, Velacore Health
+
+## Option 1 after vc-reviewer, Dec 3 2026
+
+vc-reviewer blocked option 1 as first written and gave these exact fixes. "No 3-month plan" alone is false because a 12-week plan is sold, so every use gains the word needed. The word prescription sits only in the Rules, which is the shortest form the reviewer accepts.
+
+- Picture headline: No 3-month plan needed. Cancel any time.
+- Picture prices: Semaglutide from $209, Tirzepatide $249. Both every 4 weeks. No prepay.
+- Badge: No 3-Month Plan Needed
+- Title: Velacore Health: Start online, cancel any time
+- Description, 243 characters: Start online with a short form. An independent licensed clinician reviews it. Semaglutide from $209, Tirzepatide $249 and Microdosing GLP-1 $179, each every 4 weeks. No 3-month plan needed and no prepay. Cancel any time. Ships to your door.
+- Link words: CLICK HERE TO START, to https://www.velacorehealth.com/gym
+- Rules: Available online to adults 18 and over where Velacore Health services are offered. GLP-1 programs are for adults 18 to 74 to start. Prescription required. An independent licensed clinician decides. Compounded medications are not FDA approved. No discount or member code applies. Prices are every 4 weeks, with no plan or prepay required, and are subject to change. Subject to clinician review and applicable terms. Listed prices current as of December 2026.
+
+Still owed: OpenLoop's written word that the price applies with no plan and no prepay. The gym gate is unmet.
