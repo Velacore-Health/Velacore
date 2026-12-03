@@ -181,17 +181,14 @@ VERSIONS += [
     # Crunch Deals listing picture, 1080 by 600 PNG, the size in Matt Wood's Nov 30 2026 email from the gym's marketing
     # team. Same words as the app strip, laid out for the narrower picture.
     ("peptide-yep-ad-crunchdeal", "Yep. You're looking at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal"),
-    # Dec 2 2026, headline B chosen by Dourado: same layouts, "prescription ad" in place of "peptide ad".
-    ("rx-yep-ad", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
-    ("rx-yep-ad-app", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO + VISIT, "poster clean app vials trio big peptide"),
-    ("rx-yep-ad-crunchdeal", "Yep. You're looking at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO + VISIT, "poster clean app vials trio big peptide deal"),
+    # Dec 3 2026, Dourado: the word prescription is out of every gym ad headline, title and badge. The rx-yep versions
+    # built Dec 2 are removed; the small legal line is a separate matter, decided by COMPLIANCE.md and vc-reviewer.
     # Dec 3 2026, Dourado sent the live Crunch Deals list. The app cuts the 1080 by 600 picture to a centred 2.52 to 1
     # strip, rows 87 to 514, and lays three things over it: the days-left chip, x 52 to 358, y 139 to 226; the red offer
     # badge, x 52 to about 470, y 376 to 463; the bookmark, x 909 to 1027, y 139 to 240. Measured from his screenshot.
     # So the card layout puts the vials on the left, under the chips, as the other advertisers do, and every word on
-    # the right inside rows 92 to 472, clear of the bookmark. Both headlines are built; Dourado picks.
+    # the right inside rows 92 to 472, clear of the bookmark.
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
-    ("rx-yep-ad-dealcard", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
