@@ -1,6 +1,6 @@
 # Reply to Kevin Neely, Dec 2 2026, pause version, not sent
 
-No attachments. The two pictures in _private/crunch/send-to-kevin wait until the intake links are live, then go to Kevin the same day.
+Attach only the two example screenshots in _private/crunch/kevin-email-examples, the NOBULL and Smoothie King listings, added Dec 3 2026 at Dourado's word to show Kevin a link is possible. The two ad pictures in _private/crunch/send-to-kevin are not attached; they wait until the intake links are live, then go to Kevin the same day.
 
 Subject: Please pause the Velacore listing for a few days
 
@@ -14,9 +14,11 @@ Members can see the listing today, but the sign-up step behind it is not open ye
 
 As soon as sign-up is open, I will email you the same day with two new pictures, one for the gym TVs and one for the app listing. Here is how we would like the listing to look when it comes back:
 
-1. A link or button on the listing that goes to https://www.velacorehealth.com/gym
+1. A link at the bottom of the description that goes to https://www.velacorehealth.com/gym
 2. The name "Velacore Health" instead of "Velacore GLP-1s"
 3. The red "As low as $145" badge removed
+
+I attached two screenshots from the Crunch app, the NOBULL and Smoothie King listings, to show what I mean by the link. Each one has an orange link at the bottom of its description. That is all we need on ours.
 
 If you plan to change any wording on the listing before then, please send it to me first so I can check it.
 
