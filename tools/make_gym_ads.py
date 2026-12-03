@@ -185,6 +185,13 @@ VERSIONS += [
     ("rx-yep-ad", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
     ("rx-yep-ad-app", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO + VISIT, "poster clean app vials trio big peptide"),
     ("rx-yep-ad-crunchdeal", "Yep. You're looking at a prescription ad.", PEPTIDE_GRID + PEPTIDE_ALSO + VISIT, "poster clean app vials trio big peptide deal"),
+    # Dec 3 2026, Dourado sent the live Crunch Deals list. The app cuts the 1080 by 600 picture to a centred 2.52 to 1
+    # strip, rows 87 to 514, and lays three things over it: the days-left chip, x 52 to 358, y 139 to 226; the red offer
+    # badge, x 52 to about 470, y 376 to 463; the bookmark, x 909 to 1027, y 139 to 240. Measured from his screenshot.
+    # So the card layout puts the vials on the left, under the chips, as the other advertisers do, and every word on
+    # the right inside rows 92 to 472, clear of the bookmark. Both headlines are built; Dourado picks.
+    ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
+    ("rx-yep-ad-dealcard", "Yep. You're looking<br>at a prescription ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
@@ -398,6 +405,13 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .deal .pgrid{gap:28px}.deal .pgrid b{font-size:42px;letter-spacing:-1px}.deal .pgrid i,.deal .pnote,.deal .pgrid b small{font-size:20px}
 .peptide.deal .also{font-size:20px;margin-top:14px}
 .poster.clean.app.big.deal .fine{left:250px;right:auto;bottom:16px;width:600px;height:auto;font-size:14px;line-height:1.25}
+/* Card layout for the Crunch Deals list, Dec 3 2026, see the note at the dealcard versions. */
+.poster.clean.app.deal.card .copy{left:486px;top:94px;width:570px}
+.poster.clean.app.big.deal.card h1{font-size:42px;letter-spacing:-1.5px;line-height:1.05;margin-top:12px;max-width:none;white-space:nowrap}
+.poster.clean.app.big.deal.card .sub{margin-top:14px}
+.deal.card .pgrid b{font-size:40px}.deal.card .pnote{margin-top:4px}
+.peptide.deal.card .visit{font-size:30px;margin-top:10px}.peptide.deal.card .also{font-size:20px;margin-top:8px}
+.poster.clean.app.big.deal.card .fine{left:486px;right:auto;bottom:120px;width:560px;height:auto;font-size:16px;line-height:1.25}
 .poster.clean.app .copy{top:140px;left:150px;width:1000px}.poster.clean.app h1,.poster.clean.app .sub{max-width:800px}
 .poster.clean.app .lockup{position:static}.poster.clean.app .lockup img{height:44px}.poster.clean.app .lockup span{font-size:34px}
 .poster.clean.app h1{font-size:140px;margin-top:26px;letter-spacing:-5px}
@@ -567,6 +581,7 @@ def main():
     bg["tv peptide"] = compose_bg(OUT / "_bg-tv-peptide.png", 1920, 1080, 1000, 200, 30, src=PEPTIDE)  # trio placements
     bg["app peptide"] = compose_bg(OUT / "_bg-app-peptide.png", 1920, 768, 949, 283, -118, src=PEPTIDE)
     bg["deal peptide"] = compose_bg(OUT / "_bg-deal-peptide.png", 1080, 600, 580, 84, 30, src=PEPTIDE)
+    bg["deal peptide card"] = compose_bg(OUT / "_bg-deal-peptide-card.png", 1080, 600, 540, -465, 2, src=PEPTIDE)  # vials left
     base = PAGE.replace("{{FINEPX}}", str(FINEPX)).replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -583,7 +598,7 @@ def main():
                 fine = FINE_BIG
             html = base.replace("{{CTA}}", "Scan or visit" if "tv" in th or "pop" in th or "clean" in th else "Scan to see how it works")
             html = html.replace("{{FINE}}", fine).replace("{{HEAD}}", head).replace("{{SUB}}", sub).replace("{{THEME}}", th)
-            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("deal" if "deal" in th else "app" if "app" in th else "tv") + (" peptide" if "peptide" in th else " five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "") + (" flip" if "flip" in th else "")], "image/png"))
+            html = html.replace("{{MARK}}", data_uri(MARK, "image/svg+xml")).replace("{{PHOTO}}", data_uri(bg[("deal" if "deal" in th else "app" if "app" in th else "tv") + (" peptide" if "peptide" in th else " five" if "five" in th else " hero" if "hero" in th else " trio" if "trio" in th else " liquid" if "liquid" in th else " duo" if "duo" in th else "") + (" flip" if "flip" in th else "") + (" card" if "card" in th.split() else "")], "image/png"))
             pg.set_content(html, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             # Shrink the headline until the QR block clears the fine print band, so a longer line never overlaps it.
