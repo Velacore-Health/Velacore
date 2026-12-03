@@ -173,6 +173,15 @@ PEPTIDE_GRID = ('<span class="pgrid">'
 # Dourado Dec 1: say there are other options in the open space under the prices, and make the web address much bigger,
 # centred and lower. The three named here are the rest of /gym's list.
 # Dec 2 2026, Dourado: the app and listing pictures show the web address as plain text, "Visit", no QR code.
+# Dec 3 2026, Dourado: "Programs starting at $65". $65 is the hair programs' month to month From price, read from the
+# program data so it is never typed twice. The GLP-1 From price is the Microdosing GLP-1 program. Each number carries
+# its own label, so $65 cannot read as a GLP-1 price beside GLP-1 vials.
+import draft_programs  # noqa: E402
+HAIR_FROM = next(pl["price"] for d in draft_programs.NEW_DRAFTS if d["slug"] == "hair-men" for pl in d["plans"] if pl["id"] == "monthly")
+FROM_GRID = ('<span class="pgrid">'
+             f'<span><i>Hair programs</i><b><small>from </small>{HAIR_FROM}</b></span>'
+             f'<span><i>GLP-1 programs</i><b><small>from </small>${PRICES["microdosing"]}</b></span></span>'
+             '<span class="pnote">Every 4 weeks. Cancel any time.</span>')
 NOPLAN_GRID = ('<span class="pgrid">'
                f'<span><i>Semaglutide</i><b><small>from </small>${PRICES["semaglutide"]}</b></span>'
                f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span></span>'
@@ -201,6 +210,7 @@ VERSIONS += [
     # Dec 3 2026, Dourado: the competitor's picture is minimalist, ours was busy. Same reviewed words, far fewer of
     # them: the headline, one price, one short line. The address and the second price live in the listing text.
     ("noplan-mini-dealcard", "No 3-month<br>plan needed.", '<span class="bigprice">Semaglutide from <b>$' + str(PRICES["semaglutide"]) + '</b></span><span class="pnote">Every 4 weeks. Cancel any time.</span>', "poster clean app vials duo big deal card mini"),
+    ("noplan-from-dealcard", "No 3-month<br>plan needed.", FROM_GRID, "poster clean app vials duo big deal card mini"),
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
@@ -422,6 +432,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .bigprice{display:block;font-size:32px;font-weight:600;color:#15302A;white-space:nowrap}
 .bigprice b{font-family:'Plus Jakarta Sans',sans-serif;font-size:76px;font-weight:700;letter-spacing:-3px;color:#0A6B55;line-height:1;margin-left:6px}
 .deal.card.mini .pnote{font-size:26px;margin-top:0}
+.deal.card.mini .pgrid{gap:34px}.deal.card.mini .pgrid b{font-size:58px;color:#0A6B55;letter-spacing:-2px;line-height:1}.deal.card.mini .pgrid i{font-size:22px}.deal.card.mini .pgrid b small{font-size:22px;color:#15302A}
 .poster.clean.app.big.deal.card.mini .fine{bottom:100px;font-size:13px;width:570px;color:#6E7F79}
 .deal.card .visit{font-size:30px;margin-top:14px}
 .poster.clean.app.big.deal.card.noplan h1{font-size:46px;letter-spacing:-1.5px;line-height:1.02;margin-top:8px}
