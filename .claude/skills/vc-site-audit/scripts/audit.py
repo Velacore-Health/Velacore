@@ -109,7 +109,7 @@ def parse_cards(page):
         # Nov 20 2026: a program card's button reads Choose your plan, since the Start page opens with the plan picker.
         link = re.search(r'<a href="([^"]*)"[^>]*>\s*(Start[^<]*|Choose your plan)</a>', body)
         cards.append({
-            "name": html.unescape(re.sub(r"<[^>]+>", "", name.group(1))).strip() if name else "",
+            "name": html.unescape(re.sub(r"<[^>]+>", "", name.group(1))).replace("\u2019", "'").strip() if name else "",  # Dec 3 2026: pages now use curly apostrophes, names are matched with a straight one
             "price": re.sub(r"<[^>]+>", " ", price.group(1)).split() if price else [],
             "href": link.group(1) if link else "",
             "line": page.count("\n", 0, m.start()) + 1,

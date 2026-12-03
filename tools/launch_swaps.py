@@ -89,15 +89,25 @@ PAGES = [
 ABOUT_SIX = "Six programs: "
 
 
+def _curly(x):
+    return x.replace("'", "\u2019")
+
+
+def _find(x, s):
+    """The form of x that sits in s: straight, or curly after tools/typo_quotes.py has run."""
+    return x if x in s else (_curly(x) if _curly(x) in s else None)
+
+
 def swap(s, pairs, live, where):
-    """Put each pair on the side that matches live. Safe to run again and again."""
+    """Put each pair on the side that matches live. Safe to run again and again, with straight or curly apostrophes."""
     for six, twelve in pairs:
-        if live and twelve not in s:
-            assert six in s, (where, "line not found", six[:60])
-            s = s.replace(six, twelve)
-        elif not live and twelve in s:
-            s = s.replace(twelve, six)
-        assert (twelve if live else six) in s, (where, "line not found", six[:60])
+        tw, sx = _find(twelve, s), _find(six, s)
+        if live and tw is None:
+            assert sx is not None, (where, "line not found", six[:60])
+            s = s.replace(sx, twelve if sx == six else _curly(twelve))
+        elif not live and tw is not None:
+            s = s.replace(tw, six if tw == twelve else _curly(six))
+        assert _find(twelve if live else six, s) is not None, (where, "line not found", six[:60])
     return s
 
 

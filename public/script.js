@@ -120,7 +120,7 @@
   var fgrid = document.querySelector('.footer-grid');
   if (fgrid && window.matchMedia('(max-width:640px)').matches) {
     fgrid.classList.add('footer-acc');
-    fgrid.querySelectorAll('.footer-col h4').forEach(function (h) {
+    fgrid.querySelectorAll('.footer-col h3').forEach(function (h) {
       var col = h.parentNode; h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
       var flip = function () { var open = col.classList.toggle('is-open'); h.setAttribute('aria-expanded', open ? 'true' : 'false'); };
       h.addEventListener('click', flip);
