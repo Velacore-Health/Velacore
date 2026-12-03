@@ -214,6 +214,9 @@ VERSIONS += [
     # Dec 3 2026: Dourado does not like the no 3-month plan headline. The labeled prices are the hero; the headline is
     # the listing title's own words, which vc-reviewer passed.
     ("start-from-dealcard", "Start online.<br>Cancel any time.", FROM_GRID.replace("Every 4 weeks. Cancel any time.", "Every 4 weeks. No prepay."), "poster clean app vials duo big deal card mini"),
+    # Dec 3 2026, Dourado picked the peptide headline for the app listing and dislikes Cancel any time: minimal layout, the
+    # three peptide prices only (hair is not a peptide), no Also line, no address, no footnote, note line without Cancel.
+    ("peptide-mini-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID.replace("All every 4 weeks. Cancel any time.", "All every 4 weeks. No prepay."), "poster clean app vials trio big peptide deal card mini peptidemini"),
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
@@ -435,6 +438,8 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .bigprice{display:block;font-size:32px;font-weight:600;color:#15302A;white-space:nowrap}
 .bigprice b{font-family:'Plus Jakarta Sans',sans-serif;font-size:76px;font-weight:700;letter-spacing:-3px;color:#0A6B55;line-height:1;margin-left:6px}
 .deal.card.mini .pnote{font-size:26px;margin-top:0}
+.poster.clean.app.big.deal.card.mini.peptidemini h1{font-size:42px;letter-spacing:-1.5px;white-space:nowrap}
+.deal.card.mini.peptidemini .pgrid{gap:26px}.deal.card.mini.peptidemini .pgrid b{font-size:46px}.deal.card.mini.peptidemini .pgrid i{font-size:20px}
 .deal.card.mini .pgrid{gap:34px}.deal.card.mini .pgrid b{font-size:58px;color:#0A6B55;letter-spacing:-2px;line-height:1}.deal.card.mini .pgrid i{font-size:22px}.deal.card.mini .pgrid b small{font-size:22px;color:#15302A}
 /* vc-reviewer Dec 3 2026: no footnote is required on the listing picture, the Rules text carries the legal sentence,
    the age lines and Product images are illustrations. Hidden, not removed, so the fit script still measures. */
