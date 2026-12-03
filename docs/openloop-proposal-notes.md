@@ -162,6 +162,19 @@ Conflicts with what OpenLoop wrote earlier, raised in the reply:
 
 Blanks Dourado fills: the LLC's business address, the effective date, the notice address, and the approved contacts for Schedule amendments by email.
 
+## Hair program patient prices, Service Agreement draft pages 45 to 47, recorded Dec 3 2026
+
+Source: the same unsigned draft as above, "VelacoreHealth_AgileDH_ServiceAgreement.pdf" in Downloads, Schedule pages headed Pricing- Hairloss, parts 1 to 3. Read by Vale Dec 3 2026 on Dourado's word that the agreement is the source for all pricing and that none of the pricing was redlined. Only the column the patient pays is recorded; the fee column paid to Velacore is left out. The draft writes the 12-week price as an amount "/mo"; the site says per 4 weeks.
+
+- Page 45, liposomal options, 4 week subscription $120, 12 week subscription $110 per 4 weeks, paid as $330 for 12 weeks: topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01%, tretinoin 0.005%, male; topical minoxidil 5%, fluocinolone 0.01%, tretinoin 0.005%, female; topical minoxidil 5%, finasteride 0.25%, biotin 1%, male; oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg, male; oral minoxidil 2.5 mg, biotin 2.5 mg, female.
+- Page 46, 4 week subscription $85: topical finasteride 0.1%, minoxidil 7%, tretinoin 0.025%, male; topical minoxidil 5%, fluocinolone 0.01%, tretinoin 0.005%, female or male; topical dutasteride 0.1%, minoxidil 5%, tretinoin 0.025%, male or female; minoxidil 5% foam spray with oral finasteride 1 mg, male; oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg, nutrients 100 mg, male. The 12 week line for this group did not come through in the text read; not recorded.
+- Page 47, 4 week subscription $75, 12 week $72 per 4 weeks, paid as $216: minoxidil 5% foam spray, female or male; oral minoxidil 1 mg, biotin 25 mg, nutrients 100 mg, female. This settles the women's biotin question: the draft says 25 mg.
+- Page 47, 4 week subscription $65, 12 week $62 per 4 weeks, paid as $186: oral minoxidil 2.5 mg, female or male; oral dutasteride 0.5 mg, male; oral spironolactone 50 or 100 mg, female. This is the source of the site's From $65.
+- Page 47, biotin supplement 10,000 mcg, female or male, listed as its own option: 4 week subscription $35, 12 week $35 per 4 weeks, paid as $105. The draft prices it on its own line. Whether a patient can buy it without a prescription option is not stated. So the lowest prescription price is $65, and the lowest line on the page is $35.
+- Page 43: refill review every 24 weeks for hair loss.
+
+The agreement is not signed, so these are the draft's prices, the same standing as the first six programs' Schedule E prices.
+
 ## Written answers, Jordan Narlock email Nov 30 2026
 
 Jordan answered the three follow-ups from the Nov 24 reply, by email at 1:03 PM. He is leaving on paternity leave soon and wants to finish before a hand-off to another rep.

@@ -211,6 +211,9 @@ VERSIONS += [
     # them: the headline, one price, one short line. The address and the second price live in the listing text.
     ("noplan-mini-dealcard", "No 3-month<br>plan needed.", '<span class="bigprice">Semaglutide from <b>$' + str(PRICES["semaglutide"]) + '</b></span><span class="pnote">Every 4 weeks. Cancel any time.</span>', "poster clean app vials duo big deal card mini"),
     ("noplan-from-dealcard", "No 3-month<br>plan needed.", FROM_GRID, "poster clean app vials duo big deal card mini"),
+    # Dec 3 2026: Dourado does not like the no 3-month plan headline. The labeled prices are the hero; the headline is
+    # the listing title's own words, which vc-reviewer passed.
+    ("start-from-dealcard", "Start online.<br>Cancel any time.", FROM_GRID.replace("Every 4 weeks. Cancel any time.", "Every 4 weeks. No prepay."), "poster clean app vials duo big deal card mini"),
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
@@ -427,7 +430,7 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean.app.big.deal .fine{left:250px;right:auto;bottom:16px;width:600px;height:auto;font-size:14px;line-height:1.25}
 /* Card layout for the Crunch Deals list, Dec 3 2026, see the note at the dealcard versions. */
 /* The red badge can run to x 640 with long words, rows 376 to 463, so every line ends above row 372. */
-.poster.clean.app.big.deal.card.mini h1{font-size:56px;letter-spacing:-2px;line-height:1;margin-top:10px}
+.poster.clean.app.big.deal.card.mini h1{font-size:52px;letter-spacing:-2px;line-height:1;margin-top:10px}
 .poster.clean.app.big.deal.card.mini .sub{margin-top:10px}
 .bigprice{display:block;font-size:32px;font-weight:600;color:#15302A;white-space:nowrap}
 .bigprice b{font-family:'Plus Jakarta Sans',sans-serif;font-size:76px;font-weight:700;letter-spacing:-3px;color:#0A6B55;line-height:1;margin-left:6px}

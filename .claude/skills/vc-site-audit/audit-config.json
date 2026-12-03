@@ -80,5 +80,16 @@
     "l-carnitine": "l-carnitine",
     "women's hair loss": "hair-women",
     "men's hair loss": "hair-men"
+  },
+  "from_prices_record": {
+    "_note": "Record only, not read by audit.py. Lowest month to month prescription price, every 4 weeks, with its written source. Dec 3 2026.",
+    "men's hair loss": {
+      "from": 65,
+      "source": "Service Agreement draft Nov 25 2026, page 47; docs/openloop-proposal-notes.md"
+    },
+    "women's hair loss": {
+      "from": 65,
+      "source": "Service Agreement draft Nov 25 2026, page 47; docs/openloop-proposal-notes.md"
+    }
   }
 }
