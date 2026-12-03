@@ -433,7 +433,9 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .bigprice b{font-family:'Plus Jakarta Sans',sans-serif;font-size:76px;font-weight:700;letter-spacing:-3px;color:#0A6B55;line-height:1;margin-left:6px}
 .deal.card.mini .pnote{font-size:26px;margin-top:0}
 .deal.card.mini .pgrid{gap:34px}.deal.card.mini .pgrid b{font-size:58px;color:#0A6B55;letter-spacing:-2px;line-height:1}.deal.card.mini .pgrid i{font-size:22px}.deal.card.mini .pgrid b small{font-size:22px;color:#15302A}
-.poster.clean.app.big.deal.card.mini .fine{bottom:100px;font-size:13px;width:570px;color:#6E7F79}
+/* vc-reviewer Dec 3 2026: no footnote is required on the listing picture, the Rules text carries the legal sentence,
+   the age lines and Product images are illustrations. Hidden, not removed, so the fit script still measures. */
+.poster.clean.app.big.deal.card.mini .fine{bottom:100px;font-size:13px;width:570px;visibility:hidden}
 .deal.card .visit{font-size:30px;margin-top:14px}
 .poster.clean.app.big.deal.card.noplan h1{font-size:46px;letter-spacing:-1.5px;line-height:1.02;margin-top:8px}
 .poster.clean.app.big.deal.card.noplan .sub{margin-top:10px}.deal.card.noplan .visit{margin-top:8px}

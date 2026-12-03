@@ -75,6 +75,13 @@ vc-reviewer blocked option 1 as first written and gave these exact fixes. "No 3-
 - Title: Velacore Health: Start online, cancel any time
 - Description, 243 characters: Start online with a short form. An independent licensed clinician reviews it. Semaglutide from $209, Tirzepatide $249 and Microdosing GLP-1 $179, each every 4 weeks. No 3-month plan needed and no prepay. Cancel any time. Ships to your door.
 - Link words: CLICK HERE TO START, to https://www.velacorehealth.com/gym
-- Rules: Available online to adults 18 and over where Velacore Health services are offered. GLP-1 programs are for adults 18 to 74 to start. Prescription required. An independent licensed clinician decides. Compounded medications are not FDA approved. No discount or member code applies. Prices are every 4 weeks, with no plan or prepay required, and are subject to change. Subject to clinician review and applicable terms. Listed prices current as of December 2026.
+- Rules: Available online to adults 18 and over where Velacore Health services are offered. GLP-1 programs are for adults 18 to 74 to start. Prescription required. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations. No discount or member code applies. Prices are every 4 weeks, with no plan or prepay required, and are subject to change. Subject to clinician review and applicable terms. Listed prices current as of December 2026.
 
 Still owed: OpenLoop's written word that the price applies with no plan and no prepay. The gym gate is unmet.
+
+## Later rulings, Dec 3 2026
+
+- Dourado does not like the headline No 3-month plan needed. A new headline is not chosen yet.
+- vc-reviewer: the minimal picture D passes on copy. No footnote is required on the picture, so it is removed, and Product images are illustrations is added to the Rules above.
+- vc-reviewer: Hair programs from $65 is BLOCKED on any ad until the hair prices are recorded in docs/openloop-proposal-notes.md with the Service Agreement page they come from, added to audit-config.json, and the $35 biotin question is settled. A badge Programs from $65 is blocked for good in that form: it reads as a GLP-1 price on the vial, and it widens to programs not billed every 4 weeks. Once sourced, Hair programs from $65. GLP-1 programs from $179. is acceptable in the description.
+- GLP-1 programs from $179 passes, the Microdosing GLP-1 price, though beside Semaglutide and Tirzepatide vials it can read as their price.
