@@ -173,8 +173,14 @@ PEPTIDE_GRID = ('<span class="pgrid">'
 # Dourado Dec 1: say there are other options in the open space under the prices, and make the web address much bigger,
 # centred and lower. The three named here are the rest of /gym's list.
 # Dec 2 2026, Dourado: the app and listing pictures show the web address as plain text, "Visit", no QR code.
+NOPLAN_GRID = ('<span class="pgrid">'
+               f'<span><i>Semaglutide</i><b><small>from </small>${PRICES["semaglutide"]}</b></span>'
+               f'<span><i>Tirzepatide</i><b>${PRICES["tirzepatide"]}</b></span></span>'
+               '<span class="pnote">Both every 4 weeks. No prepay.</span>')
 VISIT = '<span class="visit">Visit <b>velacorehealth.com/gym</b></span>'
-PEPTIDE_ALSO = '<span class="also">Also: Semaglutide, Microdosing GLP-1 and NAD+ programs.</span>'
+# vc-reviewer Dec 3 2026: an ad that calls itself a peptide ad may name only peptides, and NAD+ is a coenzyme, so NAD+
+# is out of this line. NAD+ stays on /gym.
+PEPTIDE_ALSO = '<span class="also">Also: Semaglutide and Microdosing GLP-1 programs.</span>'
 VERSIONS += [
     ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
     ("peptide-yep-ad-app", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide"),
@@ -188,6 +194,9 @@ VERSIONS += [
     # badge, x 52 to about 470, y 376 to 463; the bookmark, x 909 to 1027, y 139 to 240. Measured from his screenshot.
     # So the card layout puts the vials on the left, under the chips, as the other advertisers do, and every word on
     # the right inside rows 92 to 472, clear of the bookmark.
+    # Dec 3 2026, Dourado: compete with the GLP-1 listing above ours in the Crunch Deals list. vc-ads option 1,
+    # docs/crunch-listing-vs-thrive-dec3.md: lead with the one true edge, no 3-month plan to sign, on the two GLP-1 vials.
+    ("noplan-dealcard", "No 3-month plan.<br>Cancel any time.", NOPLAN_GRID + VISIT, "poster clean app vials duo big deal card noplan"),
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
 ]
 VERSIONS += [
@@ -403,6 +412,10 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .peptide.deal .also{font-size:20px;margin-top:14px}
 .poster.clean.app.big.deal .fine{left:250px;right:auto;bottom:16px;width:600px;height:auto;font-size:14px;line-height:1.25}
 /* Card layout for the Crunch Deals list, Dec 3 2026, see the note at the dealcard versions. */
+.deal.card .visit{font-size:30px;margin-top:14px}
+.poster.clean.app.big.deal.card.noplan h1{font-size:46px;letter-spacing:-1.5px}
+.deal.card.noplan .pgrid{gap:36px}.deal.card.noplan .pgrid b{font-size:52px}.deal.card.noplan .pgrid i,.deal.card.noplan .pnote{font-size:22px}
+.deal.card.noplan .pgrid b small{font-size:22px}
 .poster.clean.app.deal.card .copy{left:486px;top:94px;width:570px}
 .poster.clean.app.big.deal.card h1{font-size:42px;letter-spacing:-1.5px;line-height:1.05;margin-top:12px;max-width:none;white-space:nowrap}
 .poster.clean.app.big.deal.card .sub{margin-top:14px}
@@ -578,6 +591,7 @@ def main():
     bg["tv peptide"] = compose_bg(OUT / "_bg-tv-peptide.png", 1920, 1080, 1000, 200, 30, src=PEPTIDE)  # trio placements
     bg["app peptide"] = compose_bg(OUT / "_bg-app-peptide.png", 1920, 768, 949, 283, -118, src=PEPTIDE)
     bg["deal peptide"] = compose_bg(OUT / "_bg-deal-peptide.png", 1080, 600, 580, 84, 30, src=PEPTIDE)
+    bg["deal duo card"] = compose_bg(OUT / "_bg-deal-duo-card.png", 1080, 600, 560, -411, 10, src=DUO)  # vials left
     bg["deal peptide card"] = compose_bg(OUT / "_bg-deal-peptide-card.png", 1080, 600, 540, -465, 2, src=PEPTIDE)  # vials left
     base = PAGE.replace("{{FINEPX}}", str(FINEPX)).replace("{{QRSVG}}", code).replace("{{URLTEXT}}", SHOWN_URL).replace("{{PRICE}}", PRICE).replace("{{DOLLARS}}", f"${WEIGHT_FROM}")
     with sync_playwright() as p:

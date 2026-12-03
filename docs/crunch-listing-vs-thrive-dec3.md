@@ -1,0 +1,66 @@
+# Crunch Deals listing against Thrive, Dec 3 2026
+
+Draft by vc-ads. Drafts only, nothing sent. Gym placements do not wait for LegitScript, Dourado Nov 30 2026, but they still need live intake links and a vc-reviewer PASS. Prices checked against .claude/skills/vc-site-audit/audit-config.json planned_prices: Tirzepatide 249, Semaglutide 209, Microdosing 179, NAD+ 229, Glutathione 145, Sermorelin 229. All every 4 weeks, month to month, no prepay. No discount, gift or member code in any option. The word prescription is out of every headline, title, badge and description. The one small legal line is vc-reviewer's call and is left out.
+
+## A. Honest competitive position
+
+1. Where Thrive beats us: a lower number, $99 against our lowest GLP-1 price of $179, plus a deal badge and a picture where the price is the biggest thing on it. We cannot match that number and must not pretend to.
+2. Where we beat them: their $99 is a first-month rate that needs a 3-month plan. Our price is the same every 4 weeks with no plan to sign, no prepay and cancel any time, and all of that is true of us today.
+3. The one angle to lead with: no plan to sign. Same price every 4 weeks, cancel any time. We never name Thrive; the contrast stands on our own facts.
+
+## B. Three listing options
+
+### Option 1, no plan to sign
+
+- Picture headline: "No 3-month plan." and "Cancel any time." Lines of 16 and 16 characters.
+- Big price line: "Semaglutide $209 every 4 weeks"
+- Red badge: "No 3-Month Plan" 15 characters
+- Title: "Velacore Health: Start online, cancel any time"
+- Description, 236 characters: "Start online with a short form. An independent licensed clinician reviews it. Semaglutide $209, Tirzepatide $249 and Microdosing GLP-1 $179, each every 4 weeks. No 3-month plan to sign and no prepay. Cancel any time. Ships to your door."
+- Link words: "CLICK HERE TO START"
+- Rules and restrictions: "Available online to adults 18 and over where Velacore Health services are offered. No discount or member code applies. Prices are every 4 weeks, with no plan to sign and no prepay, and are subject to change. Subject to clinician review and applicable terms. Listed prices current as of December 2026."
+
+### Option 2, a number in the badge
+
+- Picture headline: "GLP-1s, no plan." 16 characters, and "Cancel any time." 16 characters.
+- Big price line: "From $179 every 4 weeks"
+- Red badge: "GLP-1s from $179" 16 characters
+- Title: "Velacore Health: GLP-1 programs, no plan to sign"
+- Description, 263 characters: "GLP-1 programs from $179 every 4 weeks, Semaglutide $209 and Tirzepatide $249. Start online with a short form that an independent licensed clinician reviews. No 3-month plan needed, no prepay, cancel any time. Also Glutathione $145, Sermorelin $229 and NAD+ $229."
+- Link words: "CLICK HERE TO SEE PRICES"
+- Rules and restrictions: same text as Option 1.
+
+### Option 3, easy and to your door
+
+- Picture headline: "Start on your phone" 19 characters, and "Ships to your door." 19 characters.
+- Big price line: "Tirzepatide $249 every 4 weeks"
+- Red badge: "Ships To Your Door" 18 characters
+- Title: "Velacore Health: Easy to start, easy to cancel"
+- Description, 246 characters: "Start on your phone with a short form. An independent licensed clinician reviews it, and your medication ships to your door. Tirzepatide $249, Semaglutide $209 and Glutathione $145, each every 4 weeks. No prepay, no 3-month plan, cancel any time."
+- Link words: "CLICK HERE TO START"
+- Rules and restrictions: same text as Option 1.
+
+## C. Recommendation
+
+RECOMMENDED: Option 1. It is the only angle where we win on a true fact, a stranger reads it in two seconds as a full plain sentence, and it answers Thrive's 3-month plan without naming them; if Dourado insists on a number in the red badge, Option 2 is the fallback, since it keeps the same promise.
+
+## D. Lines needing a ruling or a written OK
+
+For vc-reviewer:
+1. "No 3-Month Plan" and "No 3-month plan needed" as a contrast with an unnamed competitor. True of us, but it invites a comparison.
+2. "GLP-1s from $179" in Option 2. True and payable without prepay, but the site has lower prices on other programs, the same mismatch as the earlier "As low as" flag, and the badge says GLP-1 beside a gym.
+3. "Ships to your door" in all options. Allowed by Dourado Dec 1, but the refund and terms pages and OpenLoop's shipping answer are still open in docs/launch-wording-dec1.md.
+4. Rules text "No discount or member code applies" and "Subject to clinician review". Honest, but a Crunch Deals reader may see it as odd under a deals heading.
+5. The small legal line, prescription required and the compounded-medication sentence, where it goes in the listing and how small. Not in my copy.
+6. The Option 1 and 3 picture: the vial picture must not imply Semaglutide plus a shown vial is the whole range.
+
+For OpenLoop in writing:
+1. That the same price applies with no plan to sign and no prepay, since the 12-week prepay price exists on our side.
+2. Shipping to the door for all listed programs.
+3. Whether a member discount or code is possible. Until then none.
+
+Left out on purpose: "discreet", not a usable fact, Dec 1. "Price never changes", prices are subject to change. A refund-if-not-prescribed line, which uses the banned word and is unconfirmed for some programs. Any mention of Thrive.
+
+vc-ads
+
+FOR DOURADO, Velacore Health
