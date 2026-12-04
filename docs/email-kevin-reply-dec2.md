@@ -16,7 +16,8 @@ As soon as sign-up is open, I will email you the same day with two new pictures,
 
 1. A link at the bottom of the description that goes to https://www.velacorehealth.com/gym
 2. The name "Velacore Health" instead of "Velacore GLP-1s"
-3. The red "As low as $145" badge removed
+3. The red badge on the picture changed to "Ships To Your Door"
+4. If the app allows it, the days-left chip on the picture hidden
 
 I attached two screenshots from the Crunch app, the NOBULL and Smoothie King listings, to show what I mean by the link. Each one has an orange link at the bottom of its description. That is all we need on ours.
 
