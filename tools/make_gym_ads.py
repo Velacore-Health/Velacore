@@ -220,6 +220,13 @@ VERSIONS += [
     # three peptide prices only (hair is not a peptide), no Also line, no address, no footnote, note line without Cancel.
     ("peptide-mini-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID.replace("All every 4 weeks. Cancel any time.", "All every 4 weeks. No prepay."), "poster clean app vials trio big peptide deal card mini peptidemini"),
     ("peptide-yep-ad-dealcard", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + VISIT + PEPTIDE_ALSO, "poster clean app vials trio big peptide deal card"),
+    # Dec 3 2026, Dourado, third time: "Programs starting at $65" is what he wants to say. His words as the headline, the
+    # price read from the hair program data, one note line. Built for him to see; vc-reviewer rules on it before it goes out.
+    ("from65-mini-dealcard", f"Programs<br>starting at <b>{HAIR_FROM}</b>", '<span class="pnote">Every 4 weeks. No prepay.</span>', "poster clean app vials duo big deal card mini"),
+    # Dec 3 2026, Dourado: variations that list the categories, not too busy. Names are the site's own: Hair, Sexual Health,
+    # Women's HRT, GLP-1, Peptides. Every 4 weeks stays, never a month. Prices below are read from the data.
+    ("from65-cats-a", f"Programs<br>starting at <b>{HAIR_FROM}</b>", '<span class="catline">Hair. Sexual Health. Women&#8217;s HRT.<br>GLP-1. Peptides.</span><span class="pnote" style="margin-top:12px">Every 4 weeks. Cancel any time.</span>', "poster clean app vials duo big deal card mini cats"),
+    ("from65-cats-b", f"Programs<br>starting at <b>{HAIR_FROM}</b>", '<span class="catlist"><span><b>' + HAIR_FROM + '</b>Hair</span><span><b>$' + str(PRICES["glutathione"]) + '</b>Peptides</span><span><b>$' + str(PRICES["microdosing"]) + '</b>GLP-1</span><span><b>Sexual Health, Women&#8217;s HRT</b></span></span><span class="pnote" style="margin-top:12px">Every 4 weeks. Cancel any time.</span>', "poster clean app vials duo big deal card mini cats"),
 ]
 VERSIONS += [
     ("duo-yep-glp1-ad-also","Yep. You're looking<br>at a GLP-1 ad.", '<span class="line2">Prices are right there. Scan it.</span>' + DUO_GRID + ALSO, "poster clean vials duo big"),
@@ -443,6 +450,10 @@ h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:80px;lin
 .poster.clean.app.big.deal.card.mini.peptidemini h1{font-size:42px;letter-spacing:-1.5px;white-space:nowrap}
 .deal.card.mini.peptidemini .pgrid{gap:26px}.deal.card.mini.peptidemini .pgrid b{font-size:46px}.deal.card.mini.peptidemini .pgrid i{font-size:20px}
 .deal.card.mini .pgrid{gap:34px}.deal.card.mini .pgrid b{font-size:58px;color:#0A6B55;letter-spacing:-2px;line-height:1}.deal.card.mini .pgrid i{font-size:22px}.deal.card.mini .pgrid b small{font-size:22px;color:#15302A}
+.catline{display:block;font-size:27px;font-weight:600;color:#15302A;line-height:1.25;margin-top:10px;white-space:nowrap}
+.cats .catline{margin-top:12px}
+.catlist{display:block;margin-top:12px}.catlist span{display:flex;gap:14px;align-items:baseline;white-space:nowrap;font-size:25px;font-weight:600;color:#15302A;line-height:1.3}
+.catlist b{font-family:'Plus Jakarta Sans',sans-serif;font-size:25px;font-weight:700;color:#0A6B55;min-width:64px}
 /* vc-reviewer Dec 3 2026: no footnote is required on the listing picture, the Rules text carries the legal sentence,
    the age lines and Product images are illustrations. Hidden, not removed, so the fit script still measures. */
 .poster.clean.app.big.deal.card.mini .fine{bottom:100px;font-size:13px;width:570px;visibility:hidden}
