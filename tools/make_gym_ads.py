@@ -192,6 +192,8 @@ VISIT = '<span class="visit">Visit <b>velacorehealth.com/gym</b></span>'
 PEPTIDE_ALSO = '<span class="also">Also: Semaglutide and Microdosing GLP-1 programs.</span>'
 VERSIONS += [
     ("peptide-yep-ad", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
+    # Dec 3 2026, Dourado: Cancel any time comes off the TV price note too. Same words as the passed mini listing note.
+    ("peptide-yep-ad-nocancel", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID.replace("All every 4 weeks. Cancel any time.", "All every 4 weeks. No prepay.") + PEPTIDE_ALSO, "poster clean vials trio big peptide"),
     ("peptide-yep-ad-app", "Yep. You're looking<br>at a peptide ad.", PEPTIDE_GRID + PEPTIDE_ALSO, "poster clean app vials trio big peptide"),
     # Crunch Deals listing picture, 1080 by 600 PNG, the size in Matt Wood's Nov 30 2026 email from the gym's marketing
     # team. Same words as the app strip, laid out for the narrower picture.
