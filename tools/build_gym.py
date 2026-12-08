@@ -88,10 +88,27 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick small{{display:block;font-size:.92rem;line-height:1.35;color:#fff;margin-top:6px}}
     .cx-pick img{{display:block;width:100%;flex:1;min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%;transition:transform .35s}}
     .cx-pick li:first-child img{{aspect-ratio:4/3}}
-    .cx-progs h2{{margin-top:56px;scroll-margin-top:90px}}.cx-progs h2:first-child{{margin-top:0}}
-    .cx-progs .tgrid{{margin-top:22px}}
-    .cx-progs .tgrid a.btn{{text-decoration:none}}
-    .cx-progs .note{{color:var(--ink-soft);font-size:.95rem;margin:26px 0 0}}
+    .cx-progs .tabs{{display:flex;gap:4px;overflow-x:auto;margin:18px -24px 0;padding:0 24px;border-bottom:1px solid var(--line-strong);scrollbar-width:none}}
+    .cx-progs .tabs::-webkit-scrollbar{{display:none}}
+    .cx-progs .tabs button{{flex:none;min-height:48px;padding:0 14px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;font:600 1.02rem var(--body);color:var(--ink-soft);cursor:pointer;white-space:nowrap}}
+    .cx-progs .tabs button[aria-selected="true"]{{color:var(--ink);border-bottom-color:{O}}}
+    .cx-progs .tabs button:focus-visible{{outline:3px solid {O};outline-offset:-3px}}
+    .cx-progs:not(.js) .tabs{{display:none}}
+    .cx-progs.js .cx-panel>h3{{display:none}}
+    .cx-panel>h3{{font-size:1.5rem;margin:34px 0 0}}
+    .cx-panel{{scroll-margin-top:90px}}
+    .cx-row{{display:grid;grid-template-columns:72px 1fr;gap:6px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line-strong)}}
+    .cx-row .pic{{grid-row:span 2;align-self:start;width:72px;height:96px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}}
+    .cx-row .pic img{{max-width:60px;max-height:84px;width:auto;height:auto;display:block}}
+    .cx-row h3{{font-size:1.3rem;line-height:1.15;margin:0}}
+    .cx-row .mech{{margin:3px 0 0;color:var(--ink-soft);font-size:.95rem;line-height:1.4}}
+    .cx-row .tcard-price{{display:block;font-size:1.35rem}}
+    .cx-row .tcard-price small{{display:inline;font-size:.9rem;margin-left:4px}}
+    .cx-row .plan{{margin:3px 0 0;color:var(--ink-soft);font-size:.88rem;line-height:1.4}}
+    .cx-row .go{{grid-column:1 / -1;display:flex;align-items:center;gap:8px 12px;margin-top:6px}}
+    .cx-row .go .btn{{flex:1 1 auto;justify-content:center;text-decoration:none;white-space:nowrap}}
+    .cx-row .go .more{{display:inline-flex;align-items:center;min-height:44px;flex:none;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}}
+    .cx-progs .note{{color:var(--ink-soft);font-size:.92rem;margin:22px 0 0}}
     .cx-savings p{{color:#E6E6E6;font-size:1.1rem;line-height:1.6;max-width:44rem;margin:0 0 24px}}
     .cx-steps ol{{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;counter-reset:s}}
     .cx-steps li{{counter-increment:s;border-top:4px solid {O};padding-top:14px}}
@@ -107,6 +124,11 @@ CRUNCH_STYLE = f"""  <style>
     .cx-end{{text-align:left}}.cx-end h2{{margin:22px 0 20px}}
     @media (min-width:700px){{
       .cx-facts ul{{grid-template-columns:repeat(4,1fr)}}
+      .cx-row{{grid-template-columns:84px minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:0 26px;padding:18px 0}}
+      .cx-row .pic{{grid-row:auto;width:84px}}
+      .cx-row .go{{grid-column:auto;flex-direction:column;align-items:stretch;gap:0;margin:0;min-width:190px}}
+      .cx-row .go .btn{{flex:none}}.cx-row .go .more{{justify-content:center}}
+      .cx-progs .tabs{{margin:18px 0 0;padding:0}}
       .cx-pick ul{{grid-template-columns:1.25fr 1fr 1fr;gap:16px}}
       .cx-pick li:first-child{{grid-column:1;grid-row:1 / span 2}}
       .cx-pick li:first-child img{{aspect-ratio:auto}}
@@ -159,6 +181,26 @@ def card(slug, allc):
     return m.group(0)
 
 
+def row(slug, allc):
+    """One program as a compact row, every word and price cut out of its Pricing page card, so nothing is typed twice."""
+    c = card(slug, allc)
+    g = lambda pat: (re.search(pat, c, re.S) or [None, ""])[1]
+    name, mech, price, plan = g(r"<h3>(.*?)</h3>"), g(r'<p class="tcard-mech">(.*?)</p>'), g(r'<span class="tcard-price">(.*?)</span><span class="tcard-rx">'), g(r'<p class="tcard-plan">(.*?)</p>')
+    more = re.search(r'<a class="tcard-link" href="([^"]+)">(.*?)</a>', c)
+    btn = re.search(r'<a href="[^"]+" class="btn btn-primary btn-block btn-sm"[^>]*>.*?</a>', c)
+    assert name and mech and price and more and btn, slug
+    assert (PUB / "images/products" / f"card-{slug}.webp").exists(), slug
+    w, h = re.search(r'card-' + re.escape(slug) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC).groups() if re.search(r'card-' + re.escape(slug) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC) else ("160", "400")
+    return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{slug}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
+            f'<div><h3>{name}</h3><p class="mech">{mech}</p></div>'
+            f'<div><span class="tcard-price">{price}</span>' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
+            f'<div class="go">{btn.group(0).replace(" btn-block", "")}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
+
+
+PANEL_SRC = ""
+TABS_JS = """<script>(function(){var w=document.querySelector('.cx-progs');if(!w)return;w.classList.add('js');var tabs=[].slice.call(w.querySelectorAll('[role=tab]')),panels=[].slice.call(w.querySelectorAll('.cx-panel'));var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;function show(k,go){tabs.forEach(function(t){var on=t.getAttribute('data-k')===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&t.scrollIntoView&&go)t.scrollIntoView({block:'nearest',inline:'center'})});panels.forEach(function(p){p.hidden=p.getAttribute('data-k')!==k});if(go)w.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-k'))})});[].slice.call(document.querySelectorAll('a[href^="#goal-"]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(6),true)})});var h=location.hash;if(h.indexOf('#goal-')===0)show(h.slice(6),true);else if(h.indexOf('#price-')===0){var el=document.getElementById(h.slice(1));show(el?el.parentNode.getAttribute('data-k'):tabs[0].getAttribute('data-k'))}else show(tabs[0].getAttribute('data-k'))})();</script>"""
+
+
 def groups():
     """The programs on this page, grouped the way the home page groups them: (key, name, [slugs])."""
     want = GLP + MORE
@@ -177,7 +219,13 @@ def body():
     allc = bpg.price_cards()
     gs = groups()
     by = {p["slug"]: p for p in bp.PROGRAMS}
-    progs = "".join(f'<h2 id="goal-{k}">{n}</h2><div class="tgrid pr-grid">' + "".join(card(s, allc) for s in sl) + "</div>" for k, n, sl in gs)
+    # Dec 8 2026, Dourado: the stacked cards ran too long. One band, the groups as tabs, each program a compact row.
+    # With scripts off every group shows, each under its name.
+    global PANEL_SRC
+    PANEL_SRC = (PUB / "index.html").read_text(encoding="utf-8")
+    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" aria-controls="goal-{k}" aria-selected="false">{n}</button>' for k, n, sl in gs)
+    progs = (f'<div class="tabs" role="tablist" aria-label="Program groups">{tabs}</div>'
+             + "".join(f'<div class="cx-panel" id="goal-{k}" data-k="{k}" role="tabpanel"><h3>{n}</h3>' + "".join(row(s, allc) for s in sl) + "</div>" for k, n, sl in gs))
     save = chr(36) + str(max(int(x) for x in re.findall(r"Save \$(\d+) over 12 weeks", progs)))  # read off the cards, never typed
     # Dec 8 2026, Dourado: no label cut-outs, not cookie cutter. The whole product on its own colour, the words set on
     # the colour, the first group large. The colour is the picture's own background, so tile and picture are one piece.
@@ -204,7 +252,8 @@ def body():
       <h2>What are you here for</h2>
       <ul>{tiles}</ul>
     </div></section>
-    <section class="cx-band cx-progs on-cream"><div class="container">
+    <section class="cx-band cx-progs on-cream" id="crunch-prices"><div class="container">
+      <h2>Programs and prices</h2>
       {progs}
       <p class="note">Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
     </div></section>
@@ -229,7 +278,8 @@ def body():
       <h2>Your Crunch, <em>your program</em></h2>
       <a class="btn btn-primary" href="#crunch-programs">See programs and prices</a>
     </div></section>
-  </main>"""
+  </main>
+  """ + TABS_JS
 
 
 def main():
