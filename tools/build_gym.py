@@ -195,6 +195,8 @@ def row(slug, allc):
     g = lambda pat: (re.search(pat, c, re.S) or [None, ""])[1]
     name, mech, price, plan = g(r"<h3>(.*?)</h3>"), g(r'<p class="tcard-mech">(.*?)</p>'), g(r'<span class="tcard-price">(.*?)</span><span class="tcard-rx">'), g(r'<p class="tcard-plan">(.*?)</p>')
     more = re.search(r'<a class="tcard-link" href="([^"]+)">(.*?)</a>', c)
+    # Dec 8 2026, Dourado: on this page the Start visit button reads Start your free visit. True as written: OpenLoop
+    # charges no separate physician fee of any kind, docs/openloop-proposal-notes.md line 18. The program price still applies.
     btn = re.search(r'<a href="[^"]+" class="btn btn-primary btn-block btn-sm"[^>]*>.*?</a>', c)
     assert name and mech and price and more and btn, slug
     assert (PUB / "images/products" / f"card-{slug}.webp").exists(), slug
@@ -202,7 +204,7 @@ def row(slug, allc):
     return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{slug}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
             f'<div><h3>{name}</h3><p class="mech">{mech}</p></div>'
             f'<div><span class="tcard-price">{price}</span>' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
-            f'<div class="go">{btn.group(0).replace(" btn-block", "")}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
+            f'<div class="go">{btn.group(0).replace(" btn-block", "").replace(">Start visit<", ">Start your free visit<")}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
 
 
 PANEL_SRC = ""
