@@ -90,11 +90,15 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick li:first-child a{{position:relative;aspect-ratio:4/5}}
     .cx-pick li:first-child span{{position:relative;z-index:1}}
     .cx-pick li:first-child img{{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}}
-    .cx-progs .tabs{{display:flex;gap:4px;overflow-x:auto;margin:18px -24px 0;padding:0 24px;border-bottom:1px solid var(--line-strong);scrollbar-width:none}}
-    .cx-progs .tabs::-webkit-scrollbar{{display:none}}
-    .cx-progs .tabs button{{flex:none;min-height:48px;padding:0 14px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;font:600 1.02rem var(--body);color:var(--ink-soft);cursor:pointer;white-space:nowrap}}
-    .cx-progs .tabs button[aria-selected="true"]{{color:var(--ink);border-bottom-color:{O}}}
-    .cx-progs .tabs button:focus-visible{{outline:3px solid {O};outline-offset:-3px}}
+    .cx-progs .lead{{color:var(--ink-soft);font-size:1.08rem;margin:0}}
+    .cx-progs .tabs{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}}
+    .cx-progs .tabs button{{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:68px;padding:12px 16px;background:#fff;border:2px solid var(--line-strong);border-radius:14px;font:600 1.08rem/1.15 var(--display);letter-spacing:-.01em;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}}
+    .cx-progs .tabs button small{{display:block;font:500 .86rem/1.3 var(--body);letter-spacing:0;color:var(--ink-soft);margin-top:4px}}
+    .cx-progs .tabs button:last-child:nth-child(odd){{grid-column:1 / -1}}
+    .cx-progs .tabs button:hover{{border-color:#111}}
+    .cx-progs .tabs button[aria-selected="true"]{{background:#111;border-color:#111;color:#fff;box-shadow:inset 0 -6px 0 {O}}}
+    .cx-progs .tabs button[aria-selected="true"] small{{color:#fff}}
+    .cx-progs .tabs button:focus-visible{{outline:3px solid {O};outline-offset:3px}}
     .cx-progs:not(.js) .tabs{{display:none}}
     .cx-progs.js .cx-panel>h3{{display:none}}
     .cx-panel>h3{{font-size:1.5rem;margin:34px 0 0}}
@@ -130,7 +134,9 @@ CRUNCH_STYLE = f"""  <style>
       .cx-row .pic{{grid-row:auto;width:84px}}
       .cx-row .go{{grid-column:auto;flex-direction:column;align-items:stretch;gap:0;margin:0;min-width:190px}}
       .cx-row .go .btn{{flex:none}}.cx-row .go .more{{justify-content:center}}
-      .cx-progs .tabs{{margin:18px 0 0;padding:0}}
+      .cx-progs .tabs{{grid-template-columns:repeat(var(--n),1fr);gap:12px;margin:24px 0 10px}}
+      .cx-progs .tabs button{{min-height:84px;font-size:1.18rem;padding:14px 18px}}
+      .cx-progs .tabs button:last-child:nth-child(odd){{grid-column:auto}}
       .cx-pick ul{{grid-template-columns:1.25fr 1fr 1fr;gap:16px}}
       .cx-pick li:first-child{{grid-column:1;grid-row:1 / span 2}}
       .cx-pick li:first-child a{{aspect-ratio:auto}}
@@ -153,7 +159,7 @@ CRUNCH_STYLE = f"""  <style>
       .cx-hero figure{{margin:-30px -40px -10px -60px}}
       .cx-hero figure img{{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 52% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 52% 48%,#000 62%,transparent 100%)}}
     }}
-    @media (prefers-reduced-motion:reduce){{.cx-pick a,.cx-pick img{{transition:none}}.cx-pick a:hover,.cx-pick a:hover img{{transform:none}}}}
+    @media (prefers-reduced-motion:reduce){{.cx-progs .tabs button{{transition:none}}.cx-pick a,.cx-pick img{{transition:none}}.cx-pick a:hover,.cx-pick a:hover img{{transform:none}}}}
   </style>
 """
 PAIR = ('<div class="cx-pair"><img class="cl" src="images/crunch-logo.png" width="258" height="258" alt="Crunch Fitness" />'
@@ -225,8 +231,8 @@ def body():
     # With scripts off every group shows, each under its name.
     global PANEL_SRC
     PANEL_SRC = (PUB / "index.html").read_text(encoding="utf-8")
-    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" aria-controls="goal-{k}" aria-selected="false">{n}</button>' for k, n, sl in gs)
-    progs = (f'<div class="tabs" role="tablist" aria-label="Program groups">{tabs}</div>'
+    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" aria-controls="goal-{k}" aria-selected="false">{n}<small>{len(sl)} program{"s" if len(sl) > 1 else ""}</small></button>' for k, n, sl in gs)
+    progs = (f'<div class="tabs" role="tablist" aria-label="Program groups" style="--n:{len(gs)}">{tabs}</div>'
              + "".join(f'<div class="cx-panel" id="goal-{k}" data-k="{k}" role="tabpanel"><h3>{n}</h3>' + "".join(row(s, allc) for s in sl) + "</div>" for k, n, sl in gs))
     save = chr(36) + str(max(int(x) for x in re.findall(r"Save \$(\d+) over 12 weeks", progs)))  # read off the cards, never typed
     # Dec 8 2026, Dourado: no label cut-outs, not cookie cutter. The whole product on its own colour, the words set on
@@ -258,6 +264,7 @@ def body():
     </div></section>
     <section class="cx-band cx-progs on-cream" id="crunch-prices"><div class="container">
       <h2>Programs and prices</h2>
+      <p class="lead">{sum(len(sl) for _, _, sl in gs)} programs in {len(gs)} groups. Pick a group to see its programs.</p>
       {progs}
       <p class="note">Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
     </div></section>
