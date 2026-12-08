@@ -62,6 +62,8 @@ PAGE = {
             # The cancel line, word for word from the refund policy; the gym ads say "Cancel any time", Dec 1 2026.
             "- You may cancel at any time, for any reason, by messaging patient support. Cancellation stops future charges. Medication that has already shipped is not refunded.\n"
             "- GLP-1 programs are for adults 18 to 74 to start. Each program page states who the program is for.\n"
+            # The renewal line, from the refund policy; vc-reviewer Dec 8 2026, since the ads now offer the 12-week plan.
+            "- 12-week plans are charged up front and renew automatically at the end of the 12 weeks unless you change or cancel before the renewal date.\n"
             "- Most prices are every 4 weeks with no prepay. Sexual Health is priced per pack and Women's HRT is billed every 12 weeks. Each program page lists the full plan options.\n"
             '- Questions about how the service works? <a href="how-it-works.html">How it works</a> and the <a href="faq.html">FAQ</a> answer most of them.',
         ]),
@@ -73,18 +75,34 @@ PAGE = {
 CRUNCH_YELLOW = "#F99919"
 CRUNCH_STYLE = f"""  <style>
     .topbar{{background:#111;color:{CRUNCH_YELLOW}}}
-    .crunch-band{{display:flex;align-items:center;gap:20px;background:#111;color:#fff;border-radius:16px;padding:20px 24px;margin:0 0 28px;border-bottom:6px solid {CRUNCH_YELLOW}}}
-    .crunch-band img{{width:88px;height:88px;flex:none}}
-    .crunch-band p{{margin:0}}
-    .crunch-band b{{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;line-height:1.2;color:{CRUNCH_YELLOW}}}
-    .crunch-band span{{display:block;font-size:1.05rem;line-height:1.4;color:#fff;margin-top:4px}}
+    .crunch-hero{{background:#111;color:#fff;border-bottom:8px solid {CRUNCH_YELLOW};padding:44px 0 44px}}
+    .ch-pair{{display:flex;align-items:center;gap:20px;flex-wrap:wrap}}
+    .ch-pair .cl{{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 3px #111,0 0 0 6px {CRUNCH_YELLOW}}}
+    .ch-pair .x{{font-size:2rem;font-weight:600;color:{CRUNCH_YELLOW}}}
+    .ch-pair .vl{{display:flex;align-items:center;gap:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:2rem;letter-spacing:-.02em;color:#fff}}
+    .ch-pair .vl img{{width:48px;height:52px;filter:brightness(0) invert(1)}}
+    .crunch-hero h1{{color:#fff;font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1.05;margin:30px 0 14px}}
+    .crunch-hero h1 em{{font-style:normal;color:{CRUNCH_YELLOW}}}
+    .crunch-hero .lede{{color:#E6E6E6;font-size:1.15rem;line-height:1.6;max-width:60ch;margin:0}}
+    .crunch-hero .save{{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.25;color:{CRUNCH_YELLOW};margin:22px 0 0}}
+    .crunch-hero .btn{{background:{CRUNCH_YELLOW};color:#111;border-color:{CRUNCH_YELLOW};margin-top:22px}}
+    .crunch-hero .partner{{color:#C9C9C9;font-size:.98rem;margin:18px 0 0}}
     .art-body .tgrid .btn-primary,.art-body .tgrid a.btn{{background:{CRUNCH_YELLOW};color:#111;border-color:{CRUNCH_YELLOW}}}
     .art-body h2{{border-left:6px solid {CRUNCH_YELLOW};padding-left:12px}}
-    @media (max-width:520px){{.crunch-band{{flex-direction:column;align-items:flex-start}}}}
+    @media (min-width:1000px){{.crunch-hero{{background:linear-gradient(90deg,#111 0,#111 40%,rgba(17,17,17,0) 62%),url(images/crunch-trio.webp) right -70px center/auto 100% no-repeat,#111}}.crunch-hero .lede{{max-width:46ch}}.crunch-hero .save{{max-width:520px}}}}
+    @media (max-width:520px){{.ch-pair{{gap:12px}}.ch-pair .cl{{width:92px;height:92px}}.ch-pair .x{{font-size:1.4rem}}.ch-pair .vl{{font-size:1.25rem;gap:8px}}.ch-pair .vl img{{width:30px;height:33px}}}}
   </style>
 """
-CRUNCH_BAND = ('<div class="crunch-band"><img src="images/crunch-logo.png" width="88" height="88" alt="Crunch Fitness logo" />'
-               '<p><b>For Crunch members</b><span>Velacore Health is a Crunch Fitness Perks partner. See how it works and what each program costs before you start.</span></p></div>')
+# Dec 8 2026, Dourado: brand the page so it is plainly the Crunch page; no member pill; the Crunch logo large; co-branded.
+# Wording follows vc-reviewer Dec 8 2026: the saving is a prepay, and the prices are the same for everyone.
+CRUNCH_HERO = """<section class="crunch-hero"><div class="container">
+      <div class="ch-pair"><img class="cl" src="images/crunch-logo.png" width="132" height="132" alt="Crunch Fitness" /><span class="x" aria-hidden="true">&#215;</span><span class="vl"><img src="logo-mark.svg" width="48" height="52" alt="" />Velacore Health</span></div>
+      <h1>Crunch members,<br /><em>meet Velacore Health.</em></h1>
+      <p class="lede">{lede}</p>
+      <p class="save">Save up to {save} when you prepay 12 weeks. Every price is below.</p>
+      <a class="btn btn-primary" href="#crunch-programs">See programs and prices</a>
+      <p class="partner">Velacore Health is a Crunch Fitness Perks partner. Prices are the same for everyone.</p>
+    </div></section>"""
 
 
 def cards(slugs):
@@ -115,9 +133,16 @@ def main():
     head_end = "</head>"
     assert head_end in html
     html = html.replace(head_end, CRUNCH_STYLE + head_end, 1)  # after styles.css, so the Crunch colours win
-    crumbs = '<p class="crumbs">'
-    assert crumbs in html
-    html = html.replace(crumbs, CRUNCH_BAND + "\n        " + crumbs, 1)
+    m = re.search(r'<p class="crumbs">.*?</p>\s*<h1>.*?</h1>\s*<p class="art-answer">(.*?)</p>', html, re.S)
+    assert m, 'page top not found'
+    html = html.replace(m.group(0), '', 1)
+    saves = [int(x) for x in re.findall(r'Save \$(\d+) over 12 weeks', html)]  # read off the cards, so never typed
+    hero = CRUNCH_HERO.format(lede=m.group(1), save=chr(36) + str(max(saves)))
+    assert '<main>' in html
+    html = html.replace('<main>', '<main>' + chr(10) + '    ' + hero, 1)
+    h2 = '<h2>GLP-1 programs</h2>'
+    assert h2 in html
+    html = html.replace(h2, '<h2 id="crunch-programs">GLP-1 programs</h2>', 1)
     # No search snippets for a hidden page.
     html = re.sub(r'  <script type="application/ld\+json">.*?</script>\n', "", html)
     assert "$" not in str(PAGE), "a price is typed in the copy"
