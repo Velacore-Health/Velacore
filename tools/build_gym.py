@@ -92,11 +92,11 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick li:first-child img{{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}}
     .cx-progs .lead{{color:var(--ink-soft);font-size:1.08rem;margin:0}}
     .cx-progs .tabs{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}}
-    .cx-progs .tabs button{{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:68px;padding:12px 16px;background:#fff;border:2px solid var(--line-strong);border-radius:14px;font:600 1.08rem/1.15 var(--display);letter-spacing:-.01em;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}}
+    .cx-progs .tabs button{{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:68px;padding:12px 16px;background:#fff;border:2px solid var(--c);border-radius:14px;font:600 1.08rem/1.15 var(--display);letter-spacing:-.01em;color:var(--c);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}}
     .cx-progs .tabs button small{{display:block;font:500 .86rem/1.3 var(--body);letter-spacing:0;color:var(--ink-soft);margin-top:4px}}
     .cx-progs .tabs button:last-child:nth-child(odd){{grid-column:1 / -1}}
-    .cx-progs .tabs button:hover{{border-color:#111}}
-    .cx-progs .tabs button[aria-selected="true"]{{background:#111;border-color:#111;color:#fff;box-shadow:inset 0 -6px 0 {O}}}
+    .cx-progs .tabs button:hover{{box-shadow:inset 0 -6px 0 var(--c)}}
+    .cx-progs .tabs button[aria-selected="true"]{{background:var(--c);color:#fff;box-shadow:none}}
     .cx-progs .tabs button[aria-selected="true"] small{{color:#fff}}
     .cx-progs .tabs button:focus-visible{{outline:3px solid {O};outline-offset:3px}}
     .cx-progs:not(.js) .tabs{{display:none}}
@@ -180,7 +180,7 @@ WHO = ("Velacore Health is a telehealth platform and a Crunch Fitness Perks part
 
 
 # The background colour of each tile-<group>-on.webp, read from the pictures Dec 8 2026.
-TILE_BG = {"weight": "#89307C", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE"}
+TILE_BG = {"weight": "#8A2B7B", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE"}
 
 
 def card(slug, allc):
@@ -231,7 +231,7 @@ def body():
     # With scripts off every group shows, each under its name.
     global PANEL_SRC
     PANEL_SRC = (PUB / "index.html").read_text(encoding="utf-8")
-    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" aria-controls="goal-{k}" aria-selected="false">{n}<small>{len(sl)} program{"s" if len(sl) > 1 else ""}</small></button>' for k, n, sl in gs)
+    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" style="--c:{TILE_BG[k]}" aria-controls="goal-{k}" aria-selected="false">{n}<small>{len(sl)} program{"s" if len(sl) > 1 else ""}</small></button>' for k, n, sl in gs)
     progs = (f'<div class="tabs" role="tablist" aria-label="Program groups" style="--n:{len(gs)}">{tabs}</div>'
              + "".join(f'<div class="cx-panel" id="goal-{k}" data-k="{k}" role="tabpanel"><h3>{n}</h3>' + "".join(row(s, allc) for s in sl) + "</div>" for k, n, sl in gs))
     save = chr(36) + str(max(int(x) for x in re.findall(r"Save \$(\d+) over 12 weeks", progs)))  # read off the cards, never typed
@@ -240,7 +240,7 @@ def body():
     tiles = ""
     for k, n, sl in gs:
         # The Weight tile is Dourado's own Gemini picture of two filled vials, Dec 8 2026; it fills the whole tile.
-        src, w, h, bg = ("images/crunch-weight-duo.webp", 900, 1200, "#8A2B7B") if k == "weight" else (f"images/products/tile-{k}-on.webp", 600, 800, TILE_BG[k])
+        src, w, h, bg = ("images/crunch-weight-duo.webp", 900, 1200, "#8A2B7B") if k == "weight" else (f"images/products/tile-{k}-on.webp", 600, 800, TILE_BG[k])  # the colours also colour the group buttons below
         assert (PUB / src).exists(), src
         tiles += (f'<li><a href="#goal-{k}" style="--c:{bg}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")}</small></span>'
                   f'<img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" /></a></li>')
