@@ -518,7 +518,7 @@ def crunch_app_members():
 <img class="cl" src="{uri(CLOGO, "image/png")}" width="150" height="150" alt="">
 <h1>Crunch members<br><em>save up to ${best}.</em></h1>
 <p class="sub">On a 3-month plan, paid up front.</p>
-<p class="from">Peptide programs from {PEP} every 4 weeks.</p>
+<p class="from">Peptides from {PEP} every 4 weeks.</p>
 <p class="web">velacorehealth.com/crunch</p></div></div></div>"""
 
 
