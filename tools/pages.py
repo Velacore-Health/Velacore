@@ -199,7 +199,7 @@ PAGES = [
             ("Two ways to pay", [
                 "Each program offers two plan types.",
                 "- <strong>Month to month.</strong> You are charged every 4 weeks, which is 13 charges in a full year. You can cancel at any time.\n"
-                "- <strong>Prepaid plan.</strong> You are charged once, up front. Medication still ships every four weeks. The 12-week plan is priced in the cards above. A 24-week plan is also offered, and a 52-week plan on some programs.",
+                "- <strong>Prepaid plan.</strong> You are charged once, up front. Medication still ships every four weeks. The 3-month plan, which is 12 weeks, is priced in the cards above. A 24-week plan is also offered, and a 52-week plan on some programs.",
                 "You choose the plan inside the secure intake. The clinician's review is the same on both.",
             ]),
             ("Programs and prices", [
@@ -218,7 +218,7 @@ PAGES = [
             ("Refunds and cancellation", [
                 "If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
                 "You can cancel at any time, for any reason, by messaging patient support. Cancellation stops future charges. Medication that has already shipped is not refunded.",
-                "You can request a refund at any time for any reason. The refund covers every billing period whose medication has not yet shipped. On a 12-week plan, the shipments not yet sent are refunded on the same basis. A 12-week plan renews at the end of its term unless you change or cancel it before the renewal date.",
+                "You can request a refund at any time for any reason. The refund covers every billing period whose medication has not yet shipped. On a 3-month plan, which is 12 weeks, the shipments not yet sent are refunded on the same basis. A 3-month plan renews at the end of its 12 weeks unless you change or cancel it before the renewal date.",
                 'Refunds go back to the original payment method. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
             ]),
         ],
@@ -226,7 +226,7 @@ PAGES = [
             ("Is there a consultation fee?", "No. There is no separate consultation fee and no separate physician fee. The clinician's review is part of the program price."),
             ("Can I pay with an FSA or HSA card?", "Yes. FSA and HSA cards are accepted, along with Visa, Mastercard, Apple Pay and Google Pay."),
             ("Can I bill a program to my insurance?", "No. Programs are paid out of pocket and are not billed to insurance."),
-            ("What happens to a 12-week plan if I cancel?", 'Cancellation stops future charges, and the shipments not yet sent are refunded. Medication that has already shipped is not refunded. The full terms are in the <a href="refund-policy.html">refund policy</a>.'),
+            ("What happens to a 3-month plan if I cancel?", 'Cancellation stops future charges, and the shipments not yet sent are refunded. Medication that has already shipped is not refunded. The full terms are in the <a href="refund-policy.html">refund policy</a>.'),
             ("Whose name will be on my card statement?", "Our telehealth services partner's. It handles billing and issues refunds."),
         ],
     },

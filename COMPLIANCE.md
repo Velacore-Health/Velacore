@@ -202,6 +202,7 @@ $30 multi of the $30/$50 doctor cost — plus the flat $35 shipping.)
 
 Decided by Dourado on Dec 8 2026, in chat, "Yes, change rules". These apply to the Crunch ads, the Crunch app listing and `public/crunch.html` only.
 
+- Later on Dec 8 2026 Dourado extended this to the whole site: the plan is named the 3-month plan everywhere, with 12 weeks stated in the plan's note, and it may carry a Best value badge where the plan data shows a saving against month to month.
 - The 12-week plan may be called the 3-month plan on the ads and the page. Wherever the plan is sold, the page and the app listing text state that the 3-month plan is 12 weeks, paid up front. Prices still read every 4 weeks, never per month.
 - An ad headline may read "Crunch members save up to" the real 12-week saving, with no same-prices line on the ad itself. The Crunch page states that prices are the same for everyone.
 - Up-front dollar amounts stay off the ads and are shown on the Crunch page and in the app listing text.

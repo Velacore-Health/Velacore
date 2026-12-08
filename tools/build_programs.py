@@ -42,7 +42,7 @@ PROGRAMS = [
         "chips": ["Prescription only", "Injection, 5 dose levels", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$249", "unit": "/4 wks", "note": "$249 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$239", "unit": "/4 wks", "note": "$717 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$239", "unit": "/4 wks", "note": "$717 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What tirzepatide is",
         "what": [
@@ -74,7 +74,7 @@ PROGRAMS = [
         "chips": ["Prescription only", "Injection or oral", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Injection, month to month", "price": "$209", "unit": "/4 wks", "note": "$209 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "Injection, 12-week plan", "price": "$199", "unit": "/4 wks", "note": "$597 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "Injection, 3-month plan", "price": "$199", "unit": "/4 wks", "note": "$597 charged up front, shipped every 4 weeks."},
             {"id": "oral", "label": "Oral, month to month", "price": "$259", "unit": "/4 wks", "note": "$259 every 4 weeks for the oral form, taken by mouth daily. Cancel any time."},
         ],
         "what_h": "What semaglutide is",
@@ -107,9 +107,11 @@ PROGRAMS = [
         "meta": "Low-dose GLP-1 with vitamins or amino acids, oral or injection. A licensed clinician decides. $179 every 4 weeks. Prescription required.",
         "lede": "A low dose of a GLP-1 medication combined with NAD+, B12 or amino acids, in an oral or injectable form, prescribed only when a licensed clinician decides it is appropriate for you.",
         "chips": ["Prescription only", "Oral or injection, 7 formulations", "Ships every 4 weeks"],
+        # Dec 8 2026, Dourado: the Start page must show the needle-free side. The clinician picks the form here, so it is a line, not a button.
+        "start_form_note": "This program has oral options with no needle, and injection options. Your clinician picks the form.",
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$179", "unit": "/4 wks", "note": "$179 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$169", "unit": "/4 wks", "note": "$507 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$169", "unit": "/4 wks", "note": "$507 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What the microdosing program is",
         "what": [
@@ -141,7 +143,7 @@ PROGRAMS = [
         "chips": ["Prescription only", "Injection, nasal or oral", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$229", "unit": "/4 wks", "note": "$229 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$179", "unit": "/4 wks", "note": "$537 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$179", "unit": "/4 wks", "note": "$537 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What NAD+ is",
         "what": [
@@ -176,7 +178,7 @@ PROGRAMS = [
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What glutathione is",
         "what": [
@@ -208,7 +210,7 @@ PROGRAMS = [
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$229", "unit": "/4 wks", "note": "$229 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$179", "unit": "/4 wks", "note": "$537 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$179", "unit": "/4 wks", "note": "$537 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What sermorelin is",
         "what": [
@@ -278,7 +280,7 @@ for d in LIVE_DRAFTS:
         MENU[NEW_GROUP_COLUMN[group]].append((group, [item]))
 
 
-# Billing period, Nov 20 2026. The partner's prices are per 4 weeks: a 12-week plan is 3 charges' worth and a 52-week plan 13,
+# Billing period, Nov 20 2026. The partner's prices are per 4 weeks: a 3-month plan is 3 charges' worth and a 52-week plan 13,
 # so a month to month plan is charged 13 times a year. One place for the words, so no page says "a month".
 PERIOD = "every 4 weeks"
 PERIOD_NB = "every 4&nbsp;weeks"
@@ -315,9 +317,9 @@ def price_line(p):
 
 
 def saving(p):
-    """Nov 20 2026, Dourado: what the 12-week plan saves against month to month over the same 12 weeks, in whole
+    """Nov 20 2026, Dourado: what the 3-month plan saves against month to month over the same 12 weeks, in whole
     dollars: three month to month charges minus the up-front charge. None when a program lacks either plan or the
-    12-week plan costs no less. Shown in dollars, not a percentage: the dollar figure is the larger number on every
+    3-month plan costs no less. Shown in dollars, not a percentage: the dollar figure is the larger number on every
     program, and it is exact."""
     m = next((x for x in p["plans"] if x["id"] == "monthly"), None)
     w = next((x for x in p["plans"] if x["id"] == "12week"), None)
@@ -337,18 +339,31 @@ def save_line(p, basis=False):
     return f"Save ${n} over 12 weeks compared with month to month." if basis else f"Save ${n} over 12 weeks."
 
 
+def week12_note(pl):
+    """Dec 8 2026, Dourado: the plan is named the 3-month plan, so its note says first that it is 12 weeks, as
+    COMPLIANCE.md asks wherever the plan is sold. A note that already opens with 12 weeks is left as written."""
+    if pl["id"] != "12week" or pl["note"].startswith("12 weeks"):
+        return pl["note"]
+    return "12 weeks. " + pl["note"]
+
+
+def best_value(p, pl):
+    """Dec 8 2026, Dourado: a Best value badge on the 3-month plan. Shown only where the plan data proves a saving."""
+    return ' <em class="plan-badge">Best value</em>' if pl["id"] == "12week" and saving(p) else ""
+
+
 def plan_note(p, pl):
-    """A plan's note for the program page price box; the 12-week plan's note ends with what it saves."""
-    return pl["note"] + (f" {save_line(p, True)}" if pl["id"] == "12week" and save_line(p) else "")
+    """A plan's note for the program page price box; the 3-month plan's note ends with what it saves."""
+    return week12_note(pl) + (f" {save_line(p, True)}" if pl["id"] == "12week" and save_line(p) else "")
 
 
 def week12_line(p, oral=True):
-    """The 12-week plan line on program cards, read from the plan data, plus the oral form price where there is one."""
+    """The 3-month plan line on program cards, read from the plan data, plus the oral form price where there is one."""
     w = next(x for x in p["plans"] if x["id"] == "12week")
     if w.get("from"):
-        return f'12-week plan from {w["price"]} per 4 weeks.'
+        return f'3-month plan from {w["price"]} per 4 weeks.'
     up = re.match(r"^(\$\d+) charged up front", w["note"]).group(1)
-    return f'12-week plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p)}" if save_line(p) else "") + ("".join(f' Oral form {x["price"]} {PERIOD}.' for x in p["plans"] if x["id"] == "oral") if oral else "")
+    return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p)}" if save_line(p) else "") + ("".join(f' Oral form {x["price"]} {PERIOD}.' for x in p["plans"] if x["id"] == "oral") if oral else "")
 
 
 def injection(p):
@@ -611,10 +626,10 @@ def plan_bar(p, pl):
     if pl["id"] in forms:
         inner = f'<b>{pl["price"]} {PERIOD_NB}</b><small>{p["name"]}, {pl["label"].split(",")[0].lower()} form</small>'
     elif pl["id"] == "12week" and pl.get("from"):
-        inner = f'<b>From {pl["price"]} per 4&nbsp;weeks</b><small>12-week plan, charged up front</small>'
+        inner = f'<b>From {pl["price"]} per 4&nbsp;weeks</b><small>3-month plan, charged up front</small>'
     elif pl["id"] == "12week" and re.match(r"^(\$\d+) charged up front", pl["note"]):
         up = re.match(r"^(\$\d+) charged up front", pl["note"]).group(1)
-        inner = f'<b>{pl["price"]} per 4&nbsp;weeks</b><small>12-week plan, {up} up front</small>'
+        inner = f'<b>{pl["price"]} per 4&nbsp;weeks</b><small>3-month plan, {up} up front</small>'
     else:
         s = mcta_price(p)
         inner = s[len('<span class="mcta-price">'):-len("</span>")]
@@ -625,7 +640,7 @@ def start_plans(p, suffix="", plan_id=None):
     """Nov 20 2026, Dourado: the plans a patient picks between on a Start page. A plan tied to another form, such as
     Semaglutide oral, is left out because that form has its own Start page, and that form's page has no picker since
     it has one plan. A form sold at the program's own plans, such as the NAD+ nasal spray, gets the same picker; the
-    pricing page already lists the 12-week plan on those form cards."""
+    pricing page already lists the 3-month plan on those form cards."""
     if p.get("no_pick") or (suffix and plan_id not in (None, p["plans"][0]["id"])):
         return []
     tied = {plan for sfx, _, plan, _ in choices(p) if sfx and plan != p["plans"][0]["id"]}
@@ -658,8 +673,8 @@ def price_tiers(p, tag="h2", pick=False):
     def price(m, w, up):
         if pick:
             return (f'<div class="tier-m"><b>{m}</b> <span>{PERIOD_NB}</span><small>Month to month</small></div>'
-                    f'<div class="tier-w"><b>{w}</b> <span>per 4&nbsp;weeks</span><small>12-week plan, {up} charged up front</small></div>')
-        return f'<b>{m}</b> <span>{PERIOD_NB}</span><small>12-week plan: {w} per 4&nbsp;weeks, {up} up front</small>'
+                    f'<div class="tier-w"><b>{w}</b> <span>per 4&nbsp;weeks</span><small>3-month plan, {up} charged up front</small></div>')
+        return f'<b>{m}</b> <span>{PERIOD_NB}</span><small>3-month plan: {w} per 4&nbsp;weeks, {up} up front</small>'
     rows = "".join(
         f'<li><div class="tier-price">{price(m, w, up)}</div>'
         f'<div class="tier-what">{f"<b>{label}</b>" if label else ""}<ul>{"".join(f"<li>{o}</li>" for o in opts)}</ul></div></li>'
@@ -798,7 +813,7 @@ def page(p):
     plans = "\n".join(
         f'''          <label class="plan-option">
             <input type="radio" name="plan" value="{pl["id"]}" data-price="{"From " if pl.get("from") else ""}{pl["price"]}" data-unit="{pl["unit"]}" data-note="{plan_note(p, pl)}"{plan_thumb(p, pl)}{plan_start(p, pl)}{plan_bar(p, pl)}{plan_param(p, pl)}{" checked" if i == 0 else ""} />
-            <span class="plan-name">{pl["label"]}</span><span class="plan-amt">{"From " if pl.get("from") else ""}{pl["price"]}{pl["unit"]}</span>
+            <span class="plan-name">{pl["label"]}{best_value(p, pl)}</span><span class="plan-amt">{"From " if pl.get("from") else ""}{pl["price"]}{pl["unit"]}</span>
           </label>''' for i, pl in enumerate(p["plans"]))
     first = p["plans"][0]
     chips = "".join(f'<li class="chip"><span class="dot"></span> {c}</li>' for c in p["chips"])
@@ -1081,6 +1096,7 @@ START = {
     # From the refund policy's Prepaid plans section, so the 12-week row carries its cancel term beside the saving.
     "prepaid_cancel": "It renews at the end of its term unless you change or cancel it before the renewal date. If you cancel, shipments not yet sent are refunded.",
     "plans_legend": "Choose your plan",
+    "forms_legend": "Choose your form",
     "plans_ship": "Shipping included.",
     "other_forms": "Prefer a form without a needle?",
     "other_forms_link": "See the other forms",
@@ -1101,15 +1117,27 @@ def start_page(p, choice=None):
     chose = f'\n        <p class="sp-choice">You told us you prefer {words}. You may be asked for that choice again inside the secure intake. An independent, licensed clinician reviews your intake and decides whether to prescribe, and the form and the dose.</p>' if words else ""
     image = form_img or p["image"]
     picks = start_plans(p, suffix, plan_id)
+    # Dec 8 2026, Dourado: "i dont see the needle free options". A program sold in more than one form shows the forms
+    # as buttons at the top of every one of its Start pages; each opens that form's own Start page. Names come from
+    # the program's "forms", so nothing is typed twice.
+    form_pick = ""
+    if p.get("start_form_note"):
+        form_pick = f'<div class="sp-forms"><p class="sp-forms-legend">Oral or injection</p><p class="sp-forms-note">{p["start_form_note"]}</p></div>'
+    if p.get("forms"):
+        CURRENT = ' aria-current="true"'
+        links = "".join(
+            f'<a class="sp-form{" is-on" if sfx == suffix else ""}" href="{start_slug(p, sfx)}.html"{CURRENT if sfx == suffix else ""}>'
+            f'<b>{name}</b><small>{"With a needle" if not sfx else "No needle"}</small></a>'
+            for (name, _, _), (sfx, _, _, _) in zip(p["forms"], choices(p)))
+        form_pick = f'<div class="sp-forms" role="group" aria-label="{START["forms_legend"]}"><p class="sp-forms-legend">{START["forms_legend"]}</p><div class="sp-forms-row">{links}</div></div>'
     if picks:
         rows = "".join(
             f'<label class="sp-plan"><input type="radio" name="plan" value="{pl["id"]}"{" checked" if i == 0 else ""} />'
-            f'<span class="sp-plan-name">{pl["label"]}</span><span class="sp-plan-price">{plan_row(pl)[0]}</span>'
-            f'<span class="sp-plan-note">{plan_row(pl)[1]}{" " + START["prepaid_cancel"] if pl["id"] == "12week" else ""}</span>'
+            f'<span class="sp-plan-name">{pl["label"]}{best_value(p, pl)}</span><span class="sp-plan-price">{plan_row(pl)[0]}</span>'
+            f'<span class="sp-plan-note">{"12 weeks. " if pl["id"] == "12week" and not plan_row(pl)[1].startswith("12 weeks") else ""}{plan_row(pl)[1]}{" " + START["prepaid_cancel"] if pl["id"] == "12week" else ""}</span>'
             + (f'<span class="sp-plan-save">{save_line(p, True)[:-1]}</span>' if pl["id"] == "12week" and save_line(p) else "")
             + '</label>' for i, pl in enumerate(picks))
-        other = (f'\n        <p class="sp-other">{START["other_forms"]} <a href="../programs/{p["slug"]}.html#forms">{START["other_forms_link"] if sum(1 for sfx, _, _, _ in choices(p) if sfx) > 1 else START["other_form_link"]}</a></p>'
-                 if not suffix and any(sfx for sfx, _, _, _ in choices(p)) else "")
+        other = ""
         price_block = (f'<fieldset class="sp-plans"><legend>{START["plans_legend"]}</legend>{rows}</fieldset>{other}\n'
                        f'        <p class="sp-price">{START["plans_ship"]}</p>{price_tiers(p, pick=True)}')
         handoff = START["handoff_pick"]
@@ -1160,7 +1188,7 @@ def start_page(p, choice=None):
     <div class="container sp-grid">
       <div class="sp-card">
         <h1>{fill(START["h1"])}</h1>{chose}
-        {price_block}
+        {form_pick}{price_block}
         <ol class="sp-steps">{steps}</ol>
         <p class="sp-handoff">{fill(handoff)}</p>
         {button}

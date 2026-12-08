@@ -158,7 +158,7 @@ NEW_DRAFTS = [
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What B12 MIC is",
         "what": [
@@ -203,7 +203,7 @@ NEW_DRAFTS = [
         "chips": ["Prescription only", "Injection", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$145", "unit": "/4 wks", "note": "$145 every 4 weeks. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$129", "unit": "/4 wks", "note": "$387 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What L-carnitine is",
         "what": [
@@ -250,10 +250,10 @@ NEW_DRAFTS = [
         "chips": ["Prescription only", "Topical or oral, no needle", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "Charged every 4 weeks at the price of the option your clinician prescribes. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
         ],
         # Dec 1 2026, Dourado: the price list, one row per price, so a patient sees at once what sets the price. Each row is
-        # (every 4 weeks, 12-week plan per 4 weeks, 12-week plan up front, label or "", the options at that price). Same
+        # (every 4 weeks, 3-month plan per 4 weeks, 3-month plan up front, label or "", the options at that price). Same
         # facts as the first FAQ answer below; change both together.
         "tiers": [
             ("$65", "$62", "$186", "", ["Oral minoxidil 2.5 mg", "Oral dutasteride 0.5 mg"]),
@@ -278,8 +278,8 @@ NEW_DRAFTS = [
         ],
         "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
         "faq": [
-            ("Which options are offered, and what do they cost?", "$120 every 4 weeks, or $110 per 4 weeks on the 12-week plan, $330 up front, the liposomal formulas: topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01% and tretinoin 0.005%; topical minoxidil 5%, finasteride 0.25% and biotin 1%; oral minoxidil 2.5 mg, finasteride 1 mg and biotin 2.5 mg. $85, or $82 and $246 up front: topical finasteride 0.1%, minoxidil 7% and tretinoin 0.025%; topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%; minoxidil 5% foam spray with oral finasteride 1 mg; oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg and nutrients 100 mg. $75, or $72 and $216 up front: minoxidil 5% foam spray. $65, or $62 and $186 up front: oral minoxidil 2.5 mg; oral dutasteride 0.5 mg. A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks. Your clinician decides which, if any, is appropriate."),
-            ("How am I billed?", "Month to month is charged every 4 weeks. The 12-week plan is charged up front and ships every 4 weeks. Your price depends on the option your clinician prescribes."),
+            ("Which options are offered, and what do they cost?", "$120 every 4 weeks, or $110 per 4 weeks on the 3-month plan, $330 up front, the liposomal formulas: topical minoxidil 5%, finasteride 0.25%, fluocinolone 0.01% and tretinoin 0.005%; topical minoxidil 5%, finasteride 0.25% and biotin 1%; oral minoxidil 2.5 mg, finasteride 1 mg and biotin 2.5 mg. $85, or $82 and $246 up front: topical finasteride 0.1%, minoxidil 7% and tretinoin 0.025%; topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%; minoxidil 5% foam spray with oral finasteride 1 mg; oral minoxidil 2.5 mg, finasteride 1 mg, biotin 2.5 mg and nutrients 100 mg. $75, or $72 and $216 up front: minoxidil 5% foam spray. $65, or $62 and $186 up front: oral minoxidil 2.5 mg; oral dutasteride 0.5 mg. A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks. Your clinician decides which, if any, is appropriate."),
+            ("How am I billed?", "Month to month is charged every 4 weeks. The 3-month plan is charged up front and ships every 4 weeks. Your price depends on the option your clinician prescribes."),
             ("Who chooses the option and strength?", "Your clinician decides the option, the form and the strength from your intake."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
@@ -311,7 +311,7 @@ NEW_DRAFTS = [
         "chips": ["Prescription only", "Topical or oral, no needle", "Ships every 4 weeks"],
         "plans": [
             {"id": "monthly", "label": "Month to month", "price": "$65", "from": True, "unit": "/4 wks", "note": "Charged every 4 weeks at the price of the option your clinician prescribes. Cancel any time."},
-            {"id": "12week", "label": "12-week plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
+            {"id": "12week", "label": "3-month plan", "price": "$62", "from": True, "unit": "/4 wks", "note": "12 weeks charged up front at the 12-week price of the option your clinician prescribes, shipped every 4 weeks."},
         ],
         # Dec 1 2026: the price list, see the men's program above. Same facts as the first FAQ answer below.
         # vc-reviewer Dec 1 2026: the same topical combination is sold at $85 and, as a liposomal formula, at $120, so each
@@ -340,8 +340,8 @@ NEW_DRAFTS = [
         ],
         "eligibility": "Adults 18 and over, per our Terms of Service. The clinician makes the final decision on every intake.",
         "faq": [
-            ("Which options are offered, and what do they cost?", "$120 every 4 weeks, or $110 per 4 weeks on the 12-week plan, $330 up front, the liposomal formulas: topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; oral minoxidil 2.5 mg and biotin 2.5 mg. $85, or $82 and $246 up front: topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%. $75, or $72 and $216 up front: minoxidil 5% foam spray; oral minoxidil 1 mg, biotin 25 mg and nutrients 100 mg. $65, or $62 and $186 up front: oral minoxidil 2.5 mg; oral spironolactone 50 mg or 100 mg. A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks. Your clinician decides which, if any, is appropriate."),
-            ("How am I billed?", "Month to month is charged every 4 weeks. The 12-week plan is charged up front and ships every 4 weeks. Your price depends on the option your clinician prescribes."),
+            ("Which options are offered, and what do they cost?", "$120 every 4 weeks, or $110 per 4 weeks on the 3-month plan, $330 up front, the liposomal formulas: topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; oral minoxidil 2.5 mg and biotin 2.5 mg. $85, or $82 and $246 up front: topical minoxidil 5%, fluocinolone 0.01% and tretinoin 0.005%; topical dutasteride 0.1%, minoxidil 5% and tretinoin 0.025%. $75, or $72 and $216 up front: minoxidil 5% foam spray; oral minoxidil 1 mg, biotin 25 mg and nutrients 100 mg. $65, or $62 and $186 up front: oral minoxidil 2.5 mg; oral spironolactone 50 mg or 100 mg. A biotin 10,000 mcg supplement is $35 every 4 weeks, or $105 up front for 12 weeks. Your clinician decides which, if any, is appropriate."),
+            ("How am I billed?", "Month to month is charged every 4 weeks. The 3-month plan is charged up front and ships every 4 weeks. Your price depends on the option your clinician prescribes."),
             ("Who chooses the option and strength?", "Your clinician decides the option, the form and the strength from your intake."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
