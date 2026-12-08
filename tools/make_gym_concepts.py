@@ -478,13 +478,47 @@ def crunch_app_save():
 <p class="note">{SAVE_NOTE}</p></div></div></div>"""
 
 
+def crunch_tv_members():
+    """C-TV-4. Dec 8 2026, Dourado: 7 to 10 seconds on screen, so one line to read, a much bigger Crunch logo and QR code,
+    and it speaks to Crunch members by name. The saving is the best one in the program data."""
+    _, best = _save_cols()
+    return f"""<div class="ad tv cr" style="background:#111 url({uri(CTRIO, 'image/jpeg')}) center/cover"><style>{CCSS}
+.c9 .l{{position:absolute;left:96px;top:50px;width:1000px}}
+.c9 .logo{{font-size:52px}}.c9 .logo img{{width:64px;height:64px}}
+.c9 h1{{font-size:104px;line-height:1.02;margin-top:26px;white-space:nowrap}}
+.c9 .sub{{color:#fff;font-size:40px;font-weight:600;margin-top:18px}}
+.c9 .scan{{position:absolute;left:0;top:606px;display:flex;align-items:center;gap:36px}}
+.c9 .scan .code{{background:#fff;padding:14px;border-radius:14px;box-shadow:0 0 0 6px {CY}}}
+.c9 .scan p{{font-size:44px;font-weight:600;margin:0}}.c9 .scan small{{display:block;font-size:46px;font-weight:700}}
+</style><div class="c9"><div class="l">{cpair(150)}<h1>Crunch members<br><em>save up to ${best}.</em></h1>
+<p class="sub">On a 12-week plan, paid up front.</p>
+<div class="scan"><div class="code" style="width:290px;height:290px">{qr.svg(CURL, module=1)}</div><p>Scan to see every price<small>velacorehealth.com/crunch</small></p></div></div></div>
+<p class="fine">Prescription required. 18+; GLP-1 programs 18 to 74 to start. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations.</p></div>"""
+
+
+def crunch_app_members():
+    """C-APP-4. The same idea for the app listing. Words stay above the app's red badge and left of its bookmark."""
+    _, best = _save_cols()
+    return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
+.c10 .pic{{position:absolute;left:-40px;top:-10px;width:640px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -478px 0/auto 620px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 80%,transparent 100%)}}
+.c10 .r{{position:absolute;left:590px;top:94px;width:470px}}.c10 .logo{{font-size:22px;gap:8px}}.c10 .logo img{{width:28px;height:28px}}
+.c10 .pair{{gap:10px}}.c10 .pair .x{{font-size:22px}}
+.c10 h1{{font-size:40px;line-height:1.05;margin-top:12px;white-space:nowrap}}
+.c10 .sub{{color:#fff;font-size:21px;font-weight:600;margin-top:10px}}
+</style><div class="c10"><div class="pic"></div><div class="r">{cpair(56)}
+<h1>Crunch members<br><em>save up to ${best}.</em></h1>
+<p class="sub">On a 12-week plan, paid up front.</p></div></div></div>"""
+
+
 VERSIONS = [("TV-1-grid", tv_grid), ("TV-2-hair-hero", tv_hair), ("TV-3-price-ladder", tv_ladder), ("TV-4-big-65", tv_big65),
             ("TV-5-category-words", tv_words), ("TV-6-tile-band", tv_band),
             ("APP-1-hair-headline", app_hair), ("APP-2-price-list", app_list), ("APP-3-three-categories", app_fan),
             ("APP-4-big-65", app_big),
             ("CRUNCH-TV-1-price-ladder", crunch_tv_ladder), ("CRUNCH-TV-2-peptide", crunch_tv_peptide2),
             ("CRUNCH-APP-1-peptide", crunch_app_peptide2), ("CRUNCH-APP-2-price-list", crunch_app_list),
-            ("CRUNCH-TV-3-save-12-week", crunch_tv_save), ("CRUNCH-APP-3-save-12-week", crunch_app_save)]
+            ("CRUNCH-TV-3-save-12-week", crunch_tv_save), ("CRUNCH-APP-3-save-12-week", crunch_app_save),
+            ("CRUNCH-TV-4-members-save", crunch_tv_members), ("CRUNCH-APP-4-members-save", crunch_app_members)]
 
 
 def main():
