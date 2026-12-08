@@ -431,7 +431,8 @@ def _save_cols():
     return out, best
 
 
-SAVE_NOTE = "12-week plans renew every 12 weeks unless you change it. Same prices for everyone."
+# Wording from the refund policy; what the plan renews into is still open with OpenLoop, so no term is stated. vc-reviewer Dec 8 2026.
+SAVE_NOTE = "12-week plans renew automatically unless you change or cancel before the renewal date. Same prices for everyone."
 
 
 def crunch_tv_save():
@@ -445,7 +446,7 @@ def crunch_tv_save():
 .c7 .grid i{{font-style:normal;font-size:22px;font-weight:600;color:#fff;margin-top:2px}}
 .c7 .grid u{{text-decoration:none;font-size:25px;font-weight:500;line-height:1.24;color:#fff;margin-top:12px;padding-top:10px;border-top:3px solid {CY}}}
 .c7 .grid u em{{font-style:normal;font-weight:700;color:{CY}}}
-.c7 .note{{color:#fff;margin-top:14px;font-size:24px;line-height:1.25}}
+.c7 .note{{color:#fff;margin-top:14px;font-size:24px;line-height:1.25;max-width:860px}}
 .c7 .scan{{position:absolute;left:0;top:780px}}.c7 .scan p{{font-size:28px}}.c7 .scan small{{font-size:38px}}
 </style><div class="c7"><div class="l">{cpair(92)}<h1>Save up to <em>${best}</em><br>when you prepay 12 weeks.</h1>
 <div class="grid">{cols}</div>

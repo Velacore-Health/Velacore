@@ -101,7 +101,7 @@ CRUNCH_HERO = """<section class="crunch-hero"><div class="container">
       <p class="lede">{lede}</p>
       <p class="save">Save up to {save} when you prepay 12 weeks. Every price is below.</p>
       <a class="btn btn-primary" href="#crunch-programs">See programs and prices</a>
-      <p class="partner">Velacore Health is a Crunch Fitness Perks partner. Prices are the same for everyone.</p>
+      <p class="partner">Velacore Health is a Crunch Fitness Perks partner. Crunch does not provide or endorse medical care. Prices are the same for everyone.</p>
     </div></section>"""
 
 
