@@ -262,10 +262,111 @@ def app_hrt():
 <p class="note">Hair from {HAIR} every 4 weeks. No prepay.<br>Also Women&#8217;s HRT, Sexual Health, GLP-1 and peptides.</p><p class="note c">Cancel any time.</p></div></div></div>"""
 
 
+
+# ---------------------------------------------------------------- Crunch members set, Dec 8 2026
+# Dourado: Crunch only, their logo and colours, the address /crunch. The logo is the file he sent, assets-in/crunch.
+# The orange is F99919, read Dec 8 2026 from the style sheet of crunch.com itself, beside its near black 212121. Prices are the real ones: no "was" price is
+# shown anywhere, because no higher price was ever charged.
+CURL = "https://www.velacorehealth.com/crunch"
+CLOGO = ROOT / "assets-in" / "crunch" / "crunch-logo-round.png"
+PEPTIDE = ROOT / "assets-in" / "gym" / "hero-peptide-trio-float.jpg"
+CY = "#F99919"
+WLOGO = LOGO.replace('<img', '<img style="filter:brightness(0) invert(1)"')
+CCSS = f"""
+.cr{{background:#0B0B0B;color:#fff}}.cr .logo{{color:#fff}}.cr .logo b{{color:#fff}}
+.cr .pair{{display:flex;align-items:center;gap:26px}}.cr .pair .x{{font-size:44px;font-weight:600;color:{CY}}}
+.cr .fine{{color:#C9C9C9}}.cr h1 em{{font-style:normal;color:{CY}}}
+.cr .tag{{display:inline-block;background:{CY};color:#0B0B0B;font-family:'Plus Jakarta Sans';font-weight:700;border-radius:999px;white-space:nowrap}}
+.cr .scan p{{color:#fff}}.cr .scan small{{color:{CY}}}
+"""
+
+
+def cscan(px):
+    return f'<div class="scan"><div class="code" style="width:{px}px;height:{px}px">{qr.svg(CURL, module=1)}</div><p>Scan or visit<small>velacorehealth.com/crunch</small></p></div>'
+
+
+def cpair(px):
+    return f'<div class="pair"><img src="{uri(CLOGO, "image/png")}" width="{px}" height="{px}" alt=""><span class="x">+</span>{WLOGO}</div>'
+
+
+def crunch_tv_ladder():
+    """C-TV-1. Black screen, both logos, four colour tiles with the real prices."""
+    def priced(kind, label, price, terms):
+        return tile(kind, label, f'<div class="price"><b>{price}</b><i>{terms}</i></div>')
+    tiles = (priced("hair", "Hair", f"from {HAIR}", "every 4 weeks") + priced("pep", "Peptides", f"${PRICES['sermorelin']}", "Sermorelin<br>every 4 weeks")
+             + priced("glp", "GLP-1", f"${PRICES['tirzepatide']}", "Tirzepatide<br>every 4 weeks") + priced("sex", "Sexual Health", f"from {SEX}", "per pack"))
+    return f"""<div class="ad tv cr"><style>{CCSS}
+.c1 .l{{position:absolute;left:96px;top:64px;width:760px}}
+.c1 .tag{{font-size:34px;padding:10px 26px;margin-top:44px}}
+.c1 h1{{font-size:92px;margin-top:22px}}.c1 .note{{color:#fff;margin-top:22px;font-size:34px}}
+.c1 .scan{{position:absolute;left:0;top:620px}}.c1 .scan p{{font-size:28px}}.c1 .scan small{{font-size:33px}}
+.c1 .row{{position:absolute;right:70px;top:110px;display:flex;gap:16px}}
+.c1 .tile{{width:240px;height:640px;border-radius:20px}}
+.c1 .tile .pic{{top:0;bottom:auto;height:420px;background-size:cover;background-position:center 38%}}
+.c1 .tile .cap{{bottom:auto;top:370px;background:none;font-size:34px;padding:0;color:#fff}}
+.c1 .tile .price{{position:absolute;left:0;right:0;top:470px;text-align:center;color:#fff}}
+.c1 .price b{{display:block;font-family:'Plus Jakarta Sans';font-size:44px;letter-spacing:-.03em;line-height:1.05}}
+.c1 .price i{{display:block;font-style:normal;font-size:30px;font-weight:600;margin-top:6px}}
+.c1 .also{{position:absolute;right:70px;top:780px;width:1008px;font-size:32px;font-weight:600;color:#fff}}
+</style><div class="c1"><div class="l">{cpair(110)}<span class="tag">For Crunch members</span><h1>See the price<br><em>before you start.</em></h1>
+<p class="note">No prepay on these prices. Cancel any time.</p>{cscan(250)}</div>
+<div class="row">{tiles}</div><p class="also">Every program and price is on the Crunch page.</p></div><p class="fine">{FINE_SEX}</p></div>"""
+
+
+def crunch_tv_peptide():
+    """C-TV-2. His peptide headline, on black, with the Crunch logo and the member tag."""
+    return f"""<div class="ad tv cr"><style>{CCSS}
+.c2 .l{{position:absolute;left:96px;top:64px;width:1000px}}
+.c2 .tag{{font-size:34px;padding:10px 26px;margin-top:44px}}
+.c2 h1{{font-size:104px;margin-top:22px}}
+.c2 .grid{{display:flex;gap:56px;margin-top:34px}}.c2 .grid span{{display:flex;flex-direction:column;font-size:34px;font-weight:600}}
+.c2 .grid b{{font-family:'Plus Jakarta Sans';font-size:84px;letter-spacing:-.03em;line-height:1.05;color:{CY}}}
+.c2 .note{{color:#fff;margin-top:8px;font-size:34px}}
+.c2 .scan{{position:absolute;left:0;top:700px}}.c2 .code{{}}.c2 .scan p{{font-size:30px}}.c2 .scan small{{font-size:40px}}
+.c2 .card{{position:absolute;right:70px;top:150px;width:700px;height:714px;border-radius:28px;background:#DDF0E7 url({uri(PEPTIDE, 'image/jpeg')}) -584px 0/1280px auto no-repeat}}
+</style><div class="c2"><div class="l">{cpair(110)}<span class="tag">For Crunch members</span><h1>Yep. You&#8217;re looking<br>at a <em>peptide ad.</em></h1>
+<div class="grid"><span>Sermorelin<b>${PRICES['sermorelin']}</b></span><span>Tirzepatide<b>${PRICES['tirzepatide']}</b></span><span>Glutathione<b>${PRICES['glutathione']}</b></span></div>
+<p class="note">All every 4 weeks. No prepay.</p>{cscan(210)}</div><div class="card"></div></div>
+<p class="fine">Prescription required. 18+; GLP-1 programs 18 to 74 to start. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations.</p></div>"""
+
+
+def crunch_app_peptide():
+    """C-APP-1. Photo left under the app's chips, black panel right with both logos."""
+    return f"""<div class="ad app cr"><style>{CCSS}
+.c3 .pic{{position:absolute;left:0;top:0;width:510px;height:600px;background:#DDF0E7 url({uri(PEPTIDE, 'image/jpeg')}) -530px 0/auto 600px no-repeat}}
+.c3 .r{{position:absolute;left:540px;top:98px;width:500px}}.c3 .logo{{font-size:24px;gap:8px}}.c3 .logo img{{width:30px;height:30px}}
+.c3 .pair{{gap:12px}}.c3 .pair .x{{font-size:24px}}
+.c3 .tag{{font-size:20px;padding:6px 16px;margin-top:14px}}
+.c3 h1{{font-size:38px;margin-top:10px;white-space:nowrap}}
+.c3 .grid{{display:flex;gap:18px;margin-top:14px}}.c3 .grid span{{display:flex;flex-direction:column;font-size:20px;font-weight:600}}
+.c3 .grid b{{font-family:'Plus Jakarta Sans';font-size:46px;letter-spacing:-.03em;line-height:1.05;color:{CY}}}
+.c3 .note{{color:#fff;font-size:24px;margin-top:4px}}
+</style><div class="c3"><div class="pic"></div><div class="r">{cpair(52)}<span class="tag">For Crunch members</span>
+<h1>Yep. You&#8217;re looking<br>at a <em>peptide ad.</em></h1>
+<div class="grid"><span>Sermorelin<b>${PRICES['sermorelin']}</b></span><span>Tirzepatide<b>${PRICES['tirzepatide']}</b></span><span>Glutathione<b>${PRICES['glutathione']}</b></span></div>
+<p class="note">All every 4 weeks. No prepay.</p></div></div></div>"""
+
+
+def crunch_app_list():
+    """C-APP-2. The price list, on black, hair bottle on its colour at the left."""
+    return f"""<div class="ad app cr"><style>{CCSS}
+.c4 .pic{{position:absolute;left:0;top:0;width:430px;height:600px;background:url({png('tile-hair-on')}) center 30%/cover}}
+.c4 .r{{position:absolute;left:468px;top:98px;width:580px}}.c4 .logo{{font-size:24px;gap:8px}}.c4 .logo img{{width:30px;height:30px}}
+.c4 .pair{{gap:12px}}.c4 .pair .x{{font-size:24px}}
+.c4 .tag{{font-size:20px;padding:6px 16px;margin-top:14px}}
+.c4 h1{{font-size:40px;margin-top:10px}}
+.c4 ul{{list-style:none;margin-top:10px}}.c4 li{{font-size:25px;font-weight:600;line-height:1.3;display:flex;gap:12px;white-space:nowrap}}
+.c4 li b{{font-family:'Plus Jakarta Sans';font-weight:700;color:{CY};min-width:186px;letter-spacing:-.02em}}.c4 li i{{font-style:normal;color:#C9C9C9;font-size:20px;align-self:center}}
+</style><div class="c4"><div class="pic"></div><div class="r">{cpair(52)}<span class="tag">For Crunch members</span><h1>See the price first.</h1>
+<ul><li><b>Hair</b>from {HAIR} <i>every 4 weeks</i></li><li><b>Peptides</b>from {PEP} <i>every 4 weeks</i></li><li><b>GLP-1</b>from {GLP} <i>every 4 weeks</i></li><li><b>Sexual Health</b>from {SEX} <i>a pack</i></li></ul></div></div></div>"""
+
+
 VERSIONS = [("TV-1-grid", tv_grid), ("TV-2-hair-hero", tv_hair), ("TV-3-price-ladder", tv_ladder), ("TV-4-big-65", tv_big65),
             ("TV-5-category-words", tv_words), ("TV-6-tile-band", tv_band),
             ("APP-1-hair-headline", app_hair), ("APP-2-price-list", app_list), ("APP-3-three-categories", app_fan),
-            ("APP-4-big-65", app_big)]
+            ("APP-4-big-65", app_big),
+            ("CRUNCH-TV-1-price-ladder", crunch_tv_ladder), ("CRUNCH-TV-2-peptide", crunch_tv_peptide),
+            ("CRUNCH-APP-1-peptide", crunch_app_peptide), ("CRUNCH-APP-2-price-list", crunch_app_list)]
 
 
 def main():

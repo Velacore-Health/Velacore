@@ -46,6 +46,18 @@
   status = 301
   force = true
 
+# Dec 8 2026: the gym page became /crunch, Crunch members only. The old address forwards for good so the QR codes already on
+# the Crunch screens keep working.
+[[redirects]]
+  from = "/gym"
+  to = "/crunch"
+  status = 301
+
+[[redirects]]
+  from = "/gym.html"
+  to = "/crunch"
+  status = 301
+
 [[redirects]]
   from = "/index.html"
   to = "/"
