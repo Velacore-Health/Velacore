@@ -89,6 +89,10 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick img{{display:block;width:100%;flex:1;min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%;transition:transform .35s}}
     .cx-pick li:first-child a{{position:relative;aspect-ratio:4/5}}
     .cx-pick li:first-child span{{position:relative;z-index:1}}
+    .cx-pick li.wide{{grid-column:1 / -1}}
+    .cx-pick li.wide a{{flex-direction:row;align-items:center;height:190px}}
+    .cx-pick li.wide span{{flex:1;padding:18px}}
+    .cx-pick li.wide img{{flex:none;width:auto;height:100%;aspect-ratio:3/4;object-fit:contain;object-position:50% 50%;padding:12px 16px 12px 0;box-sizing:border-box}}
     .cx-pick li:first-child img{{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}}
     .cx-progs .lead{{color:var(--ink-soft);font-size:1.08rem;margin:0}}
     .cx-progs .tabs{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}}
@@ -144,7 +148,10 @@ CRUNCH_STYLE = f"""  <style>
       .cx-pick li:not(:first-child) a{{flex-direction:row;align-items:stretch}}
       .cx-pick li:not(:first-child) span{{flex:1;padding:22px 0 22px 22px;align-self:center}}
       .cx-pick li:not(:first-child) a{{min-height:300px}}
-      .cx-pick li:not(:first-child) img{{flex:none;width:56%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 50%;padding:14px 10px 14px 0;box-sizing:border-box}}
+      .cx-pick li.wide a{{min-height:0;height:220px}}
+      .cx-pick li.wide span{{padding-left:28px}}
+      .cx-pick li.wide b{{font-size:1.8rem}}
+      .cx-pick li:not(:first-child):not(.wide) img{{flex:none;width:56%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 50%;padding:14px 10px 14px 0;box-sizing:border-box}}
       .cx-steps ol{{grid-template-columns:repeat(3,1fr);gap:34px}}
       .cx-know .cols{{grid-template-columns:1.2fr 1fr;gap:64px}}
       .cx-band{{padding:96px 0}}
@@ -180,7 +187,7 @@ WHO = ("Velacore Health is a telehealth platform and a Crunch Fitness Perks part
 
 
 # The background colour of each tile-<group>-on.webp, read from the pictures Dec 8 2026.
-TILE_BG = {"weight": "#8A2B7B", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE"}
+TILE_BG = {"weight": "#8A2B7B", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE", "needle": "#117984"}
 
 
 def card(slug, allc):
@@ -192,6 +199,7 @@ def card(slug, allc):
 def row(slug, allc):
     """One program as a compact row, every word and price cut out of its Pricing page card, so nothing is typed twice."""
     c = card(slug, allc)
+    pic = {"form-microdosing": "microdosing-oral"}.get(slug, slug.replace("form-", ""))
     g = lambda pat: (re.search(pat, c, re.S) or [None, ""])[1]
     name, mech, price, plan = g(r"<h3>(.*?)</h3>"), g(r'<p class="tcard-mech">(.*?)</p>'), g(r'<span class="tcard-price">(.*?)</span><span class="tcard-rx">'), g(r'<p class="tcard-plan">(.*?)</p>')
     more = re.search(r'<a class="tcard-link" href="([^"]+)">(.*?)</a>', c)
@@ -199,9 +207,9 @@ def row(slug, allc):
     # charges no separate physician fee of any kind, docs/openloop-proposal-notes.md line 18. The program price still applies.
     btn = re.search(r'<a href="[^"]+" class="btn btn-primary btn-block btn-sm"[^>]*>.*?</a>', c)
     assert name and mech and price and more and btn, slug
-    assert (PUB / "images/products" / f"card-{slug}.webp").exists(), slug
-    w, h = re.search(r'card-' + re.escape(slug) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC).groups() if re.search(r'card-' + re.escape(slug) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC) else ("160", "400")
-    return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{slug}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
+    assert (PUB / "images/products" / f"card-{pic}.webp").exists(), slug
+    w, h = re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC).groups() if re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC) else ("160", "400")
+    return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{pic}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
             f'<div><h3>{name}</h3><p class="mech">{mech}</p></div>'
             f'<div><span class="tcard-price">{price}</span>' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
             f'<div class="go">{btn.group(0).replace(" btn-block", "").replace(">Start visit<", ">Start your free visit<")}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
@@ -229,11 +237,16 @@ def body():
     allc = bpg.price_cards()
     gs = groups()
     by = {p["slug"]: p for p in bp.PROGRAMS}
+    # Dec 8 2026, Dourado: "im not seeing the needle free options". The four needle-free forms get their own tile and
+    # their own group, cut from the Pricing page's form cards. They are forms of programs already counted above.
+    NEEDLE = ("needle", "Needle-free", ["form-semaglutide-oral", "form-nad-nasal", "form-nad-oral", "form-microdosing"])
+    n_progs, n_groups = sum(len(sl) for _, _, sl in gs), len(gs)
+    gs = gs + [NEEDLE]
     # Dec 8 2026, Dourado: the stacked cards ran too long. One band, the groups as tabs, each program a compact row.
     # With scripts off every group shows, each under its name.
     global PANEL_SRC
     PANEL_SRC = (PUB / "index.html").read_text(encoding="utf-8")
-    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" style="--c:{TILE_BG[k]}" aria-controls="goal-{k}" aria-selected="false">{n}<small>{len(sl)} program{"s" if len(sl) > 1 else ""}</small></button>' for k, n, sl in gs)
+    tabs = "".join(f'<button type="button" role="tab" data-k="{k}" style="--c:{TILE_BG[k]}" aria-controls="goal-{k}" aria-selected="false">{n}<small>{len(sl)} {"option" if k == "needle" else "program"}{"s" if len(sl) > 1 else ""}</small></button>' for k, n, sl in gs)
     progs = (f'<div class="tabs" role="tablist" aria-label="Program groups" style="--n:{len(gs)}">{tabs}</div>'
              + "".join(f'<div class="cx-panel" id="goal-{k}" data-k="{k}" role="tabpanel"><h3>{n}</h3>' + "".join(row(s, allc) for s in sl) + "</div>" for k, n, sl in gs))
     save = chr(36) + str(max(int(x) for x in re.findall(r"Save \$(\d+) over 12 weeks", progs)))  # read off the cards, never typed
@@ -242,9 +255,12 @@ def body():
     tiles = ""
     for k, n, sl in gs:
         # The Weight tile is Dourado's own Gemini picture of two filled vials, Dec 8 2026; it fills the whole tile.
-        src, w, h, bg = ("images/crunch-weight-duo.webp", 900, 1200, "#8A2B7B") if k == "weight" else (f"images/products/tile-{k}-on.webp", 600, 800, TILE_BG[k])  # the colours also colour the group buttons below
+        src, w, h, bg = ("images/crunch-weight-duo.webp", 900, 1200, "#8A2B7B") if k == "weight" else (f"images/products/tile-{'needlefree' if k == 'needle' else k}-on.webp", 600, 800, TILE_BG[k])  # the colours also colour the group buttons below
         assert (PUB / src).exists(), src
-        tiles += (f'<li><a href="#goal-{k}" style="--c:{bg}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")}</small></span>'
+        if k == "needle":
+            src, w, h = "images/products/tile-needlefree-on.webp", 600, 800
+        small = "Tablets, drops and sprays" if k == "needle" else ", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")
+        tiles += (f'<li{" class=wide" if k == "needle" else ""}><a href="#goal-{k}" style="--c:{bg}"><span><b>{n}</b><small>{small}</small></span>'
                   f'<img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)
     know = "".join(f"<li>{x}</li>" for x in KNOW)
@@ -266,7 +282,7 @@ def body():
     </div></section>
     <section class="cx-band cx-progs on-cream" id="crunch-prices"><div class="container">
       <h2>Programs and prices</h2>
-      <p class="lead">{sum(len(sl) for _, _, sl in gs)} programs in {len(gs)} groups. Pick a group to see its programs.</p>
+      <p class="lead">{n_progs} programs in {n_groups} groups, plus needle-free options. Pick a group to see its programs.</p>
       {progs}
       <p class="note">Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
     </div></section>
