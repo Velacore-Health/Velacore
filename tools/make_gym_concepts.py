@@ -487,9 +487,9 @@ def crunch_tv_members():
 .c9 .logo{{font-size:52px}}.c9 .logo img{{width:64px;height:64px}}
 .c9 h1{{font-size:104px;line-height:1.02;margin-top:26px;white-space:nowrap}}
 .c9 .sub{{color:#fff;font-size:40px;font-weight:600;margin-top:18px}}
-.c9 .scan{{position:absolute;left:0;top:606px;display:flex;align-items:center;gap:36px}}
+.c9 .scan{{position:absolute;left:0;top:606px;display:flex;align-items:flex-end;gap:36px;white-space:nowrap}}
 .c9 .scan .code{{background:#fff;padding:14px;border-radius:14px;box-shadow:0 0 0 6px {CY}}}
-.c9 .scan p{{font-size:44px;font-weight:600;margin:0}}.c9 .scan small{{display:block;font-size:46px;font-weight:700}}
+.c9 .scan p{{font-size:40px;font-weight:600;margin:0;line-height:1.1}}.c9 .scan small{{display:block;font-family:'Plus Jakarta Sans';font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:10px}}
 </style><div class="c9"><div class="l">{cpair(150)}<h1>Crunch members<br><em>save up to ${best}.</em></h1>
 <p class="sub">On a 12-week plan, paid up front.</p>
 <div class="scan"><div class="code" style="width:290px;height:290px">{qr.svg(CURL, module=1)}</div><p>Scan to see every price<small>velacorehealth.com/crunch</small></p></div></div></div>
@@ -497,22 +497,27 @@ def crunch_tv_members():
 
 
 def crunch_app_members():
-    """C-APP-4. The same idea for the app listing. Dec 8 2026, Dourado: fill the right side, Crunch logo much bigger and
-    more branded. Words start at x 650, right of the app's red badge; the headline sits below its bookmark; the orange
-    bar starts below the badge."""
+    """C-APP-4. Dec 8 2026, Dourado: no orange bar; Velacore on the left over the picture, the Crunch logo and the words on
+    the right, the web address on it, and a from price. The from price is the hair one, so it says hair.
+    The top right corner stays clear for the app's bookmark; words start at x 650, right of its red badge."""
     _, best = _save_cols()
+    ring = max(4, round(150 * .035))
     return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
 .c10 .pic{{position:absolute;left:0;top:-10px;width:660px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -440px 0/auto 620px no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 80%,transparent 100%)}}
-.c10 .r{{position:absolute;left:650px;top:90px;width:420px}}.c10 .logo{{font-size:23px;gap:8px;line-height:1.15}}.c10 .logo img{{width:28px;height:28px}}
-.c10 .pair{{gap:14px;align-items:flex-start}}.c10 .pair .x{{font-size:24px;margin-top:0}}.c10 .pair .vl{{margin-top:0;gap:0}}.c10 .pair .vl i{{font-size:16px !important}}
-.c10 h1{{font-size:49px;line-height:1.04;margin-top:14px;white-space:nowrap}}
-.c10 .sub{{color:#fff;font-size:23px;font-weight:600;margin-top:10px}}
-.c10 .bar{{position:absolute;left:0;right:0;top:468px;height:132px;background:{CY};color:#0B0B0B;font-family:'Plus Jakarta Sans';font-weight:700;font-size:22px;padding:10px 0 0 650px;box-sizing:border-box}}
-</style><div class="c10"><div class="pic"></div><div class="r">{cpair(88)}
+.c10 .vc{{position:absolute;left:40px;top:92px}}.c10 .logo{{font-size:27px;gap:9px}}.c10 .logo img{{width:34px;height:34px}}
+.c10 .r{{position:absolute;left:650px;top:90px;width:420px}}
+.c10 .cl{{display:block;border-radius:50%;box-sizing:content-box;background:#000;border:{ring}px solid {CY}}}
+.c10 h1{{font-size:47px;line-height:1.04;margin-top:10px;white-space:nowrap}}
+.c10 .sub{{color:#fff;font-size:22px;font-weight:600;margin-top:8px}}
+.c10 .from{{color:#fff;font-size:22px;font-weight:600;margin-top:4px}}
+.c10 .web{{font-family:'Plus Jakarta Sans';font-weight:700;font-size:29px;letter-spacing:-.01em;color:{CY};margin-top:12px}}
+</style><div class="c10"><div class="pic"></div><div class="vc">{WLOGO}</div><div class="r">
+<img class="cl" src="{uri(CLOGO, "image/png")}" width="150" height="150" alt="">
 <h1>Crunch members<br><em>save up to ${best}.</em></h1>
-<p class="sub">On a 12-week plan, paid up front.</p></div>
-<div class="bar">Sermorelin, Tirzepatide, Glutathione</div></div></div>"""
+<p class="sub">On a 12-week plan, paid up front.</p>
+<p class="from">Hair programs from {HAIR} every 4 weeks.</p>
+<p class="web">velacorehealth.com/crunch</p></div></div></div>"""
 
 
 VERSIONS = [("TV-1-grid", tv_grid), ("TV-2-hair-hero", tv_hair), ("TV-3-price-ladder", tv_ladder), ("TV-4-big-65", tv_big65),
