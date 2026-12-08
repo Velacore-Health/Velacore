@@ -9,7 +9,11 @@ Every price is read from the data, never typed here. Rules from vc-reviewer Dec 
 - Every price carries its own terms: Hair every 4 weeks, no prepay; Sexual Health per pack; no shared "every 4 weeks"
   line under a list that holds Women's HRT, which is billed every 12 weeks.
 - Sexual Health is 21 and over, so any picture that names it says so in the fine print.
-- No prescription in a headline, no month, no outcome words.
+- No prescription in a headline, no outcome words. A price never reads per month; it reads every 4 weeks.
+Rules changed by Dourado, Dec 8 2026, in his words "Yes, change rules", for the Crunch ads and the Crunch page:
+- The 12-week plan may be called the 3-month plan. The Crunch page and the app listing text say that it is 12 weeks.
+- A headline may say "Crunch members save up to" the real saving with no same-prices line on the ad. The Crunch page
+  says prices are the same for everyone. Still never written: exclusive, member price, discount, deal, special.
 """
 import base64
 import json
@@ -507,9 +511,9 @@ def crunch_app_members():
     return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
 .c10 .pic{{position:absolute;left:0;top:-10px;width:660px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -440px 0/auto 620px no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 80%,transparent 100%)}}
-.c10 .vc{{position:absolute;left:40px;top:92px}}.c10 .logo{{font-size:27px;gap:9px}}.c10 .logo img{{width:34px;height:34px}}
-.c10 .r{{position:absolute;left:650px;top:90px;width:420px}}
-.c10 .cl{{display:block;border-radius:50%;box-sizing:content-box;background:#000;border:{ring}px solid {CY}}}
+.c10 .vc{{position:absolute;left:24px;top:94px}}.c10 .logo{{font-size:27px;gap:9px}}.c10 .logo img{{width:34px;height:34px}}
+.c10 .r{{position:absolute;left:650px;top:92px;width:406px}}
+.c10 .cl{{display:block;margin-left:auto;border-radius:50%;box-sizing:content-box;background:#000;border:{ring}px solid {CY}}}
 .c10 h1{{font-size:47px;line-height:1.04;margin-top:10px;white-space:nowrap}}
 .c10 .sub{{color:#fff;font-size:22px;font-weight:600;margin-top:8px}}
 .c10 .from{{color:#fff;font-size:22px;font-weight:600;margin-top:4px}}

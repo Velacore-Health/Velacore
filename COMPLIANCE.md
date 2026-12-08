@@ -198,6 +198,15 @@ $30 multi of the $30/$50 doctor cost — plus the flat $35 shipping.)
 - [ ] Confirm the JotForm intake terms + payment processor mirror the Refund Policy (fee non-refundable).
 - [ ] Site fully public (no password) before the LegitScript scan of the public surface.
 
+## Crunch campaign wording, Dourado's decisions Dec 8 2026
+
+Decided by Dourado on Dec 8 2026, in chat, "Yes, change rules". These apply to the Crunch ads, the Crunch app listing and `public/crunch.html` only.
+
+- The 12-week plan may be called the 3-month plan on the ads and the page. Wherever the plan is sold, the page and the app listing text state that the 3-month plan is 12 weeks, paid up front. Prices still read every 4 weeks, never per month.
+- An ad headline may read "Crunch members save up to" the real 12-week saving, with no same-prices line on the ad itself. The Crunch page states that prices are the same for everyone.
+- Up-front dollar amounts stay off the ads and are shown on the Crunch page and in the app listing text.
+- Still never written anywhere: exclusive, member price, member discount, deal, special, or any crossed-out price. Those would need a Crunch-only price or code from OpenLoop in writing.
+
 ## Image slots to fill (search the HTML for `img-slot`)
 
 Hero visual · provider headshot · five treatment photos. Each is a dashed placeholder you replace
