@@ -70,7 +70,9 @@
     .cx-pick b{display:block;font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.08;letter-spacing:-.02em}
     .cx-pick small{display:block;font-size:.92rem;line-height:1.35;color:#fff;margin-top:6px}
     .cx-pick img{display:block;width:100%;flex:1;min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%;transition:transform .35s}
-    .cx-pick li:first-child img{aspect-ratio:4/3}
+    .cx-pick li:first-child a{position:relative;aspect-ratio:4/5}
+    .cx-pick li:first-child span{position:relative;z-index:1}
+    .cx-pick li:first-child img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}
     .cx-progs .tabs{display:flex;gap:4px;overflow-x:auto;margin:18px -24px 0;padding:0 24px;border-bottom:1px solid var(--line-strong);scrollbar-width:none}
     .cx-progs .tabs::-webkit-scrollbar{display:none}
     .cx-progs .tabs button{flex:none;min-height:48px;padding:0 14px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;font:600 1.02rem var(--body);color:var(--ink-soft);cursor:pointer;white-space:nowrap}
@@ -114,7 +116,7 @@
       .cx-progs .tabs{margin:18px 0 0;padding:0}
       .cx-pick ul{grid-template-columns:1.25fr 1fr 1fr;gap:16px}
       .cx-pick li:first-child{grid-column:1;grid-row:1 / span 2}
-      .cx-pick li:first-child img{aspect-ratio:auto}
+      .cx-pick li:first-child a{aspect-ratio:auto}
       .cx-pick li:first-child b{font-size:2.2rem}.cx-pick li:first-child small{font-size:1.05rem}
       .cx-pick li:not(:first-child) a{flex-direction:row;align-items:stretch}
       .cx-pick li:not(:first-child) span{flex:1;padding:22px 0 22px 22px;align-self:center}
@@ -180,7 +182,7 @@
     </section>
     <section class="cx-band cx-pick" id="crunch-programs"><div class="container">
       <h2>What are you here for</h2>
-      <ul><li><a href="#goal-weight" style="--c:#89307C"><span><b>Weight</b><small>Microdosing GLP-1, Semaglutide, Tirzepatide</small></span><img src="images/products/tile-weight-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-sexual" style="--c:#8F3059"><span><b>Sexual and women's health</b><small>Sexual Health, Women's HRT</small></span><img src="images/products/tile-sexual-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-hair" style="--c:#AB4D1C"><span><b>Hair</b><small>Men's Hair Loss, Women's Hair Loss</small></span><img src="images/products/tile-hair-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-hormone" style="--c:#1A74A4"><span><b>Hormone support</b><small>Sermorelin</small></span><img src="images/products/tile-hormone-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-vitality" style="--c:#5A54BE"><span><b>Vitality</b><small>NAD+, Glutathione, B12 MIC, L&#8209;Carnitine</small></span><img src="images/products/tile-vitality-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li></ul>
+      <ul><li><a href="#goal-weight" style="--c:#8A2B7B"><span><b>Weight</b><small>Microdosing GLP-1, Semaglutide, Tirzepatide</small></span><img src="images/crunch-weight-duo.webp" width="900" height="1200" alt="" loading="lazy" /></a></li><li><a href="#goal-sexual" style="--c:#8F3059"><span><b>Sexual and women's health</b><small>Sexual Health, Women's HRT</small></span><img src="images/products/tile-sexual-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-hair" style="--c:#AB4D1C"><span><b>Hair</b><small>Men's Hair Loss, Women's Hair Loss</small></span><img src="images/products/tile-hair-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-hormone" style="--c:#1A74A4"><span><b>Hormone support</b><small>Sermorelin</small></span><img src="images/products/tile-hormone-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li><li><a href="#goal-vitality" style="--c:#5A54BE"><span><b>Vitality</b><small>NAD+, Glutathione, B12 MIC, L&#8209;Carnitine</small></span><img src="images/products/tile-vitality-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li></ul>
     </div></section>
     <section class="cx-band cx-progs on-cream" id="crunch-prices"><div class="container">
       <h2>Programs and prices</h2>

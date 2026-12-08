@@ -87,7 +87,9 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick b{{display:block;font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.08;letter-spacing:-.02em}}
     .cx-pick small{{display:block;font-size:.92rem;line-height:1.35;color:#fff;margin-top:6px}}
     .cx-pick img{{display:block;width:100%;flex:1;min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%;transition:transform .35s}}
-    .cx-pick li:first-child img{{aspect-ratio:4/3}}
+    .cx-pick li:first-child a{{position:relative;aspect-ratio:4/5}}
+    .cx-pick li:first-child span{{position:relative;z-index:1}}
+    .cx-pick li:first-child img{{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}}
     .cx-progs .tabs{{display:flex;gap:4px;overflow-x:auto;margin:18px -24px 0;padding:0 24px;border-bottom:1px solid var(--line-strong);scrollbar-width:none}}
     .cx-progs .tabs::-webkit-scrollbar{{display:none}}
     .cx-progs .tabs button{{flex:none;min-height:48px;padding:0 14px;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;font:600 1.02rem var(--body);color:var(--ink-soft);cursor:pointer;white-space:nowrap}}
@@ -131,7 +133,7 @@ CRUNCH_STYLE = f"""  <style>
       .cx-progs .tabs{{margin:18px 0 0;padding:0}}
       .cx-pick ul{{grid-template-columns:1.25fr 1fr 1fr;gap:16px}}
       .cx-pick li:first-child{{grid-column:1;grid-row:1 / span 2}}
-      .cx-pick li:first-child img{{aspect-ratio:auto}}
+      .cx-pick li:first-child a{{aspect-ratio:auto}}
       .cx-pick li:first-child b{{font-size:2.2rem}}.cx-pick li:first-child small{{font-size:1.05rem}}
       .cx-pick li:not(:first-child) a{{flex-direction:row;align-items:stretch}}
       .cx-pick li:not(:first-child) span{{flex:1;padding:22px 0 22px 22px;align-self:center}}
@@ -231,9 +233,11 @@ def body():
     # the colour, the first group large. The colour is the picture's own background, so tile and picture are one piece.
     tiles = ""
     for k, n, sl in gs:
-        assert (PUB / "images/products" / f"tile-{k}-on.webp").exists(), k
-        tiles += (f'<li><a href="#goal-{k}" style="--c:{TILE_BG[k]}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")}</small></span>'
-                  f'<img src="images/products/tile-{k}-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li>')
+        # The Weight tile is Dourado's own Gemini picture of two filled vials, Dec 8 2026; it fills the whole tile.
+        src, w, h, bg = ("images/crunch-weight-duo.webp", 900, 1200, "#8A2B7B") if k == "weight" else (f"images/products/tile-{k}-on.webp", 600, 800, TILE_BG[k])
+        assert (PUB / src).exists(), src
+        tiles += (f'<li><a href="#goal-{k}" style="--c:{bg}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")}</small></span>'
+                  f'<img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)
     know = "".join(f"<li>{x}</li>" for x in KNOW)
     return f"""<main class="cx">
