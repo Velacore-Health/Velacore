@@ -1,5 +1,7 @@
 # Crunch Deals listing against Thrive, Dec 3 2026
 
+
+Superseded Dec 8 2026: the listing text now lives in docs/crunch-app-listing.md. The no 3-month plan needed and no prepay wording below is not used with the Dec 8 pictures.
 Draft by vc-ads. Drafts only, nothing sent. Gym placements do not wait for LegitScript, Dourado Nov 30 2026, but they still need live intake links and a vc-reviewer PASS. Prices checked against .claude/skills/vc-site-audit/audit-config.json planned_prices: Tirzepatide 249, Semaglutide 209, Microdosing 179, NAD+ 229, Glutathione 145, Sermorelin 229. All every 4 weeks, month to month, no prepay. No discount, gift or member code in any option. The word prescription is out of every headline, title, badge and description. The one small legal line is vc-reviewer's call and is left out.
 
 ## A. Honest competitive position

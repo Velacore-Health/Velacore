@@ -211,7 +211,7 @@ def row(slug, allc):
     btn = re.search(r'<a href="[^"]+" class="btn btn-primary btn-block btn-sm"[^>]*>.*?</a>', c)
     assert name and mech and price and more and btn, slug
     # vc-reviewer Dec 8 2026: free needs its condition beside the button. Labs for Women's HRT are paid by the patient.
-    free = ('<small class="fine">No separate visit fee. The program price applies' + (", and labs are extra" if "hrt" in slug else "") + ".</small>") if ">Start visit<" in btn.group(0) else ""
+    free = ('<small class="fine">No separate visit fee. The program price applies' + (", and labs are extra" if "hrt" in slug else "") + ". Refunded in full if not prescribed.</small>") if ">Start visit<" in btn.group(0) else ""
     assert (PUB / "images/products" / f"card-{pic}.webp").exists(), slug
     w, h = re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC).groups() if re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC) else ("160", "400")
     return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{pic}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
