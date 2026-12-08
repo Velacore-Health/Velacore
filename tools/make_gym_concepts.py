@@ -421,18 +421,18 @@ def _plans(slug):
 
 
 def _save_cols():
-    """vc-reviewer Dec 8 2026: the price payable with no prepay leads, nothing is crossed out, the 12-week plan sits under it with its up-front charge and its saving."""
+    """Dec 8 2026, Dourado: no up-front amounts on the ad, too much to read; they are on the Crunch page. The price payable
+    with no prepay still leads, and the saving names the 12-week plan."""
     out, best = "", 0
     for slug, name in (("sermorelin", "Sermorelin"), ("tirzepatide", "Tirzepatide"), ("glutathione", "Glutathione")):
         m, w, up, sv = _plans(slug)
         best = max(best, sv)
-        out += (f'<span>{name}<b>${m}</b><i>every 4 weeks, no prepay</i>'
-                f'<u>12-week plan<br>{up} up front<br>${w} per 4 weeks<br><em>Save ${sv}</em></u></span>')
+        out += f'<span>{name}<b>${m}</b><i>every 4 weeks, no prepay</i><em>Save ${sv}</em><u>on the 12-week plan</u></span>'
     return out, best
 
 
-# Wording from the refund policy; what the plan renews into is still open with OpenLoop, so no term is stated. vc-reviewer Dec 8 2026.
-SAVE_NOTE = "12-week plans renew automatically unless you change or cancel before the renewal date. Same prices for everyone."
+# Wording from the refund policy; what the plan renews into is still open with OpenLoop, so no term is stated.
+SAVE_NOTE = "12-week plans are paid up front and renew. Every price is on the Crunch page."
 
 
 def crunch_tv_save():
@@ -440,15 +440,15 @@ def crunch_tv_save():
     cols, best = _save_cols()
     return f"""<div class="ad tv cr" style="background:#111 url({uri(CTRIO, 'image/jpeg')}) center/cover"><style>{CCSS}
 .c7 .l{{position:absolute;left:96px;top:56px;width:1040px}}
-.c7 h1{{font-size:70px;margin-top:26px}}
-.c7 .grid{{display:flex;gap:30px;margin-top:20px}}.c7 .grid span{{display:flex;flex-direction:column;font-size:32px;font-weight:600;width:270px}}
-.c7 .grid b{{font-family:'Plus Jakarta Sans';font-size:84px;letter-spacing:-.03em;line-height:1;color:{CY};margin-top:2px}}
+.c7 h1{{font-size:82px;margin-top:30px}}
+.c7 .grid{{display:flex;gap:30px;margin-top:30px}}.c7 .grid span{{display:flex;flex-direction:column;font-size:34px;font-weight:600;width:270px}}
+.c7 .grid b{{font-family:'Plus Jakarta Sans';font-size:88px;letter-spacing:-.03em;line-height:1;color:#fff;margin-top:2px}}
 .c7 .grid i{{font-style:normal;font-size:22px;font-weight:600;color:#fff;margin-top:2px}}
-.c7 .grid u{{text-decoration:none;font-size:25px;font-weight:500;line-height:1.24;color:#fff;margin-top:12px;padding-top:10px;border-top:3px solid {CY}}}
-.c7 .grid u em{{font-style:normal;font-weight:700;color:{CY}}}
-.c7 .note{{color:#fff;margin-top:14px;font-size:24px;line-height:1.25;max-width:860px}}
+.c7 .grid em{{font-style:normal;font-family:'Plus Jakarta Sans';font-weight:700;font-size:44px;line-height:1;color:{CY};margin-top:16px;padding-top:14px;border-top:3px solid {CY}}}
+.c7 .grid u{{text-decoration:none;font-size:22px;font-weight:600;color:#fff;margin-top:4px}}
+.c7 .note{{color:#fff;margin-top:20px;font-size:24px;line-height:1.25;max-width:860px}}
 .c7 .scan{{position:absolute;left:0;top:780px}}.c7 .scan p{{font-size:28px}}.c7 .scan small{{font-size:38px}}
-</style><div class="c7"><div class="l">{cpair(92)}<h1>Save up to <em>${best}</em><br>when you prepay 12 weeks.</h1>
+</style><div class="c7"><div class="l">{cpair(92)}<h1>Save up to <em>${best}</em><br>on a 12-week plan.</h1>
 <div class="grid">{cols}</div>
 <p class="note">{SAVE_NOTE}</p>{cscan(140)}</div></div>
 <p class="fine">Prescription required. 18+; GLP-1 programs 18 to 74 to start. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations.</p></div>"""
@@ -460,22 +460,20 @@ def crunch_app_save():
     for slug, name in (("sermorelin", "Sermorelin"), ("tirzepatide", "Tirzepatide"), ("glutathione", "Glutathione")):
         m, w, up, sv = _plans(slug)
         best = max(best, sv)
-        rows += (f'<div><span>{name}</span><b>${m}</b><i>every 4 weeks, no prepay</i>'
-                 f'<u>12-week plan: {up} up front, ${w} per 4 weeks. <em>Save ${sv}</em></u></div>')
+        rows += f'<div><span>{name}</span><b>${m}</b><em>Save ${sv} on 12 weeks</em><i>every 4 weeks, no prepay</i></div>'
     return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
 .c8 .pic{{position:absolute;left:0;top:-10px;width:660px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -440px 0/auto 620px no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 80%,transparent 100%)}}
 .c8 .r{{position:absolute;left:650px;top:94px;width:420px}}.c8 .logo{{font-size:21px;gap:7px}}.c8 .logo img{{width:26px;height:26px}}
 .c8 .pair{{gap:9px}}.c8 .pair .x{{font-size:20px}}
-.c8 h1{{font-size:30px;line-height:1.08;margin-top:8px}}
-.c8 .rows div{{margin-top:8px}}.c8 .rows span{{display:inline-block;width:112px;font-size:17px;font-weight:600;color:#fff}}
-.c8 .rows b{{font-family:'Plus Jakarta Sans';font-size:27px;letter-spacing:-.02em;line-height:1;color:{CY};margin-right:8px}}
-.c8 .rows i{{font-style:normal;font-size:14px;font-weight:600;color:#fff}}
-.c8 .rows u{{display:block;text-decoration:none;font-size:13.5px;font-weight:500;color:#fff;margin-top:1px;white-space:nowrap}}
-.c8 .rows u em{{font-style:normal;font-weight:700;color:{CY}}}
-.c8 .note{{color:#fff;font-size:13px;margin-top:10px;line-height:1.25}}
+.c8 h1{{font-size:28px;line-height:1.1;margin-top:10px}}
+.c8 .rows div{{margin-top:12px}}.c8 .rows span{{display:inline-block;width:114px;font-size:19px;font-weight:600;color:#fff}}
+.c8 .rows b{{font-family:'Plus Jakarta Sans';font-size:32px;letter-spacing:-.02em;line-height:1;color:#fff;margin-right:10px}}
+.c8 .rows em{{font-style:normal;font-weight:700;font-size:17px;color:{CY}}}
+.c8 .rows i{{display:block;font-style:normal;font-size:15px;font-weight:500;color:#fff;margin-top:1px}}
+.c8 .note{{color:#fff;font-size:14px;margin-top:14px;line-height:1.25}}
 </style><div class="c8"><div class="pic"></div><div class="r">{cpair(38)}
-<h1>Save up to <em>${best}</em><br>when you prepay<br>12 weeks.</h1>
+<h1>Save up to <em>${best}</em><br>on a 12-week plan.</h1>
 <div class="rows">{rows}</div>
 <p class="note">{SAVE_NOTE}</p></div></div></div>"""
 
