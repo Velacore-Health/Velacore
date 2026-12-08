@@ -305,7 +305,7 @@ def form_cards():
     out.append(card(sema, "Semaglutide oral", "products/semaglutide-oral.webp", "Semaglutide oral bottle",
                     re.sub(r"\s*\$\d+ every 4 weeks\.?$", "", line),
                     f'<span class="tcard-price">{oral["price"]} <small>{bp.PERIOD}, oral form</small></span>',
-                    "Month to month. " + oral["note"].split(". ")[-1], "programs/semaglutide.html#forms", "semaglutide-oral"))
+                    bp.form12_line(sema, "oral") or "Month to month. " + oral["note"].split(". ")[-1], "programs/semaglutide.html#forms", "semaglutide-oral", CARD_BUTTON))
     nad = progs["nad"]
     for name, img, line in nad["forms"]:
         if name == "Injection":
@@ -367,7 +367,7 @@ def pricing_main(a, faq_html):
     </section>
     <section class="section pr-cards">
       <div class="container">
-        <div class="section-head center"><h2>Programs and prices</h2><p class="section-sub">Pay month to month or choose a 3-month plan, which is 12 weeks paid up front. A licensed clinician decides whether a program is appropriate for you.</p></div>
+        <div class="section-head center"><h2>Programs and prices</h2><p class="section-sub">Pay month to month or choose a 3-month plan. A licensed clinician decides whether a program is appropriate for you.</p></div>
         {price_cards()}
         <p class="treat-note">{sec["Programs and prices"][1]} Product images are illustrations. Your medication is prepared and labeled by a licensed pharmacy and may look different.</p>
       </div>

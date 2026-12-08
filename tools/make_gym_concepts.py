@@ -497,7 +497,7 @@ def crunch_tv_members():
 .c9 .scan .code{{background:#fff;padding:14px;border-radius:14px;box-shadow:0 0 0 6px {CY}}}
 .c9 .scan p{{font-size:40px;font-weight:600;margin:0;line-height:1.1}}.c9 .scan small{{display:block;font-family:'Plus Jakarta Sans';font-size:66px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:10px}}
 </style><div class="c9"><div class="l">{cpair(150)}<h1>Crunch members<br><em>save up to ${best}.</em></h1>
-<p class="sub">On a 3-month plan, paid up front.</p>
+<p class="sub">On a 3-month plan.</p>
 <div class="scan"><div class="code" style="width:290px;height:290px">{qr.svg(CURL, module=1)}</div><p>Scan to see every price<small>velacorehealth.com/crunch</small></p></div></div></div>
 <p class="fine">Prescription required. 18+; GLP-1 programs 18 to 74 to start. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations.</p></div>"""
 
@@ -521,7 +521,7 @@ def crunch_app_members():
 </style><div class="c10"><div class="pic"></div><div class="vc">{WLOGO}</div><div class="r">
 <img class="cl" src="{uri(CLOGO, "image/png")}" width="150" height="150" alt="">
 <h1>Crunch members<br><em>save up to ${best}.</em></h1>
-<p class="sub">On a 3-month plan, paid up front.</p>
+<p class="sub">On a 3-month plan.</p>
 <p class="from">Peptides from {PEP} every 4 weeks.</p>
 <p class="web">velacorehealth.com/crunch</p></div></div></div>"""
 

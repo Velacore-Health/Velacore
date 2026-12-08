@@ -76,6 +76,9 @@ PROGRAMS = [
             {"id": "monthly", "label": "Injection, month to month", "price": "$209", "unit": "/4 wks", "note": "$209 every 4 weeks. Cancel any time."},
             {"id": "12week", "label": "Injection, 3-month plan", "price": "$199", "unit": "/4 wks", "note": "$597 charged up front, shipped every 4 weeks."},
             {"id": "oral", "label": "Oral, month to month", "price": "$259", "unit": "/4 wks", "note": "$259 every 4 weeks for the oral form, taken by mouth daily. Cancel any time."},
+            # Dec 8 2026, Dourado: "Yes, add it". Nov 12 Agile proposal, docs/openloop-proposal-notes.md: oral, 12 week plan,
+            # $239 per 4 weeks, $717 up front. "of" names the month to month plan of the same form.
+            {"id": "oral12", "of": "oral", "label": "Oral, 3-month plan", "price": "$239", "unit": "/4 wks", "note": "$717 charged up front, shipped every 4 weeks."},
         ],
         "what_h": "What semaglutide is",
         "what": [
@@ -316,13 +319,18 @@ def price_line(p):
     return f'From ${min(int(x["price"].lstrip("$")) for x in p["plans"])} a pack'
 
 
-def saving(p):
+def prepaid(pl):
+    """A plan charged up front for 12 weeks: the program's own, or a form's own such as Semaglutide oral."""
+    return pl["id"] == "12week" or bool(pl.get("of"))
+
+
+def saving(p, pl=None):
     """Nov 20 2026, Dourado: what the 3-month plan saves against month to month over the same 12 weeks, in whole
     dollars: three month to month charges minus the up-front charge. None when a program lacks either plan or the
     3-month plan costs no less. Shown in dollars, not a percentage: the dollar figure is the larger number on every
     program, and it is exact."""
-    m = next((x for x in p["plans"] if x["id"] == "monthly"), None)
-    w = next((x for x in p["plans"] if x["id"] == "12week"), None)
+    m = next((x for x in p["plans"] if x["id"] == (pl["of"] if pl and pl.get("of") else "monthly")), None)
+    w = pl if pl and pl.get("of") else next((x for x in p["plans"] if x["id"] == "12week"), None)
     up = w and re.match(r"^\$(\d+) charged up front", w["note"])
     if not (m and up):
         return None
@@ -330,10 +338,10 @@ def saving(p):
     return n if n > 0 else None
 
 
-def save_line(p, basis=False):
+def save_line(p, basis=False, pl=None):
     """The words that go with the saving. The cards use the short line, where the month to month price sits right
     above it; the Start page row and the program page note name the basis, as vc-reviewer advised Nov 20 2026."""
-    n = saving(p)
+    n = saving(p, pl)
     if not n:
         return ""
     return f"Save ${n} over 12 weeks compared with month to month." if basis else f"Save ${n} over 12 weeks."
@@ -342,7 +350,7 @@ def save_line(p, basis=False):
 def week12_note(pl):
     """Dec 8 2026, Dourado: the plan is named the 3-month plan, so its note says first that it is 12 weeks, as
     COMPLIANCE.md asks wherever the plan is sold. A note that already opens with 12 weeks is left as written."""
-    if pl["id"] != "12week" or pl["note"].startswith("12 weeks"):
+    if not prepaid(pl) or pl["note"].startswith("12 weeks"):
         return pl["note"]
     return "12 weeks. " + pl["note"]
 
@@ -352,9 +360,14 @@ def best_value(p, pl):
     return ' <em class="plan-badge">Best value</em>' if pl["id"] == "12week" and saving(p) else ""
 
 
+def best_value_start(p, pl):
+    """On a Start page every plan shown is for one form, so that form's 3-month plan carries the badge."""
+    return ' <em class="plan-badge">Best value</em>' if prepaid(pl) and saving(p, pl) else ""
+
+
 def plan_note(p, pl):
     """A plan's note for the program page price box; the 3-month plan's note ends with what it saves."""
-    return week12_note(pl) + (f" {save_line(p, True)}" if pl["id"] == "12week" and save_line(p) else "")
+    return week12_note(pl) + (f" {save_line(p, True, pl)}" if prepaid(pl) and save_line(p, True, pl) else "")
 
 
 def week12_line(p, oral=True):
@@ -364,6 +377,15 @@ def week12_line(p, oral=True):
         return f'3-month plan from {w["price"]} per 4 weeks.'
     up = re.match(r"^(\$\d+) charged up front", w["note"]).group(1)
     return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p)}" if save_line(p) else "") + ("".join(f' Oral form {x["price"]} {PERIOD}.' for x in p["plans"] if x["id"] == "oral") if oral else "")
+
+
+def form12_line(p, of):
+    """Dec 8 2026: the 3-month plan line for a form with its own prices, such as Semaglutide oral, read from its plan."""
+    w = next((x for x in p["plans"] if x.get("of") == of), None)
+    if not w:
+        return ""
+    up = re.match(r"^(\$\d+) charged up front", w["note"]).group(1)
+    return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p, pl=w)}" if save_line(p, pl=w) else "")
 
 
 def injection(p):
@@ -615,7 +637,7 @@ def plan_thumb(p, pl):
     thumbs = ROOT / "public" / "images" / "products" / "thumbs"
     if not (thumbs / f"{p['slug']}-full.webp").exists():
         return ""
-    own = f"{p['slug']}-{pl['id']}-full.webp"
+    own = f"{p['slug']}-{pl.get('of', pl['id'])}-full.webp"
     return f' data-thumb="../images/products/thumbs/{own if (thumbs / own).exists() else p["slug"] + "-full.webp"}"'
 
 
@@ -625,11 +647,11 @@ def plan_bar(p, pl):
     forms = {plan: label for suffix, label, plan, _ in choices(p) if suffix and plan != p["plans"][0]["id"]}
     if pl["id"] in forms:
         inner = f'<b>{pl["price"]} {PERIOD_NB}</b><small>{p["name"]}, {pl["label"].split(",")[0].lower()} form</small>'
-    elif pl["id"] == "12week" and pl.get("from"):
+    elif prepaid(pl) and pl.get("from"):
         inner = f'<b>From {pl["price"]} per 4&nbsp;weeks</b><small>3-month plan, charged up front</small>'
-    elif pl["id"] == "12week" and re.match(r"^(\$\d+) charged up front", pl["note"]):
+    elif prepaid(pl) and re.match(r"^(\$\d+) charged up front", pl["note"]):
         up = re.match(r"^(\$\d+) charged up front", pl["note"]).group(1)
-        inner = f'<b>{pl["price"]} per 4&nbsp;weeks</b><small>3-month plan, {up} up front</small>'
+        inner = f'<b>{pl["price"]} per 4&nbsp;weeks</b><small>{"Oral, " if pl.get("of") == "oral" else ""}3-month plan, {up} up front</small>'
     else:
         s = mcta_price(p)
         inner = s[len('<span class="mcta-price">'):-len("</span>")]
@@ -641,10 +663,14 @@ def start_plans(p, suffix="", plan_id=None):
     Semaglutide oral, is left out because that form has its own Start page, and that form's page has no picker since
     it has one plan. A form sold at the program's own plans, such as the NAD+ nasal spray, gets the same picker; the
     pricing page already lists the 3-month plan on those form cards."""
-    if p.get("no_pick") or (suffix and plan_id not in (None, p["plans"][0]["id"])):
+    if p.get("no_pick"):
         return []
+    # Dec 8 2026: a form with its own plans, such as Semaglutide oral with its 3-month plan, gets a picker of those.
+    if suffix and plan_id not in (None, p["plans"][0]["id"]):
+        out = [pl for pl in p["plans"] if plan_id in (pl["id"], pl.get("of"))]
+        return out if len(out) > 1 else []
     tied = {plan for sfx, _, plan, _ in choices(p) if sfx and plan != p["plans"][0]["id"]}
-    out = [pl for pl in p["plans"] if pl["id"] not in tied]
+    out = [pl for pl in p["plans"] if pl["id"] not in tied and pl.get("of") not in tied]
     return out if len(out) > 1 else []
 
 
@@ -653,11 +679,16 @@ def plan_row(pl):
     marked from, such as hair, prints From and keeps its whole note."""
     if pl.get("from"):
         return f'From {pl["price"]} {"per 4&nbsp;weeks" if pl["id"] == "12week" else PERIOD_NB}', pl["note"]
-    if pl["id"] == "12week" and re.match(r"^\$\d+ charged up front", pl["note"]):
+    if prepaid(pl) and re.match(r"^\$\d+ charged up front", pl["note"]):
         return f'{pl["price"]} per 4&nbsp;weeks', pl["note"]
     lead = f'{pl["price"]} {PERIOD}. '
     if pl["note"].startswith(lead):
         return f'{pl["price"]} {PERIOD_NB}', pl["note"][len(lead):]
+    # Dec 8 2026: a form's month to month note, "$259 every 4 weeks for the oral form, taken by mouth daily. ...".
+    form = f'{pl["price"]} {PERIOD} for the oral form, '
+    if pl["note"].startswith(form):
+        rest = pl["note"][len(form):]
+        return f'{pl["price"]} {PERIOD_NB}', rest[0].upper() + rest[1:]
     return f'{pl["price"]}{pl["unit"]}', pl["note"]
 
 
@@ -689,7 +720,7 @@ def plan_param(p, pl):
     """A plan the Start page can show as picked gets its id carried there in the link, so a plan chosen on the program
     page is the one selected on the Start page. The first plan is the default and needs nothing."""
     picks = start_plans(p)
-    return f' data-plan-param="{pl["id"]}"' if pl in picks[1:] else ""
+    return f' data-plan-param="{pl["id"]}"' if pl in picks[1:] or pl.get("of") else ""
 
 
 def plan_start(p, pl):
@@ -698,7 +729,7 @@ def plan_start(p, pl):
     forms = {plan: suffix for suffix, _, plan, _ in choices(p) if suffix and plan != p["plans"][0]["id"]}
     if not forms:
         return ""
-    suffix = forms.get(pl["id"], "")
+    suffix = forms.get(pl.get("of", pl["id"]), "")
     return f' data-start-href="../start/{start_slug(p, suffix)}.html"'
 
 
@@ -1133,9 +1164,9 @@ def start_page(p, choice=None):
     if picks:
         rows = "".join(
             f'<label class="sp-plan"><input type="radio" name="plan" value="{pl["id"]}"{" checked" if i == 0 else ""} />'
-            f'<span class="sp-plan-name">{pl["label"]}{best_value(p, pl)}</span><span class="sp-plan-price">{plan_row(pl)[0]}</span>'
-            f'<span class="sp-plan-note">{"12 weeks. " if pl["id"] == "12week" and not plan_row(pl)[1].startswith("12 weeks") else ""}{plan_row(pl)[1]}{" " + START["prepaid_cancel"] if pl["id"] == "12week" else ""}</span>'
-            + (f'<span class="sp-plan-save">{save_line(p, True)[:-1]}</span>' if pl["id"] == "12week" and save_line(p) else "")
+            f'<span class="sp-plan-name">{pl["label"]}{best_value_start(p, pl)}</span><span class="sp-plan-price">{plan_row(pl)[0]}</span>'
+            f'<span class="sp-plan-note">{"12 weeks. " if prepaid(pl) and not plan_row(pl)[1].startswith("12 weeks") else ""}{plan_row(pl)[1]}{" " + START["prepaid_cancel"] if prepaid(pl) else ""}</span>'
+            + (f'<span class="sp-plan-save">{save_line(p, True, pl)[:-1]}</span>' if prepaid(pl) and save_line(p, True, pl) else "")
             + '</label>' for i, pl in enumerate(picks))
         other = ""
         price_block = (f'<fieldset class="sp-plans"><legend>{START["plans_legend"]}</legend>{rows}</fieldset>{other}\n'
