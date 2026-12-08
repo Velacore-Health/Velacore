@@ -114,7 +114,7 @@ CRUNCH_STYLE = f"""  <style>
       .cx-pick li:not(:first-child) a{{flex-direction:row;align-items:stretch}}
       .cx-pick li:not(:first-child) span{{flex:1;padding:22px 0 22px 22px;align-self:center}}
       .cx-pick li:not(:first-child) a{{min-height:300px}}
-      .cx-pick li:not(:first-child) img{{flex:none;width:50%;height:auto;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}}
+      .cx-pick li:not(:first-child) img{{flex:none;width:56%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 50%;padding:14px 10px 14px 0;box-sizing:border-box}}
       .cx-steps ol{{grid-template-columns:repeat(3,1fr);gap:34px}}
       .cx-know .cols{{grid-template-columns:1.2fr 1fr;gap:64px}}
       .cx-band{{padding:96px 0}}
@@ -184,7 +184,7 @@ def body():
     tiles = ""
     for k, n, sl in gs:
         assert (PUB / "images/products" / f"tile-{k}-on.webp").exists(), k
-        tiles += (f'<li><a href="#goal-{k}" style="--c:{TILE_BG[k]}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl)}</small></span>'
+        tiles += (f'<li><a href="#goal-{k}" style="--c:{TILE_BG[k]}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")}</small></span>'
                   f'<img src="images/products/tile-{k}-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)
     know = "".join(f"<li>{x}</li>" for x in KNOW)
