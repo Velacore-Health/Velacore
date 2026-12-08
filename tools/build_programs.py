@@ -957,7 +957,7 @@ def page(p):
   <link rel="icon" href="../logo-mark.png" />
 </head>
 <body class="prog-{p["slug"]}">
-  <div class="topbar"><span>A telehealth platform. Independent licensed clinicians decide. Prescription required.</span></div>
+  <div class="topbar"><span>A telehealth platform. An independent licensed clinician reviews your health history. Prescription required.</span></div>
   <header class="site-header" id="top">
     <div class="container nav">
       <a href="../index.html" class="brand" aria-label="Velacore Health home">
