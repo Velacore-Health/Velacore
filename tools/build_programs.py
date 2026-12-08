@@ -347,6 +347,9 @@ def save_line(p, basis=False, pl=None):
     return f"Save ${n} over 12 weeks compared with month to month." if basis else f"Save ${n} over 12 weeks."
 
 
+RENEWS = "Renews unless cancelled before the renewal date."  # vc-reviewer Dec 8 2026: the renewal sits in the plan's own note
+
+
 def week12_note(pl):
     """Dec 8 2026, Dourado: the plan is named the 3-month plan, so its note says first that it is 12 weeks, as
     COMPLIANCE.md asks wherever the plan is sold. A note that already opens with 12 weeks is left as written."""
@@ -356,27 +359,29 @@ def week12_note(pl):
 
 
 def best_value(p, pl):
-    """Dec 8 2026, Dourado: a Best value badge on the 3-month plan. Shown only where the plan data proves a saving."""
-    return ' <em class="plan-badge">Best value</em>' if pl["id"] == "12week" and saving(p) else ""
+    """Dec 8 2026, Dourado asked for a Best value badge or something like it on the 3-month plan. vc-reviewer blocked
+    Best value the same day, since the 24 and 52 week plans shown at intake cost less per 4 weeks, so the badge states the
+    saving from the plan data instead."""
+    return f' <em class="plan-badge">Save ${saving(p, pl)}</em>' if prepaid(pl) and saving(p, pl) else ""
 
 
 def best_value_start(p, pl):
     """On a Start page every plan shown is for one form, so that form's 3-month plan carries the badge."""
-    return ' <em class="plan-badge">Best value</em>' if prepaid(pl) and saving(p, pl) else ""
+    return best_value(p, pl)
 
 
 def plan_note(p, pl):
     """A plan's note for the program page price box; the 3-month plan's note ends with what it saves."""
-    return week12_note(pl) + (f" {save_line(p, True, pl)}" if prepaid(pl) and save_line(p, True, pl) else "")
+    return week12_note(pl) + (f" {RENEWS}" if prepaid(pl) else "") + (f" {save_line(p, True, pl)}" if prepaid(pl) and save_line(p, True, pl) else "")
 
 
 def week12_line(p, oral=True):
     """The 3-month plan line on program cards, read from the plan data, plus the oral form price where there is one."""
     w = next(x for x in p["plans"] if x["id"] == "12week")
     if w.get("from"):
-        return f'3-month plan from {w["price"]} per 4 weeks.'
+        return f'3-month plan, 12 weeks, from {w["price"]} per 4 weeks, from {p["tiers"][0][2]} up front. {RENEWS}'
     up = re.match(r"^(\$\d+) charged up front", w["note"]).group(1)
-    return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p)}" if save_line(p) else "") + ("".join(f' Oral form {x["price"]} {PERIOD}.' for x in p["plans"] if x["id"] == "oral") if oral else "")
+    return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p)}" if save_line(p) else "") + f" {RENEWS}" + ("".join(f' Oral form {x["price"]} {PERIOD}.' for x in p["plans"] if x["id"] == "oral") if oral else "")
 
 
 def form12_line(p, of):
@@ -385,7 +390,7 @@ def form12_line(p, of):
     if not w:
         return ""
     up = re.match(r"^(\$\d+) charged up front", w["note"]).group(1)
-    return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p, pl=w)}" if save_line(p, pl=w) else "")
+    return f'3-month plan {w["price"]} per 4 weeks, {up} up front.' + (f" {save_line(p, pl=w)}" if save_line(p, pl=w) else "") + f" {RENEWS}"
 
 
 def injection(p):

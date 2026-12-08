@@ -116,9 +116,10 @@ CRUNCH_STYLE = f"""  <style>
     .cx-row .tcard-price{{display:block;font-size:1.35rem}}
     .cx-row .tcard-price small{{display:inline;font-size:.9rem;margin-left:4px}}
     .cx-row .plan{{margin:3px 0 0;color:var(--ink-soft);font-size:.88rem;line-height:1.4}}
-    .cx-row .go{{grid-column:1 / -1;display:flex;align-items:center;gap:8px 12px;margin-top:6px}}
+    .cx-row .go{{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}}
     .cx-row .go .btn{{flex:1 1 auto;justify-content:center;text-decoration:none;white-space:nowrap}}
-    .cx-row .go .more{{display:inline-flex;align-items:center;min-height:44px;flex:none;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}}
+    .cx-row .go .fine{{flex:1 0 100%;order:3;font-size:.8rem;line-height:1.35;color:var(--ink);margin:2px 0 0}}
+.cx-row .go .more{{display:inline-flex;align-items:center;min-height:44px;flex:none;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}}
     .cx-progs .note{{color:var(--ink-soft);font-size:.92rem;margin:22px 0 0}}
     .cx-savings p{{color:#E6E6E6;font-size:1.1rem;line-height:1.6;max-width:44rem;margin:0 0 24px}}
     .cx-steps ol{{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;counter-reset:s}}
@@ -209,12 +210,14 @@ def row(slug, allc):
     # charges no separate physician fee of any kind, docs/openloop-proposal-notes.md line 18. The program price still applies.
     btn = re.search(r'<a href="[^"]+" class="btn btn-primary btn-block btn-sm"[^>]*>.*?</a>', c)
     assert name and mech and price and more and btn, slug
+    # vc-reviewer Dec 8 2026: free needs its condition beside the button. Labs for Women's HRT are paid by the patient.
+    free = ('<small class="fine">No separate visit fee. The program price applies' + (", and labs are extra" if "hrt" in slug else "") + ".</small>") if ">Start visit<" in btn.group(0) else ""
     assert (PUB / "images/products" / f"card-{pic}.webp").exists(), slug
     w, h = re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC).groups() if re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC) else ("160", "400")
     return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{pic}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
             f'<div><h3>{name}</h3><p class="mech">{mech}</p></div>'
             f'<div><span class="tcard-price">{price}</span>' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
-            f'<div class="go">{btn.group(0).replace(" btn-block", "").replace(">Start visit<", ">Start your free visit<")}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
+            f'<div class="go">{btn.group(0).replace(" btn-block", "").replace(">Start visit<", ">Start your free visit<")}{free}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
 
 
 PANEL_SRC = ""
@@ -261,7 +264,7 @@ def body():
         assert (PUB / src).exists(), src
         if k == "needle":
             src, w, h = "images/crunch-needlefree-group.webp", 1080, 800  # Dourado's Gemini group shot on the teal, Dec 8 2026
-        small = "Tablets, drops and sprays" if k == "needle" else ", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")
+        small = "Oral and nasal forms" if k == "needle" else ", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")
         tiles += (f'<li{" class=wide" if k == "needle" else ""}><a href="#goal-{k}" style="--c:{bg}"><span><b>{n.replace("Needle-free", "Needle&#8209;free") if k == "needle" else n}</b><small>{small}</small></span>'
                   f'<img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)

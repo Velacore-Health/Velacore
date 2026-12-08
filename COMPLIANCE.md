@@ -25,7 +25,7 @@ site names **only these**:
 | Treatment | Public descriptor (factual, no efficacy claims) | Price, month to month, OpenLoop's fixed price |
 |-----------|--------------------------------------------------|--------------|
 | Tirzepatide | Dual GIP / GLP-1 receptor agonist, injection | $249; 12-week $239 per 4 weeks |
-| Semaglutide | GLP-1 receptor agonist, injection or oral form | Injection $209, 12-week $199 per 4 weeks; oral $259, form to confirm with OpenLoop |
+| Semaglutide | GLP-1 receptor agonist, injection or oral form | Injection $209, 3-month plan $199 per 4 weeks; oral $259, 3-month plan $239 per 4 weeks, form to confirm with OpenLoop |
 | Microdosing GLP-1 | Low-dose GLP-1 combined with vitamins or amino acids, oral or injection | $179; 12-week $169 per 4 weeks |
 | NAD+ | NAD+ injectable, nasal or oral dropper | $229; 12-week $179 per 4 weeks |
 | Glutathione | Glutathione, an antioxidant the body makes inside its own cells, a peptide of three amino acids, injection | $145; 12-week $129 per 4 weeks |
@@ -203,7 +203,7 @@ $30 multi of the $30/$50 doctor cost — plus the flat $35 shipping.)
 Decided by Dourado on Dec 8 2026, in chat, "Yes, change rules". These apply to the Crunch ads, the Crunch app listing and `public/crunch.html` only.
 
 - Later again on Dec 8 2026, Dourado's decision: headlines and lead lines, on the ads, the Crunch page and the pricing page, say 3-month plan with no paid up front wording. The up-front amount, the 12 weeks and the renewal stay in the plan's own note on every card, plan row and Start page, where the patient chooses and pays, and in the app listing text. This replaces the sentence below that asks for it wherever the plan is sold.
-- Later on Dec 8 2026 Dourado extended this to the whole site: the plan is named the 3-month plan everywhere, with 12 weeks stated in the plan's note, and it may carry a Best value badge where the plan data shows a saving against month to month.
+- Later on Dec 8 2026 Dourado extended this to the whole site: the plan is named the 3-month plan everywhere, with 12 weeks stated in the plan's note, and it may carry a badge stating the saving from the plan data, not Best value, which vc-reviewer blocked Dec 8 2026 because longer plans cost less per 4 weeks; the plan's note on every card and plan row also says it renews unless cancelled. It was first written here as a Best value badge where the plan data shows a saving against month to month.
 - The 12-week plan may be called the 3-month plan on the ads and the page. Wherever the plan is sold, the page and the app listing text state that the 3-month plan is 12 weeks, paid up front. Prices still read every 4 weeks, never per month.
 - An ad headline may read "Crunch members save up to" the real 12-week saving, with no same-prices line on the ad itself. The Crunch page states that prices are the same for everyone.
 - Up-front dollar amounts stay off the ads and are shown on the Crunch page and in the app listing text.

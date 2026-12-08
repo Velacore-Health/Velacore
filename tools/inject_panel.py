@@ -32,7 +32,7 @@ for name in PAGES:
             new, n = re.subn(r'<span class="tcard-price">.*?</small></span>', lambda _: bp.tcard_price(slugs[st.group(1)]), block, count=1, flags=re.S)
             assert n == 1, st.group(1)
             # Nov 20 2026: the 12-week line under the price comes from the same data; any words after it stay as written.
-            new, n = re.subn(r"(?:12-week|3-month) plan \$\d+(?:/mo| per 4 weeks), \$\d+ up front\.(?: Save \$\d+ over 12 weeks\.)?(?: Oral form \$\d+(?:/mo| every 4 weeks)\.)?", lambda _: bp.week12_line(slugs[st.group(1)]), new, count=1)
+            new, n = re.subn(r"(?:12-week|3-month) plan \$\d+(?:/mo| per 4 weeks), \$\d+ up front\.(?: Save \$\d+ over 12 weeks\.)?(?: Renews unless cancelled before the renewal date\.)?(?: Oral form \$\d+(?:/mo| every 4 weeks)\.)?", lambda _: bp.week12_line(slugs[st.group(1)]), new, count=1)
             assert n == 1, (st.group(1), "12-week line")
             return new
         # Dec 1 2026: the goal cards of the one chooser, a card per group in bp.GOALS, and a card for each launched draft.
@@ -51,7 +51,7 @@ for name in PAGES:
             return bp.card_img(cutout, "")
         tiles = [f'<button type="button" class="cat" data-filter="{g}" aria-pressed="false" aria-controls="tgrid"><span>{n}<small>{names}</small></span>{tile_pic(g, bp.GOAL_THUMB[g])}</button>'
                  for g, n, names in bp.GOALS]
-        tiles.insert(1, f'<a class="cat cat-link" href="#noneedle"><span>Needle‑free options<small>Tablets, drops and sprays</small></span>{tile_pic("needlefree", "semaglutide-oral")}</a>')
+        tiles.insert(1, f'<a class="cat cat-link" href="#noneedle"><span>Needle‑free options<small>Oral and nasal forms</small></span>{tile_pic("needlefree", "semaglutide-oral")}</a>')
         cats = "".join(tiles)
         anchors = "".join(f'<span id="goals-{g}"></span>' for g, n in goals)
         cats = (f'<!-- cats:start -->{anchors}\n        <div class="cats" role="group" aria-label="Choose a goal" style="--n:{cols}">{cats}</div>\n'
