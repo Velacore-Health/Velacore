@@ -277,7 +277,7 @@ CCSS = f"""
 .cr .pair{{display:flex;align-items:center;gap:26px}}.cr .pair .x{{font-size:44px;font-weight:600;color:{CY}}}
 .cr .fine{{color:#C9C9C9}}.cr h1 em{{font-style:normal;color:{CY}}}
 .cr .tag{{display:inline-block;background:{CY};color:#0B0B0B;font-family:'Plus Jakarta Sans';font-weight:700;border-radius:999px;white-space:nowrap}}
-.cr .pair .cl{{border-radius:50%;box-shadow:0 0 0 3px #0B0B0B,0 0 0 6px {CY}}}.cr .pair .vl{{display:flex;flex-direction:column;gap:2px}}.cr .pair .vl i{{font-style:normal;font-weight:600;color:{CY}}}
+.cr .pair .cl{{border-radius:50%;box-sizing:content-box;background:#000;border-style:solid;border-color:{CY}}}.cr .pair .vl{{display:flex;flex-direction:column;gap:2px}}.cr .pair .vl i{{font-style:normal;font-weight:600;color:{CY}}}
 .cr .scan p{{color:#fff}}.cr .scan small{{color:{CY}}}
 """
 
@@ -289,7 +289,7 @@ def cscan(px):
 def cpair(px):
     """The co-brand lockup. Dec 8 2026, Dourado: no member pill, a bigger Crunch logo, a real co-branding look."""
     big, fs = int(px * 1.6), max(15, int(px * .25))
-    return (f'<div class="pair"><img class="cl" src="{uri(CLOGO, "image/png")}" width="{big}" height="{big}" alt="">'
+    return (f'<div class="pair"><img class="cl" style="border-width:{max(4, round(big * .035))}px" src="{uri(CLOGO, "image/png")}" width="{big}" height="{big}" alt="">'
             f'<span class="x">&#215;</span><span class="vl">{WLOGO}<i style="font-size:{fs}px">Crunch Perks partner</i></span></div>')
 
 
@@ -497,18 +497,22 @@ def crunch_tv_members():
 
 
 def crunch_app_members():
-    """C-APP-4. The same idea for the app listing. Words stay above the app's red badge and left of its bookmark."""
+    """C-APP-4. The same idea for the app listing. Dec 8 2026, Dourado: fill the right side, Crunch logo much bigger and
+    more branded. Words start at x 650, right of the app's red badge; the headline sits below its bookmark; the orange
+    bar starts below the badge."""
     _, best = _save_cols()
     return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
-.c10 .pic{{position:absolute;left:-40px;top:-10px;width:640px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -478px 0/auto 620px no-repeat;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 80%,transparent 100%)}}
-.c10 .r{{position:absolute;left:590px;top:94px;width:470px}}.c10 .logo{{font-size:22px;gap:8px}}.c10 .logo img{{width:28px;height:28px}}
-.c10 .pair{{gap:10px}}.c10 .pair .x{{font-size:22px}}
-.c10 h1{{font-size:40px;line-height:1.05;margin-top:12px;white-space:nowrap}}
-.c10 .sub{{color:#fff;font-size:21px;font-weight:600;margin-top:10px}}
-</style><div class="c10"><div class="pic"></div><div class="r">{cpair(56)}
+.c10 .pic{{position:absolute;left:0;top:-10px;width:660px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -440px 0/auto 620px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 80%,transparent 100%)}}
+.c10 .r{{position:absolute;left:650px;top:90px;width:420px}}.c10 .logo{{font-size:23px;gap:8px;line-height:1.15}}.c10 .logo img{{width:28px;height:28px}}
+.c10 .pair{{gap:14px;align-items:flex-start}}.c10 .pair .x{{font-size:24px;margin-top:0}}.c10 .pair .vl{{margin-top:0;gap:0}}.c10 .pair .vl i{{font-size:16px !important}}
+.c10 h1{{font-size:49px;line-height:1.04;margin-top:14px;white-space:nowrap}}
+.c10 .sub{{color:#fff;font-size:23px;font-weight:600;margin-top:10px}}
+.c10 .bar{{position:absolute;left:0;right:0;top:468px;height:132px;background:{CY};color:#0B0B0B;font-family:'Plus Jakarta Sans';font-weight:700;font-size:22px;padding:10px 0 0 650px;box-sizing:border-box}}
+</style><div class="c10"><div class="pic"></div><div class="r">{cpair(88)}
 <h1>Crunch members<br><em>save up to ${best}.</em></h1>
-<p class="sub">On a 12-week plan, paid up front.</p></div></div></div>"""
+<p class="sub">On a 12-week plan, paid up front.</p></div>
+<div class="bar">Sermorelin, Tirzepatide, Glutathione</div></div></div>"""
 
 
 VERSIONS = [("TV-1-grid", tv_grid), ("TV-2-hair-hero", tv_hair), ("TV-3-price-ladder", tv_ladder), ("TV-4-big-65", tv_big65),
