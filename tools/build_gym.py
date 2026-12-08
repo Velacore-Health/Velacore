@@ -90,9 +90,10 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick li:first-child a{{position:relative;aspect-ratio:4/5}}
     .cx-pick li:first-child span{{position:relative;z-index:1}}
     .cx-pick li.wide{{grid-column:1 / -1}}
-    .cx-pick li.wide a{{flex-direction:row;align-items:center;height:190px}}
-    .cx-pick li.wide span{{flex:1;padding:18px}}
-    .cx-pick li.wide img{{flex:none;width:auto;height:100%;aspect-ratio:3/4;object-fit:contain;object-position:50% 50%;padding:12px 16px 12px 0;box-sizing:border-box}}
+    .cx-pick li.wide a{{position:relative;display:block;height:auto;aspect-ratio:16/9}}
+    .cx-pick li.wide span{{position:relative;z-index:1;padding:18px;max-width:48%}}
+    .cx-pick li.wide b{{font-size:1.3rem;white-space:nowrap}}
+    .cx-pick li.wide img{{position:absolute;top:0;right:0;left:auto;width:auto;height:100%;aspect-ratio:1080/800;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}}
     .cx-pick li:first-child img{{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}}
     .cx-progs .lead{{color:var(--ink-soft);font-size:1.08rem;margin:0}}
     .cx-progs .tabs{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}}
@@ -148,9 +149,10 @@ CRUNCH_STYLE = f"""  <style>
       .cx-pick li:not(:first-child) a{{flex-direction:row;align-items:stretch}}
       .cx-pick li:not(:first-child) span{{flex:1;padding:22px 0 22px 22px;align-self:center}}
       .cx-pick li:not(:first-child) a{{min-height:300px}}
-      .cx-pick li.wide a{{min-height:0;height:220px}}
-      .cx-pick li.wide span{{padding-left:28px}}
-      .cx-pick li.wide b{{font-size:1.8rem}}
+      .cx-pick li.wide a{{display:flex;flex-direction:row;align-items:center;min-height:0;height:360px;aspect-ratio:auto}}
+      .cx-pick li.wide span{{flex:1;max-width:none;padding:0 0 0 32px}}
+      .cx-pick li.wide b{{font-size:2.2rem}}.cx-pick li.wide small{{font-size:1.05rem}}
+      .cx-pick li.wide img{{right:24px;padding:0}}
       .cx-pick li:not(:first-child):not(.wide) img{{flex:none;width:56%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 50%;padding:14px 10px 14px 0;box-sizing:border-box}}
       .cx-steps ol{{grid-template-columns:repeat(3,1fr);gap:34px}}
       .cx-know .cols{{grid-template-columns:1.2fr 1fr;gap:64px}}
@@ -187,7 +189,7 @@ WHO = ("Velacore Health is a telehealth platform and a Crunch Fitness Perks part
 
 
 # The background colour of each tile-<group>-on.webp, read from the pictures Dec 8 2026.
-TILE_BG = {"weight": "#8A2B7B", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE", "needle": "#117984"}
+TILE_BG = {"weight": "#8A2B7B", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE", "needle": "#127A85"}
 
 
 def card(slug, allc):
@@ -258,9 +260,9 @@ def body():
         src, w, h, bg = ("images/crunch-weight-duo.webp", 900, 1200, "#8A2B7B") if k == "weight" else (f"images/products/tile-{'needlefree' if k == 'needle' else k}-on.webp", 600, 800, TILE_BG[k])  # the colours also colour the group buttons below
         assert (PUB / src).exists(), src
         if k == "needle":
-            src, w, h = "images/products/tile-needlefree-on.webp", 600, 800
+            src, w, h = "images/crunch-needlefree-group.webp", 1080, 800  # Dourado's Gemini group shot on the teal, Dec 8 2026
         small = "Tablets, drops and sprays" if k == "needle" else ", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")
-        tiles += (f'<li{" class=wide" if k == "needle" else ""}><a href="#goal-{k}" style="--c:{bg}"><span><b>{n}</b><small>{small}</small></span>'
+        tiles += (f'<li{" class=wide" if k == "needle" else ""}><a href="#goal-{k}" style="--c:{bg}"><span><b>{n.replace("Needle-free", "Needle&#8209;free") if k == "needle" else n}</b><small>{small}</small></span>'
                   f'<img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)
     know = "".join(f"<li>{x}</li>" for x in KNOW)
