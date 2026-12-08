@@ -361,12 +361,52 @@ def crunch_app_list():
 <ul><li><b>Hair</b>from {HAIR} <i>every 4 weeks</i></li><li><b>Peptides</b>from {PEP} <i>every 4 weeks</i></li><li><b>GLP-1</b>from {GLP} <i>every 4 weeks</i></li><li><b>Sexual Health</b>from {SEX} <i>a pack</i></li></ul></div></div></div>"""
 
 
+
+# Dec 8 2026: Dourado's Gemini picture of the trio on black with orange rim light, made for this ad so nothing is boxed in.
+# Labels checked word for word against the mint original. Pasted copy, 1999 by 1125; swap in the download when it comes.
+CTRIO = ROOT / "assets-in" / "gym" / "hero-peptide-trio-crunch.jpg"
+
+
+def crunch_tv_peptide2():
+    """C-TV-2. The picture is the whole screen; words sit in its dark left side."""
+    return f"""<div class="ad tv cr" style="background:#111 url({uri(CTRIO, 'image/jpeg')}) center/cover"><style>{CCSS}
+.c5 .l{{position:absolute;left:96px;top:64px;width:1000px}}
+.c5 .tag{{font-size:34px;padding:10px 26px;margin-top:40px}}
+.c5 h1{{font-size:88px;margin-top:22px}}
+.c5 .grid{{display:flex;gap:52px;margin-top:30px}}.c5 .grid span{{display:flex;flex-direction:column;font-size:34px;font-weight:600}}
+.c5 .grid b{{font-family:'Plus Jakarta Sans';font-size:84px;letter-spacing:-.03em;line-height:1.05;color:{CY}}}
+.c5 .note{{color:#fff;margin-top:8px;font-size:34px}}
+.c5 .scan{{position:absolute;left:0;top:700px}}.c5 .scan p{{font-size:30px}}.c5 .scan small{{font-size:40px}}
+</style><div class="c5"><div class="l">{cpair(110)}<span class="tag">For Crunch members</span><h1>Yep. You&#8217;re looking<br>at a <em>peptide ad.</em></h1>
+<div class="grid"><span>Sermorelin<b>${PRICES['sermorelin']}</b></span><span>Tirzepatide<b>${PRICES['tirzepatide']}</b></span><span>Glutathione<b>${PRICES['glutathione']}</b></span></div>
+<p class="note">All every 4 weeks. No prepay.</p>{cscan(210)}</div></div>
+<p class="fine">Prescription required. 18+; GLP-1 programs 18 to 74 to start. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations.</p></div>"""
+
+
+def crunch_app_peptide2():
+    """C-APP-1. The vials cut from the same picture sit left, under the app's chips; its own dark runs on to the right."""
+    return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
+.c6 .pic{{position:absolute;left:-40px;top:-10px;width:640px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -478px 0/auto 620px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 80%,transparent 100%)}}
+.c6 .r{{position:absolute;left:566px;top:98px;width:500px}}.c6 .logo{{font-size:24px;gap:8px}}.c6 .logo img{{width:30px;height:30px}}
+.c6 .pair{{gap:12px}}.c6 .pair .x{{font-size:24px}}
+.c6 .tag{{font-size:20px;padding:6px 16px;margin-top:14px}}
+.c6 h1{{font-size:36px;margin-top:10px;white-space:nowrap}}
+.c6 .grid{{display:flex;gap:16px;margin-top:14px}}.c6 .grid span{{display:flex;flex-direction:column;font-size:19px;font-weight:600}}
+.c6 .grid b{{font-family:'Plus Jakarta Sans';font-size:44px;letter-spacing:-.03em;line-height:1.05;color:{CY}}}
+.c6 .note{{color:#fff;font-size:23px;margin-top:4px}}
+</style><div class="c6"><div class="pic"></div><div class="r">{cpair(52)}<span class="tag">For Crunch members</span>
+<h1>Yep. You&#8217;re looking<br>at a <em>peptide ad.</em></h1>
+<div class="grid"><span>Sermorelin<b>${PRICES['sermorelin']}</b></span><span>Tirzepatide<b>${PRICES['tirzepatide']}</b></span><span>Glutathione<b>${PRICES['glutathione']}</b></span></div>
+<p class="note">All every 4 weeks. No prepay.</p></div></div></div>"""
+
+
 VERSIONS = [("TV-1-grid", tv_grid), ("TV-2-hair-hero", tv_hair), ("TV-3-price-ladder", tv_ladder), ("TV-4-big-65", tv_big65),
             ("TV-5-category-words", tv_words), ("TV-6-tile-band", tv_band),
             ("APP-1-hair-headline", app_hair), ("APP-2-price-list", app_list), ("APP-3-three-categories", app_fan),
             ("APP-4-big-65", app_big),
-            ("CRUNCH-TV-1-price-ladder", crunch_tv_ladder), ("CRUNCH-TV-2-peptide", crunch_tv_peptide),
-            ("CRUNCH-APP-1-peptide", crunch_app_peptide), ("CRUNCH-APP-2-price-list", crunch_app_list)]
+            ("CRUNCH-TV-1-price-ladder", crunch_tv_ladder), ("CRUNCH-TV-2-peptide", crunch_tv_peptide2),
+            ("CRUNCH-APP-1-peptide", crunch_app_peptide2), ("CRUNCH-APP-2-price-list", crunch_app_list)]
 
 
 def main():
