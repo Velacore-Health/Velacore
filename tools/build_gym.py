@@ -92,11 +92,11 @@ CRUNCH_STYLE = f"""  <style>
     .cx-pick li:first-child img{{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%}}
     .cx-progs .lead{{color:var(--ink-soft);font-size:1.08rem;margin:0}}
     .cx-progs .tabs{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}}
-    .cx-progs .tabs button{{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:68px;padding:12px 16px;background:#fff;border:2px solid var(--c);border-radius:14px;font:600 1.08rem/1.15 var(--display);letter-spacing:-.01em;color:var(--c);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}}
+    .cx-progs .tabs button{{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-height:68px;padding:12px 16px;background:radial-gradient(130% 150% at 100% 0,color-mix(in srgb,var(--c) 20%,#fff) 0,#fff 58%);border:1.5px solid color-mix(in srgb,var(--c) 55%,#fff);border-radius:16px;box-shadow:0 10px 24px -14px color-mix(in srgb,var(--c) 70%,transparent),0 1px 2px rgba(0,0,0,.05);font:600 1.08rem/1.15 var(--display);letter-spacing:-.01em;color:var(--c);cursor:pointer;transition:transform .2s,box-shadow .2s}}
     .cx-progs .tabs button small{{display:block;font:500 .86rem/1.3 var(--body);letter-spacing:0;color:var(--ink-soft);margin-top:4px}}
     .cx-progs .tabs button:last-child:nth-child(odd){{grid-column:1 / -1}}
-    .cx-progs .tabs button:hover{{box-shadow:inset 0 -6px 0 var(--c)}}
-    .cx-progs .tabs button[aria-selected="true"]{{background:var(--c);color:#fff;box-shadow:none}}
+    .cx-progs .tabs button:hover{{transform:translateY(-2px);box-shadow:0 16px 30px -14px color-mix(in srgb,var(--c) 85%,transparent),0 1px 2px rgba(0,0,0,.05)}}
+    .cx-progs .tabs button[aria-selected="true"]{{background:radial-gradient(120% 150% at 100% 0,color-mix(in srgb,var(--c) 62%,#fff) 0,var(--c) 52%,color-mix(in srgb,var(--c) 84%,#000) 100%);border-color:var(--c);color:#fff;box-shadow:0 18px 34px -14px color-mix(in srgb,var(--c) 90%,transparent),0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}}
     .cx-progs .tabs button[aria-selected="true"] small{{color:#fff}}
     .cx-progs .tabs button:focus-visible{{outline:3px solid {O};outline-offset:3px}}
     .cx-progs:not(.js) .tabs{{display:none}}
@@ -159,7 +159,7 @@ CRUNCH_STYLE = f"""  <style>
       .cx-hero figure{{margin:-30px -40px -10px -60px}}
       .cx-hero figure img{{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 52% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 52% 48%,#000 62%,transparent 100%)}}
     }}
-    @media (prefers-reduced-motion:reduce){{.cx-progs .tabs button{{transition:none}}.cx-pick a,.cx-pick img{{transition:none}}.cx-pick a:hover,.cx-pick a:hover img{{transform:none}}}}
+    @media (prefers-reduced-motion:reduce){{.cx-progs .tabs button{{transition:none}}.cx-progs .tabs button:hover{{transform:none}}.cx-pick a,.cx-pick img{{transition:none}}.cx-pick a:hover,.cx-pick a:hover img{{transform:none}}}}
   </style>
 """
 PAIR = ('<div class="cx-pair"><img class="cl" src="images/crunch-logo.png" width="258" height="258" alt="Crunch Fitness" />'
