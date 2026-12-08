@@ -127,7 +127,8 @@ STEPS = [("Answer questions online", "Pick a program and complete a secure intak
          ("A clinician reviews it", "A physician or nurse practitioner licensed in your state reviews your intake and decides whether to prescribe."),
          ("A pharmacy prepares it", "If you are prescribed, a licensed compounding pharmacy prepares your medication and ships it to you.")]
 # The refund, cancel and renewal lines are the refund policy's and the Pricing page's own words; vc-reviewer Dec 1 and Dec 8 2026.
-KNOW = ["Not prescribed? Your program payment is refunded in full.",
+KNOW = ["Prices are the same for everyone. Velacore Health is a Crunch Fitness Perks partner.",
+        "Not prescribed? Your program payment is refunded in full.",
         "You may cancel at any time, for any reason, by messaging patient support. Cancellation stops future charges. Medication that has already shipped is not refunded.",
         "GLP-1 programs are for adults 18 to 74 to start. Each program page states who the program is for.",
         "12-week plans are charged up front and renew automatically at the end of the 12 weeks unless you change or cancel before the renewal date.",
@@ -176,7 +177,7 @@ def body():
       <div class="txt">{PAIR}
         <h1>Crunch members <em>meet Velacore Health</em></h1>
         <p class="lede">Pick a program, answer questions online, and an independent licensed clinician decides. Shipped to your door. Prescription required.</p>
-        <p class="cx-save">Save up to {save} on a 3&#8209;month plan<small>3 months is 12 weeks, paid up front.</small></p>
+        <p class="cx-save">Save up to {save} on a 3&#8209;month plan<small>The 3&#8209;month plan is 12 weeks, paid up front.</small></p>
         <div class="cx-cta"><a class="btn btn-primary" href="#crunch-programs">See programs and prices</a><a class="btn btn-line" href="#crunch-how">How it works</a></div>
       </div>
       <figure><img src="images/crunch-trio-hero.webp" width="1100" height="1072" alt="Illustration: three Velacore vials" fetchpriority="high" /></figure>
@@ -193,7 +194,7 @@ def body():
     </div></section>
     <section class="cx-band cx-dark cx-savings"><div class="container">
       <h2>Save up to <em>{save}</em> on a 3&#8209;month plan</h2>
-      <p>Pay for 12 weeks up front and each 4 weeks costs less. Every program card shows the exact amount. 12-week plans renew automatically unless you change or cancel before the renewal date.</p>
+      <p>The 3&#8209;month plan is 12 weeks. Pay for it up front and each 4 weeks costs less. Every program card shows the exact amount. 12-week plans renew automatically unless you change or cancel before the renewal date.</p>
       <a class="btn btn-primary" href="#crunch-programs">Pick your program</a>
     </div></section>
     <section class="cx-band cx-steps" id="crunch-how"><div class="container">
@@ -209,7 +210,7 @@ def body():
     </div></section>
     <section class="cx-band cx-dark cx-end"><div class="container">
       {PAIR}
-      <h2>Your Crunch <em>your program</em></h2>
+      <h2>Your Crunch, <em>your program</em></h2>
       <a class="btn btn-primary" href="#crunch-programs">See programs and prices</a>
     </div></section>
   </main>"""

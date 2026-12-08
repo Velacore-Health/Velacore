@@ -500,7 +500,7 @@ def crunch_tv_members():
 
 def crunch_app_members():
     """C-APP-4. Dec 8 2026, Dourado: no orange bar; Velacore on the left over the picture, the Crunch logo and the words on
-    the right, the web address on it, and a from price. The from price is the hair one, so it says hair.
+    the right, the web address on it, and a from price. vc-reviewer Dec 8 2026: the hair price never sits beside these vials, so the from price is the peptide one, Glutathione, which is in the picture.
     The top right corner stays clear for the app's bookmark; words start at x 650, right of its red badge."""
     _, best = _save_cols()
     ring = max(4, round(150 * .035))
@@ -518,7 +518,7 @@ def crunch_app_members():
 <img class="cl" src="{uri(CLOGO, "image/png")}" width="150" height="150" alt="">
 <h1>Crunch members<br><em>save up to ${best}.</em></h1>
 <p class="sub">On a 3-month plan, paid up front.</p>
-<p class="from">Hair programs from {HAIR} every 4 weeks.</p>
+<p class="from">Peptide programs from {PEP} every 4 weeks.</p>
 <p class="web">velacorehealth.com/crunch</p></div></div></div>"""
 
 
