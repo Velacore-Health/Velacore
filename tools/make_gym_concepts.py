@@ -401,12 +401,77 @@ def crunch_app_peptide2():
 <p class="note">All every 4 weeks. No prepay.</p></div></div></div>"""
 
 
+
+# Dec 8 2026, Dourado: show an incentive the way the competitor above us does, with its cost in view. The crossed-out number
+# is the real month to month price and the big number is the real 12-week plan price, both read from the program data, with
+# the up-front charge printed under each. The saving is the same for everyone, so no line calls it a Crunch price.
+import build_programs as _bp  # noqa: E402
+
+
+def _plans(slug):
+    pl = {x["id"]: x for x in next(p for p in _bp.PROGRAMS if p["slug"] == slug)["plans"]}
+    m, w = int(pl["monthly"]["price"].strip("$")), int(pl["12week"]["price"].strip("$"))
+    up = pl["12week"]["note"].split(" ")[0]
+    assert up == f"${w * 3}", (slug, up)
+    return m, w, up, (m - w) * 3
+
+
+def _save_cols():
+    out, best = "", 0
+    for slug, name in (("sermorelin", "Sermorelin"), ("tirzepatide", "Tirzepatide"), ("glutathione", "Glutathione")):
+        m, w, up, sv = _plans(slug)
+        best = max(best, sv)
+        out += f'<span>{name}<s>${m}</s><b>${w}</b><i>{up} up front</i></span>'
+    return out, best
+
+
+def crunch_tv_save():
+    """C-TV-3. The 12-week plan as the incentive: real price crossed out, plan price big, up-front charge under it."""
+    cols, best = _save_cols()
+    return f"""<div class="ad tv cr" style="background:#111 url({uri(CTRIO, 'image/jpeg')}) center/cover"><style>{CCSS}
+.c7 .l{{position:absolute;left:96px;top:64px;width:1000px}}
+.c7 .tag{{font-size:34px;padding:10px 26px;margin-top:36px}}
+.c7 h1{{font-size:80px;margin-top:16px}}
+.c7 .grid{{display:flex;gap:50px;margin-top:22px}}.c7 .grid span{{display:flex;flex-direction:column;font-size:34px;font-weight:600}}
+.c7 .grid s{{font-size:44px;font-weight:600;color:#C9C9C9;text-decoration-thickness:4px;text-decoration-color:{CY};margin-top:2px}}
+.c7 .grid b{{font-family:'Plus Jakarta Sans';font-size:92px;letter-spacing:-.03em;line-height:1;color:{CY}}}
+.c7 .grid i{{font-style:normal;font-size:28px;font-weight:600;color:#fff;margin-top:4px}}
+.c7 .note{{color:#fff;margin-top:10px;font-size:28px;line-height:1.25}}
+.c7 .scan{{position:absolute;left:0;top:756px}}.c7 .scan p{{font-size:28px}}.c7 .scan small{{font-size:38px}}
+</style><div class="c7"><div class="l">{cpair(110)}<span class="tag">For Crunch members</span><h1>Save up to <em>${best}</em><br>on the 12-week plan.</h1>
+<div class="grid">{cols}</div>
+<p class="note">Per 4 weeks on the 12-week plan, paid up front.<br>Or pay every 4 weeks at the first price.</p>{cscan(150)}</div></div>
+<p class="fine">Prescription required. 18+; GLP-1 programs 18 to 74 to start. An independent licensed clinician decides. Compounded medications are not FDA approved. Product images are illustrations.</p></div>"""
+
+
+def crunch_app_save():
+    """C-APP-3. The same offer for the app listing."""
+    cols, best = _save_cols()
+    return f"""<div class="ad app cr" style="background:#131211"><style>{CCSS}
+.c8 .pic{{position:absolute;left:-40px;top:-10px;width:640px;height:620px;background:url({uri(CTRIO, 'image/jpeg')}) -478px 0/auto 620px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 80%,transparent 100%)}}
+.c8 .r{{position:absolute;left:566px;top:96px;width:500px}}.c8 .logo{{font-size:22px;gap:8px}}.c8 .logo img{{width:28px;height:28px}}
+.c8 .pair{{gap:10px}}.c8 .pair .x{{font-size:22px}}
+.c8 .tag{{font-size:18px;padding:5px 14px;margin-top:10px}}
+.c8 h1{{font-size:34px;margin-top:8px;white-space:nowrap}}
+.c8 .grid{{display:flex;gap:18px;margin-top:10px}}.c8 .grid span{{display:flex;flex-direction:column;font-size:18px;font-weight:600}}
+.c8 .grid s{{font-size:22px;color:#C9C9C9;text-decoration-thickness:2px;text-decoration-color:{CY}}}
+.c8 .grid b{{font-family:'Plus Jakarta Sans';font-size:44px;letter-spacing:-.03em;line-height:1;color:{CY}}}
+.c8 .grid i{{font-style:normal;font-size:16px;color:#fff;margin-top:2px}}
+.c8 .note{{color:#fff;font-size:17px;margin-top:8px;line-height:1.25}}
+</style><div class="c8"><div class="pic"></div><div class="r">{cpair(46)}<span class="tag">For Crunch members</span>
+<h1>Save up to <em>${best}</em><br>on the 12-week plan.</h1>
+<div class="grid">{cols}</div>
+<p class="note">Per 4 weeks on the 12-week plan, paid up front.<br>Or pay every 4 weeks at the first price.</p></div></div></div>"""
+
+
 VERSIONS = [("TV-1-grid", tv_grid), ("TV-2-hair-hero", tv_hair), ("TV-3-price-ladder", tv_ladder), ("TV-4-big-65", tv_big65),
             ("TV-5-category-words", tv_words), ("TV-6-tile-band", tv_band),
             ("APP-1-hair-headline", app_hair), ("APP-2-price-list", app_list), ("APP-3-three-categories", app_fan),
             ("APP-4-big-65", app_big),
             ("CRUNCH-TV-1-price-ladder", crunch_tv_ladder), ("CRUNCH-TV-2-peptide", crunch_tv_peptide2),
-            ("CRUNCH-APP-1-peptide", crunch_app_peptide2), ("CRUNCH-APP-2-price-list", crunch_app_list)]
+            ("CRUNCH-APP-1-peptide", crunch_app_peptide2), ("CRUNCH-APP-2-price-list", crunch_app_list),
+            ("CRUNCH-TV-3-save-12-week", crunch_tv_save), ("CRUNCH-APP-3-save-12-week", crunch_app_save)]
 
 
 def main():
