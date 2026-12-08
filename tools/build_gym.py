@@ -78,12 +78,16 @@ CRUNCH_STYLE = f"""  <style>
     .cx-facts{{border-top:1px solid #333;padding-top:22px;padding-bottom:28px}}
     .cx-facts ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}}
     .cx-facts li{{font-weight:600;font-size:1rem;line-height:1.3;color:#fff;padding-left:14px;border-left:3px solid {O}}}
-    .cx-pick ul{{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}}
-    .cx-pick a{{display:block;height:100%;background:var(--mint);border-radius:var(--r);overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s}}
-    .cx-pick a:hover{{transform:translateY(-3px)}}
-    .cx-pick img{{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}}
-    .cx-pick b{{display:block;font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.15;padding:12px 14px 2px}}
-    .cx-pick small{{display:block;font-size:.9rem;line-height:1.35;color:var(--ink-soft);padding:0 14px 16px}}
+    .cx-pick ul{{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+    .cx-pick li:first-child{{grid-column:1 / -1}}
+    .cx-pick a{{display:flex;flex-direction:column;height:100%;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:var(--c);transition:transform .25s}}
+    .cx-pick a:hover{{transform:translateY(-4px)}}
+    .cx-pick a:hover img{{transform:scale(1.04)}}
+    .cx-pick span{{display:block;padding:18px 18px 0}}
+    .cx-pick b{{display:block;font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.08;letter-spacing:-.02em}}
+    .cx-pick small{{display:block;font-size:.92rem;line-height:1.35;color:#fff;margin-top:6px}}
+    .cx-pick img{{display:block;width:100%;flex:1;min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:50% 100%;transition:transform .35s}}
+    .cx-pick li:first-child img{{aspect-ratio:4/3}}
     .cx-progs h2{{margin-top:56px;scroll-margin-top:90px}}.cx-progs h2:first-child{{margin-top:0}}
     .cx-progs .tgrid{{margin-top:22px}}
     .cx-progs .tgrid a.btn{{text-decoration:none}}
@@ -103,7 +107,14 @@ CRUNCH_STYLE = f"""  <style>
     .cx-end{{text-align:left}}.cx-end h2{{margin:22px 0 20px}}
     @media (min-width:700px){{
       .cx-facts ul{{grid-template-columns:repeat(4,1fr)}}
-      .cx-pick ul{{grid-template-columns:repeat(var(--n),1fr)}}
+      .cx-pick ul{{grid-template-columns:1.25fr 1fr 1fr;gap:16px}}
+      .cx-pick li:first-child{{grid-column:1;grid-row:1 / span 2}}
+      .cx-pick li:first-child img{{aspect-ratio:auto}}
+      .cx-pick li:first-child b{{font-size:2.2rem}}.cx-pick li:first-child small{{font-size:1.05rem}}
+      .cx-pick li:not(:first-child) a{{flex-direction:row;align-items:stretch}}
+      .cx-pick li:not(:first-child) span{{flex:1;padding:22px 0 22px 22px;align-self:center}}
+      .cx-pick li:not(:first-child) a{{min-height:300px}}
+      .cx-pick li:not(:first-child) img{{flex:none;width:50%;height:auto;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}}
       .cx-steps ol{{grid-template-columns:repeat(3,1fr);gap:34px}}
       .cx-know .cols{{grid-template-columns:1.2fr 1fr;gap:64px}}
       .cx-band{{padding:96px 0}}
@@ -118,7 +129,7 @@ CRUNCH_STYLE = f"""  <style>
       .cx-hero figure{{margin:-30px -40px -10px -60px}}
       .cx-hero figure img{{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 52% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 52% 48%,#000 62%,transparent 100%)}}
     }}
-    @media (prefers-reduced-motion:reduce){{.cx-pick a{{transition:none}}.cx-pick a:hover{{transform:none}}}}
+    @media (prefers-reduced-motion:reduce){{.cx-pick a,.cx-pick img{{transition:none}}.cx-pick a:hover,.cx-pick a:hover img{{transform:none}}}}
   </style>
 """
 PAIR = ('<div class="cx-pair"><img class="cl" src="images/crunch-logo.png" width="258" height="258" alt="Crunch Fitness" />'
@@ -136,6 +147,10 @@ KNOW = ["Prices are the same for everyone. Velacore Health is a Crunch Fitness P
         'Questions about how the service works? <a href="how-it-works.html">How it works</a> and the <a href="faq.html">FAQ</a> answer most of them.']
 WHO = ("Velacore Health is a telehealth platform and a Crunch Fitness Perks partner. Crunch Fitness does not provide medical care or prescribe medication, "
        "and does not review or endorse any treatment. Your clinician is an independent licensed physician or nurse practitioner with no tie to Crunch.")
+
+
+# The background colour of each tile-<group>-on.webp, read from the pictures Dec 8 2026.
+TILE_BG = {"weight": "#89307C", "sexual": "#8F3059", "hair": "#AB4D1C", "hormone": "#1A74A4", "vitality": "#5A54BE"}
 
 
 def card(slug, allc):
@@ -164,12 +179,13 @@ def body():
     by = {p["slug"]: p for p in bp.PROGRAMS}
     progs = "".join(f'<h2 id="goal-{k}">{n}</h2><div class="tgrid pr-grid">' + "".join(card(s, allc) for s in sl) + "</div>" for k, n, sl in gs)
     save = chr(36) + str(max(int(x) for x in re.findall(r"Save \$(\d+) over 12 weeks", progs)))  # read off the cards, never typed
+    # Dec 8 2026, Dourado: no label cut-outs, not cookie cutter. The whole product on its own colour, the words set on
+    # the colour, the first group large. The colour is the picture's own background, so tile and picture are one piece.
     tiles = ""
     for k, n, sl in gs:
-        thumb = bp.GOAL_THUMB.get(k, sl[0])
-        assert (PUB / "images/products/thumbs" / f"{thumb}.webp").exists(), thumb
-        tiles += (f'<li><a href="#goal-{k}"><img src="images/products/thumbs/{thumb}.webp" width="216" height="216" alt="" loading="lazy" />'
-                  f'<b>{n}</b><small>{", ".join(by[s]["name"] for s in sl)}</small></a></li>')
+        assert (PUB / "images/products" / f"tile-{k}-on.webp").exists(), k
+        tiles += (f'<li><a href="#goal-{k}" style="--c:{TILE_BG[k]}"><span><b>{n}</b><small>{", ".join(by[s]["name"] for s in sl)}</small></span>'
+                  f'<img src="images/products/tile-{k}-on.webp" width="600" height="800" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)
     know = "".join(f"<li>{x}</li>" for x in KNOW)
     return f"""<main class="cx">
@@ -186,7 +202,7 @@ def body():
     </section>
     <section class="cx-band cx-pick" id="crunch-programs"><div class="container">
       <h2>What are you here for</h2>
-      <ul style="--n:{len(gs)}">{tiles}</ul>
+      <ul>{tiles}</ul>
     </div></section>
     <section class="cx-band cx-progs on-cream"><div class="container">
       {progs}
