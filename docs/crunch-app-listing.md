@@ -8,7 +8,7 @@ Velacore Health: peptide, GLP-1 and hair programs, started online
 
 ## Text
 
-Start with a short online form. An independent licensed clinician decides whether a program is appropriate for you. Sermorelin $229, Tirzepatide $249, Glutathione $145, each every 4 weeks with no prepay. The 3-month plan is 12 weeks, paid up front: Sermorelin $537, Tirzepatide $717, Glutathione $387 up front. 12-week plans renew automatically unless you change or cancel before the renewal date. Same prices for everyone. Hair from $65 every 4 weeks. Sexual Health from $96 a pack, 21+. Cancel any time. Prescription required. 18+; GLP-1 programs 18 to 74 to start. Compounded medications are not FDA approved. Product images are illustrations. velacorehealth.com/crunch
+Start with a short online form. An independent licensed clinician decides whether a program is appropriate for you. Sermorelin $229, Tirzepatide $249, Glutathione $145, each every 4 weeks with no prepay. The 3-month plan is 12 weeks, paid up front: Sermorelin $537, Tirzepatide $717, Glutathione $387 up front. 12-week plans renew automatically unless you change or cancel at least 72 hours before the renewal date. Same prices for everyone. Hair from $65 every 4 weeks. Sexual Health from $96 a pack, 21+. Cancel any time. Prescription required. 18+; GLP-1 programs 18 to 74 to start. Compounded medications are not FDA approved. Product images are illustrations. velacorehealth.com/crunch
 
 ## Offer tag
 
@@ -24,7 +24,7 @@ Velacore Health: peptide and GLP-1 programs, started online
 
 ### Text
 
-Start with a short online form. An independent licensed clinician decides whether a program is appropriate for you. Prescription required. Compounded medications are not FDA approved. Month to month: Sermorelin $229, Tirzepatide $249, Glutathione $145, each every 4 weeks, no prepay, cancel any time. The 3-month plan is 12 weeks, charged up front. Sermorelin $179 per 4 weeks, $537 up front, saves $150 over 12 weeks compared with month to month. Tirzepatide $239 per 4 weeks, $717 up front, saves $30. Glutathione $129 per 4 weeks, $387 up front, saves $48. $150 is the largest saving. 3-month plans renew automatically unless you change or cancel before the renewal date. Prices are the same for everyone. 18+; GLP-1 programs 18 to 74 to start. Product images are illustrations. velacorehealth.com/crunch
+Start with a short online form. An independent licensed clinician decides whether a program is appropriate for you. Prescription required. Compounded medications are not FDA approved. Month to month: Sermorelin $229, Tirzepatide $249, Glutathione $145, each every 4 weeks, no prepay, cancel any time. The 3-month plan is 12 weeks, charged up front. Sermorelin $179 per 4 weeks, $537 up front, saves $150 over 12 weeks compared with month to month. Tirzepatide $239 per 4 weeks, $717 up front, saves $30. Glutathione $129 per 4 weeks, $387 up front, saves $48. $150 is the largest saving. 3-month plans renew automatically unless you change or cancel at least 72 hours before the renewal date. Prices are the same for everyone. 18+; GLP-1 programs 18 to 74 to start. Product images are illustrations. velacorehealth.com/crunch
 
 ### Offer tag
 

@@ -63,7 +63,7 @@ PROGRAMS = [
             ("How is the dose decided?", "Your clinician sets your starting level and reviews a short update from you each month before any increase. There are five levels. You never move up without a review."),
             ("What does the price include?", "The medication, injection supplies, clinician reviews, baseline labs at a national laboratory when your clinician orders them, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
     {
@@ -101,7 +101,7 @@ PROGRAMS = [
             ("How is the dose decided?", "Your clinician sets your starting level and reviews a short update from you each month before any increase. The injection has five levels and the oral form two daily doses. You never move up without a review."),
             ("What does the price include?", "The medication, any supplies your form needs, clinician reviews, baseline labs at a national laboratory when your clinician orders them, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
     {
@@ -135,7 +135,7 @@ PROGRAMS = [
             ("Which formulation will I get?", "Your clinician chooses from seven, based on your intake. Options include oral and injectable forms with NAD+, B12, L-carnitine, inositol, magnesium, L-theanine, methionine or choline."),
             ("What does the price include?", "The medication, supplies, unlimited clinician consults, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
     {
@@ -170,7 +170,7 @@ PROGRAMS = [
             ("Do I need labs?", "Not as a rule. Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, supplies, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
     {
@@ -202,7 +202,7 @@ PROGRAMS = [
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
     {
@@ -234,7 +234,7 @@ PROGRAMS = [
             ("Do I need labs?", "Not as a rule. Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, injection supplies, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
 ]
@@ -347,7 +347,7 @@ def save_line(p, basis=False, pl=None):
     return f"Save ${n} over 12 weeks compared with month to month." if basis else f"Save ${n} over 12 weeks."
 
 
-RENEWS = "Renews unless cancelled before the renewal date."  # vc-reviewer Dec 8 2026: the renewal sits in the plan's own note
+RENEWS = "Renews unless cancelled at least 72 hours before the renewal date."  # vc-reviewer Dec 8 2026: the renewal sits in the plan's own note
 
 
 def week12_note(pl):
@@ -1130,7 +1130,7 @@ START = {
     # accepted by vc-reviewer after it blocked a shorter line that could be read as the plan already being set.
     "handoff_pick": "The next page is our telehealth services partner's secure site, so you will see their name there instead of ours. Your choice on this page is not sent to them. You choose your plan again at the end of their intake, and the plan you choose there is the one you are charged for. You may also be asked again for other choices you made here.",
     # From the refund policy's Prepaid plans section, so the 12-week row carries its cancel term beside the saving.
-    "prepaid_cancel": "It renews at the end of its term unless you change or cancel it before the renewal date. If you cancel, shipments not yet sent are refunded.",
+    "prepaid_cancel": "It renews at the end of its term unless you change or cancel it at least 72 hours before the renewal date. If you cancel partway, the plan is not refunded and your program continues to the end of the term.",
     "plans_legend": "Choose your plan",
     "forms_legend": "Choose your form",
     "plans_ship": "Shipping included.",

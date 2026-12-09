@@ -213,7 +213,7 @@ ARTICLES = [
             ("Paying without insurance", [
                 "Programs are paid out of pocket and are not billed to insurance. The price you see is the whole program price. The one exception is an optional medication a clinician may prescribe for pickup at a local pharmacy, which you pay for there. There is no separate consultation or physician fee, and shipping is included.",
                 "Accepted payment methods are Visa, Mastercard, FSA and HSA cards, Apple Pay and Google Pay. American Express is not accepted.",
-                'You can cancel at any time for any reason. You can request a refund for any billing period whose medication has not yet shipped. The full terms are in the <a href="../refund-policy.html">refund policy</a>.',
+                'You can cancel at any time for any reason. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel. The full terms are in the <a href="../refund-policy.html">refund policy</a>.',
             ]),
             ("What telehealth cannot do", [
                 "- It cannot promise a prescription. Starting a visit is not a guarantee of treatment.\n"

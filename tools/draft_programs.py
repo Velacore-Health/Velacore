@@ -74,7 +74,7 @@ DRAFTS = [
             ("Who chooses the medication and dose?", "Your clinician decides the medication, the form and the dose from your intake."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
-            ("Can I cancel?", "Draft placeholder, to be confirmed in writing by OpenLoop: cancel any time for any reason by messaging patient support, and anything whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911.",
         "open_items": [
@@ -121,7 +121,7 @@ DRAFTS = [
             ("How am I billed?", "$79 per 4 weeks, charged as $237 every 12 weeks. Labs are not included."),
             ("Do I need labs?", "Your clinician orders labs when they are merited. Labs are not in the program price and are paid by the patient."),
             ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
-            ("Can I cancel?", "Draft placeholder, to be confirmed in writing by OpenLoop: cancel any time for any reason by messaging patient support, and anything whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911.",
         "open_items": [
@@ -181,7 +181,7 @@ NEW_DRAFTS = [
             ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
         "open_items": [
@@ -226,7 +226,7 @@ NEW_DRAFTS = [
             ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
         "open_items": [
@@ -284,7 +284,7 @@ NEW_DRAFTS = [
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
         "open_items": [
@@ -346,7 +346,7 @@ NEW_DRAFTS = [
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
             ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
-            ("Can I cancel?", "Yes. Cancel any time by messaging patient support. Any billing period whose medication has not shipped is refunded."),
+            ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
         "open_items": [

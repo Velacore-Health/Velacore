@@ -41,7 +41,7 @@ PAGES = [
                  "more": "Ongoing reviews and support"},
             ],
             "promise": {"title": "Not prescribed? Your program payment is refunded in full.",
-                        "line": "A prescription is not guaranteed. After you start, you can cancel at any time, and you can request a refund for any billing period whose medication has not yet shipped. Medications are non-returnable once dispensed."},
+                        "line": "A prescription is not guaranteed. After you start, you can cancel at any time. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed."},
             "scope": "What Velacore does and does not do",
         },
         "sections": [
@@ -79,7 +79,7 @@ PAGES = [
             ("If the clinician does not prescribe", [
                 "A prescription is not guaranteed. Prescriptions are issued only when the clinician decides one is clinically appropriate.",
                 "If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full to your original payment method.",
-                'After you start, you can cancel at any time for any reason. You can request a refund for any billing period whose medication has not yet shipped. Medications are non-returnable once dispensed, as required by federal and state pharmacy law. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
+                'After you start, you can cancel at any time for any reason. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed, as required by federal and state pharmacy law. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
             ]),
             ("What Velacore does and does not do", [
                 "Velacore Health is a telehealth coordination platform. Here is what that covers.",
@@ -217,8 +217,8 @@ PAGES = [
             ]),
             ("Refunds and cancellation", [
                 "If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
-                "You can cancel at any time, for any reason, by messaging patient support. Cancellation stops future charges. Medication that has already shipped is not refunded.",
-                "You can request a refund at any time for any reason. The refund covers every billing period whose medication has not yet shipped. On a 3-month plan, which is 12 weeks, the shipments not yet sent are refunded on the same basis. A 3-month plan renews at the end of its 12 weeks unless you change or cancel it before the renewal date.",
+                "You can cancel at any time, for any reason, by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Your program continues to the end of the period you paid for.",
+                "Other than a clinician's medical decision, payments are not refunded when you cancel. A 3-month plan, which is 12 weeks, is charged up front. If you cancel it partway it is not refunded, and your program continues to the end of the 12 weeks. A 3-month plan renews at the end of its 12 weeks unless you change or cancel it at least 72 hours before the renewal date.",
                 'Refunds go back to the original payment method. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
             ]),
         ],
@@ -226,7 +226,7 @@ PAGES = [
             ("Is there a consultation fee?", "No. There is no separate consultation fee and no separate physician fee. The clinician's review is part of the program price."),
             ("Can I pay with an FSA or HSA card?", "Yes. FSA and HSA cards are accepted, along with Visa, Mastercard, Apple Pay and Google Pay."),
             ("Can I bill a program to my insurance?", "No. Programs are paid out of pocket and are not billed to insurance."),
-            ("What happens to a 3-month plan if I cancel?", 'Cancellation stops future charges, and the shipments not yet sent are refunded. Medication that has already shipped is not refunded. The full terms are in the <a href="refund-policy.html">refund policy</a>.'),
+            ("What happens to a 3-month plan if I cancel?", 'Cancellation stops the renewal. The plan is not refunded, and your program continues to the end of the 12 weeks. The full terms are in the <a href="refund-policy.html">refund policy</a>.'),
             ("Whose name will be on my card statement?", "Our telehealth services partner's. It handles billing and issues refunds."),
         ],
     },

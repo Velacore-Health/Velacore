@@ -185,9 +185,9 @@ STEPS = [("Answer questions online", "Pick a program and complete a secure intak
 # The refund, cancel and renewal lines are the refund policy's and the Pricing page's own words; vc-reviewer Dec 1 and Dec 8 2026.
 KNOW = ["Prices are the same for everyone. Velacore Health is a Crunch Fitness Perks partner.",
         "Not prescribed? Your program payment is refunded in full.",
-        "You may cancel at any time, for any reason, by messaging patient support. Cancellation stops future charges. Medication that has already shipped is not refunded.",
+        "You may cancel at any time, for any reason, by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel.",
         "GLP-1 programs are for adults 18 to 74 to start. Each program page states who the program is for.",
-        "3-month plans are charged up front and renew automatically at the end of the 12 weeks unless you change or cancel before the renewal date.",
+        "3-month plans are charged up front and renew automatically at the end of the 12 weeks unless you change or cancel at least 72 hours before the renewal date.",
         "Most prices are every 4 weeks with no prepay. Sexual Health is priced per pack and Women's HRT is billed every 12 weeks. Each program page lists the full plan options.",
         'Questions about how the service works? <a href="how-it-works.html">How it works</a> and the <a href="faq.html">FAQ</a> answer most of them.']
 WHO = ("Velacore Health is a telehealth platform and a Crunch Fitness Perks partner. Crunch Fitness does not provide medical care or prescribe medication, "
@@ -320,7 +320,7 @@ def body():
     </div></section>
     <section class="cx-band cx-dark cx-savings"><div class="container">
       <h2>Save up to <em>{save}</em> on a 3&#8209;month plan</h2>
-      <p>The 3&#8209;month plan is 12 weeks. Pay for it up front and each 4 weeks costs less. The exact saving is shown beside the price. 3&#8209;month plans renew automatically unless you change or cancel before the renewal date.</p>
+      <p>The 3&#8209;month plan is 12 weeks. Pay for it up front and each 4 weeks costs less. The exact saving is shown beside the price. 3&#8209;month plans renew automatically unless you change or cancel at least 72 hours before the renewal date.</p>
       <a class="btn btn-primary" href="#crunch-programs">Pick your program</a>
     </div></section>
     <section class="cx-band cx-steps" id="crunch-how"><div class="container">

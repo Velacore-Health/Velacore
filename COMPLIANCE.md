@@ -115,7 +115,7 @@ name anywhere in this repository.** They belong only in a gated member area (see
 
 Everything from here to the "Still required before submission" heading describes the Asher
 model and is kept for history only. Asher is canceled. The live terms are OpenLoop's: no
-separate physician fee, cancel any time, refund any month not yet shipped, settled in writing Nov 24 2026, OpenLoop is merchant
+separate physician fee, cancel any time with 72 hours notice before the billing date, full refund if the clinician does not prescribe for a medical reason, otherwise no refund on cancellation, per OpenLoop's Subscription Services Cancellation and Refund Policy dated February 2026, named as the standard by Jordan Narlock in writing Dec 9 2026, replacing the Nov 24 2026 answers, OpenLoop is merchant
 of record, intake is hosted by OpenLoop, JotForm is retired. See `docs/openloop-proposal-notes.md`.
 Do not copy anything below onto the site.
 

@@ -186,3 +186,18 @@ Jordan answered the three follow-ups from the Nov 24 reply, by email at 1:03 PM.
 Shipping, checked Dec 1 2026 on Dourado's OK, in the Service Agreement draft and the Velacore redline v2 in Downloads: neither says shipping is included, and neither lists any shipping charge to the patient. Every mention of shipping is the four-week shipping rhythm. Schedule D lists "Pharmacy fulfillment and medication costs" among OpenLoop's responsibilities and says medication costs are paid by OpenLoop. That supports, but does not state, that the patient price includes shipping. The redline adds nothing on shipping. Until OpenLoop writes it, ads say "ships to your door", not "shipping included"; the site's existing "Shipping included" lines rest on this same inference.
 
 Also: OpenLoop's legal team could not open our redlined Word file and asked for it again. Vale checked it Nov 30: the file is complete and valid, every part reads; one cleanup made, comment numbers that shared numbers with the original bookmarks now each have their own. The cleaned copy is v2, kept only in the session scratch folder and with Dourado, never in the repo.
+
+## Dec 9 2026, refund policy settled, replaces the Nov 24 refund answers
+
+Jordan Narlock sent OpenLoop's Subscription Services Cancellation and Refund Policy, dated February 2026, and wrote on Dec 9 2026 that it is the official policy, the definitive guide and the standard. The Nov 24 answers on refunds, items 4 and the prepaid plan answer, no longer apply. The PDF is not kept in this repo.
+
+What the policy says, in our words:
+- Full refund if the medical provider disqualifies the patient for a medical reason.
+- If a provider ends a program already under way for a medical reason, the remaining charges after that decision are refunded.
+- Other than that, no refund on cancellation.
+- Cancel any time for any reason. The request must arrive at least 72 hours before the billing date, or the next charge runs and the cancellation takes effect on the billing date after.
+- After cancelling, the service continues to the end of the billing cycle.
+- An approved refund covers the most recent billing cycle only.
+- Damaged medication may be replaced by the pharmacy on evidence. Incorrect medication is replaced.
+
+Same email, other answers: hours are all days; no fee for a video visit on Semaglutide or Tirzepatide; 4, 12 and 24 week options for NAD+, Sermorelin and Glutathione; patient materials means the website and their team sweeps it; general liability amounts are open to our redline. The fee clause stays as written; Jordan wrote that any approved refund, chargeback or reversal is allocated between OpenLoop and Partner in proportion to what each received. Section 15.6 of the agreement says the signed agreement replaces earlier arrangements, so that email line may not bind.
