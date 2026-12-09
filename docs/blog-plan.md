@@ -30,6 +30,16 @@ Ordered by evidence. Impressions are from Search Console, last 3 months to Dec 7
 
 Never write about: city searches such as sermorelin corona, other companies' names, products Velacore does not list, FDA approved versions of compounded drugs, or anything that compares Velacore to a named competitor.
 
+## Search Console access
+
+Since Dec 9 2026, on Dourado's OK, the weekly run reads Search Console itself, read only, through Claude in Chrome in the business Google account firstventuregroupllc@gmail.com, account index 1, property velacorehealth.com. It checks the account button first, changes no setting and presses no button. It needs Chrome open with the Claude extension connected; if not, that week's run says so and goes on without it. No password, key or extra user was added.
+
+## Search Console log
+
+Newest first, one dated summary per weekly run.
+
+- Dec 9 2026, read by Vale from Dourado's screenshots: 3 months, 4 clicks, all brand, 1,430 impressions, average position 41.6, 29 pages indexed.
+
 ## Monthly AI search check
 
 On the first run in each month, the task also checks whether AI answers name Velacore. It asks the same five questions in Google search and in Perplexity's public site without signing in, through the built-in browser, and logs the result below. It never signs in anywhere and never uses Dourado's accounts.
