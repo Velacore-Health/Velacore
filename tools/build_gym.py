@@ -71,14 +71,14 @@ CRUNCH_STYLE = f"""  <style>
     .cx-hero h1 em{{display:block}}
     .cx-hero .lede{{color:#E6E6E6;font-size:1.12rem;line-height:1.55;max-width:34rem;margin:0}}
     .cx-save{{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;color:{O};margin:22px 0 0}}
-    .cx-save small{{display:block;font-family:inherit;font-weight:500;font-size:1rem;color:#E6E6E6;margin-top:6px;font-family:var(--body)}}
+    .cx-save small{{display:block;font-weight:500;font-size:1rem;line-height:1.45;color:#E6E6E6;margin-top:8px;font-family:var(--body)}}
     .cx-cta{{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}}
     .cx-hero figure{{margin:8px -24px 0}}
     .cx-hero figure img{{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%)}}
     .cx-facts{{border-top:1px solid #333;padding-top:22px;padding-bottom:28px}}
     .cx-facts ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}}
     .cx-facts li{{font-weight:600;font-size:1rem;line-height:1.3;color:#fff;padding-left:14px;border-left:3px solid {O}}}
-    .cx-pick ul{{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+    .cx-pick ul{{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
     .cx-pick li:first-child{{grid-column:1 / -1}}
     .cx-pick a{{display:flex;flex-direction:column;height:100%;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:var(--c);transition:transform .25s}}
     .cx-pick a:hover{{transform:translateY(-4px)}}
@@ -122,6 +122,10 @@ CRUNCH_STYLE = f"""  <style>
 .cx-row .go .more{{display:inline-flex;align-items:center;min-height:44px;flex:none;color:var(--ink);font-weight:600;font-size:.86rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}}
     .cx-progs .note{{color:var(--ink-soft);font-size:.92rem;margin:22px 0 0}}
     .cx-savings p{{color:#E6E6E6;font-size:1.1rem;line-height:1.6;max-width:44rem;margin:0 0 24px}}
+    .cx-pick .lead{{color:var(--ink-soft);font-size:1.08rem;margin:8px 0 0}}
+    .cx-pick .off{{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#fff;color:var(--c);font-style:normal;font-weight:700;font-size:.82rem;line-height:1.2;white-space:nowrap}}
+    @media (max-width:359px){{.cx-pick li:not(:first-child):not(.wide) span{{padding:16px 10px 0}}.cx-pick .off{{font-size:.74rem;padding:4px 8px}}}}
+    .cx-row .cx-off{{display:inline-block;margin:6px 0 2px;padding:5px 11px;border-radius:999px;background:{O};color:#111;font-weight:700;font-size:.86rem;line-height:1.2;white-space:nowrap}}
     .cx-steps ol{{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:26px;counter-reset:s}}
     .cx-steps li{{counter-increment:s;border-top:4px solid {O};padding-top:14px}}
     .cx-steps li::before{{content:counter(s);display:block;font-family:var(--display);font-weight:600;font-size:2.2rem;line-height:1;color:var(--ink)}}
@@ -213,14 +217,28 @@ def row(slug, allc):
     # vc-reviewer Dec 8 2026: free needs its condition beside the button. Labs for Women's HRT are paid by the patient.
     free = ('<small class="fine">No separate visit fee. The program price applies' + (", and labs are extra" if "hrt" in slug else "") + ". Refunded in full if not prescribed.</small>") if ">Start visit<" in btn.group(0) else ""
     assert (PUB / "images/products" / f"card-{pic}.webp").exists(), slug
+    # Dec 9 2026, Dourado: the saving has to show where the member is choosing, not in a band further down. The figure is
+    # read off the plan sentence, never typed, and moves out of the sentence into a badge under the price.
+    sv = re.search(r" Save \$(\d+) over 12 weeks\.", plan)
+    off = ""
+    if sv:
+        SAVES[slug] = int(sv.group(1))
+        plan = plan.replace(sv.group(0), "")
+        # vc-reviewer Dec 9 2026: the saving sentence was the only place the row said 12 weeks, and COMPLIANCE.md keeps
+        # the plan length in every plan row. It goes back in the way the Hair rows already say it.
+        assert plan.startswith("3-month plan " + chr(36)), slug
+        plan = plan.replace("3-month plan " + chr(36), "3-month plan, 12 weeks, " + chr(36), 1)
+        assert "12 weeks" in plan, slug
+        off = f'<span class="cx-off">3-month plan saves {chr(36)}{sv.group(1)}</span>'
     w, h = re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC).groups() if re.search(r'card-' + re.escape(pic) + r'\.webp" width="(\d+)" height="(\d+)"', PANEL_SRC) else ("160", "400")
     return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{pic}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
             f'<div><h3>{name}</h3><p class="mech">{mech}</p></div>'
-            f'<div><span class="tcard-price">{price}</span>' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
+            f'<div><span class="tcard-price">{price}</span>{off}' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
             f'<div class="go">{btn.group(0).replace(" btn-block", "").replace(">Start visit<", ">Start your free visit<")}{free}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
 
 
 PANEL_SRC = ""
+SAVES = {}  # slug -> dollars saved over 12 weeks on the 3-month plan, filled by row()
 TABS_JS = """<script>(function(){var w=document.querySelector('.cx-progs');if(!w)return;w.classList.add('js');var tabs=[].slice.call(w.querySelectorAll('[role=tab]')),panels=[].slice.call(w.querySelectorAll('.cx-panel'));var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;function show(k,go){tabs.forEach(function(t){var on=t.getAttribute('data-k')===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&t.scrollIntoView&&go)t.scrollIntoView({block:'nearest',inline:'center'})});panels.forEach(function(p){p.hidden=p.getAttribute('data-k')!==k});if(go)w.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('data-k'))})});[].slice.call(document.querySelectorAll('a[href^="#goal-"]')).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(6),true)})});var h=location.hash;if(h.indexOf('#goal-')===0)show(h.slice(6),true);else if(h.indexOf('#price-')===0){var el=document.getElementById(h.slice(1));show(el?el.parentNode.getAttribute('data-k'):tabs[0].getAttribute('data-k'))}else show(tabs[0].getAttribute('data-k'))})();</script>"""
 
 
@@ -254,7 +272,12 @@ def body():
     tabs = "".join(f'<button type="button" role="tab" data-k="{k}" style="--c:{TILE_BG[k]}" aria-controls="goal-{k}" aria-selected="false">{n}<small>{len(sl)} {"option" if k == "needle" else "program"}{"s" if len(sl) > 1 else ""}</small></button>' for k, n, sl in gs)
     progs = (f'<div class="tabs" role="tablist" aria-label="Program groups" style="--n:{len(gs)}">{tabs}</div>'
              + "".join(f'<div class="cx-panel" id="goal-{k}" data-k="{k}" role="tabpanel"><h3>{n}</h3>' + "".join(row(s, allc) for s in sl) + "</div>" for k, n, sl in gs))
-    save = chr(36) + str(max(int(x) for x in re.findall(r"Save \$(\d+) over 12 weeks", progs)))  # read off the cards, never typed
+    top = max(SAVES.values())
+    save = chr(36) + str(top)  # read off the cards, never typed
+    # Dec 9 2026, Dourado: say which programs earn the top figure right beside the claim. Forms of a program are skipped.
+    top_names = [by[sl]["name"] for _, _, sls in gs for sl in sls if sl in by and SAVES.get(sl) == top]
+    assert top_names, "no program earns the top saving"
+    save_who = f"{save} on " + (" and ".join(top_names) if len(top_names) < 3 else ", ".join(top_names[:-1]) + " and " + top_names[-1]) + ". Other savings are shown beside the price."
     # Dec 8 2026, Dourado: no label cut-outs, not cookie cutter. The whole product on its own colour, the words set on
     # the colour, the first group large. The colour is the picture's own background, so tile and picture are one piece.
     tiles = ""
@@ -264,8 +287,10 @@ def body():
         assert (PUB / src).exists(), src
         if k == "needle":
             src, w, h = "images/crunch-needlefree-group.webp", 1080, 800  # Dourado's Gemini group shot on the teal, Dec 8 2026
+        amts = [SAVES[x] for x in sl if x in SAVES]
+        chip = (f'<i class="off">Save {"up to " if len(set(amts)) > 1 or len(amts) < len(sl) else ""}{chr(36)}{max(amts)}</i>') if amts else ""
         small = "Oral and nasal forms" if k == "needle" else ", ".join(by[s]["name"] for s in sl).replace("L-C", "L&#8209;C")
-        tiles += (f'<li{" class=wide" if k == "needle" else ""}><a href="#goal-{k}" style="--c:{bg}"><span><b>{n.replace("Needle-free", "Needle&#8209;free") if k == "needle" else n}</b><small>{small}</small></span>'
+        tiles += (f'<li{" class=wide" if k == "needle" else ""}><a href="#goal-{k}" style="--c:{bg}"><span><b>{n.replace("Needle-free", "Needle&#8209;free") if k == "needle" else n}</b><small>{small}</small>{chip}</span>'
                   f'<img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" /></a></li>')
     steps = "".join(f"<li><b>{a}</b><p>{b}</p></li>" for a, b in STEPS)
     know = "".join(f"<li>{x}</li>" for x in KNOW)
@@ -274,7 +299,7 @@ def body():
       <div class="txt">{PAIR}
         <h1>Crunch members <em>meet Velacore Health</em></h1>
         <p class="lede">Pick a program, answer questions online, and an independent licensed clinician decides. Shipped to your door. Prescription required.</p>
-        <p class="cx-save">Save up to {save} on a 3&#8209;month plan</p>
+        <p class="cx-save">Save up to {save} on a 3&#8209;month plan<small>{save_who}</small></p>
         <div class="cx-cta"><a class="btn btn-primary" href="#crunch-programs">See programs and prices</a><a class="btn btn-line" href="#crunch-how">How it works</a></div>
       </div>
       <figure><img src="images/crunch-trio-hero.webp" width="1100" height="1072" alt="Illustration: three Velacore vials" fetchpriority="high" /></figure>
@@ -283,6 +308,7 @@ def body():
     </section>
     <section class="cx-band cx-pick" id="crunch-programs"><div class="container">
       <h2>What are you here for</h2>
+      <p class="lead">Savings shown are for the 3&#8209;month plan.</p>
       <ul>{tiles}</ul>
     </div></section>
     <section class="cx-band cx-progs on-cream" id="crunch-prices"><div class="container">
@@ -293,7 +319,7 @@ def body():
     </div></section>
     <section class="cx-band cx-dark cx-savings"><div class="container">
       <h2>Save up to <em>{save}</em> on a 3&#8209;month plan</h2>
-      <p>The 3&#8209;month plan is 12 weeks. Pay for it up front and each 4 weeks costs less. Every program card shows the exact amount. 3&#8209;month plans renew automatically unless you change or cancel before the renewal date.</p>
+      <p>The 3&#8209;month plan is 12 weeks. Pay for it up front and each 4 weeks costs less. The exact saving is shown beside the price. 3&#8209;month plans renew automatically unless you change or cancel before the renewal date.</p>
       <a class="btn btn-primary" href="#crunch-programs">Pick your program</a>
     </div></section>
     <section class="cx-band cx-steps" id="crunch-how"><div class="container">
