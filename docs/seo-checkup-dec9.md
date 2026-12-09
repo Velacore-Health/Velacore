@@ -35,6 +35,19 @@ Every page in public/ was read by a script, 46 pages in all. 29 are meant to be 
 
 No title, description or share tag on any page contains weight loss, checked by script, which keeps the Nov 18 ruling in docs/seo-titles-nov18.md. The Online Visit title pattern is also still in place.
 
+## What Search Console showed, Dec 9, from Dourado's screenshots
+
+Pages screen: 29 indexed, 39 not indexed. The 29 indexed match the 29 pages meant to be found. The 39 are 13 noindex on purpose, 3 redirects, 22 not found and 1 blocked by robots.txt.
+
+The 22 not found are old addresses Google remembers from earlier versions of the site, seen in the examples list. Today 16 of the 17 I tested on www still answer 404, and the 17th, /about, is a live page now. Groups:
+- Old Shopify store paths: /cart, /collections/all, /policies/privacy-policy, /policies/terms-of-service, /pages/telehealth-consent, /pages/data-sharing-opt-out, /products/tirzepatide-program, /products/semaglutide-program, /products/sermorelin, /products/nad-injection, /products/glutathione-injection.
+- Pages from the first version of the site: /wellness-education, /find-your-wellness-program, /medical-disclaimer, /refund-cancellation-policy, /home.
+- Junk paths a store platform makes: /b, /cdn, /wpm and a broken address with a code fragment in it.
+
+A 404 on a dead address costs nothing in ranking. The only thing worth doing is forwarding the ones that have a clear new home, so anyone with an old link or bookmark lands on the right page: the five product paths to their program pages, the policy and consent paths to the matching legal page, and /refund-cancellation-policy to /refund-policy. Leave the junk paths as 404. This is a netlify.toml change, needs your push OK, and is untested. The five program names are already public, so nothing new is named.
+
+Still open: the 1 page blocked by robots.txt. Our robots.txt allows everything, so I need to see which address it is.
+
 ## What to fix, in order
 
 ### 1. Two live copies of every page, a small leak. Fix first.
@@ -86,7 +99,7 @@ None of this is urgent before LegitScript. Thin pages hurt more than none, so I 
 
 ## Next step
 
-You have Search Console open. The one next step is a screenshot of the Pages screen for velacorehealth.com, the one that shows indexed against not indexed. Performance and Core Web Vitals come after, one at a time.
+You have Search Console open. The one next step is a screenshot of the Blocked by robots.txt row on the Pages screen, then Performance and Core Web Vitals, one at a time.
 
 ## What changed, what was verified
 
