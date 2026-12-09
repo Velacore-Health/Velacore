@@ -58,8 +58,68 @@
   to = "/crunch"
   status = 301
 
+# Dec 9 2026: /index.html answered 200 next to the home page because Netlify serves a real file before a plain rule.
+# force makes the forward win, so the home page has one address. The other .html twins are left to their canonical tags.
 [[redirects]]
   from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+# Dec 9 2026: old addresses from the first site and the closed Shopify store that Search Console still lists as not found.
+# Only the ones with a clear new home forward. Cart, medical disclaimer, data opt out and the platform's own paths stay 404.
+[[redirects]]
+  from = "/products/tirzepatide-program"
+  to = "/programs/tirzepatide"
+  status = 301
+
+[[redirects]]
+  from = "/products/semaglutide-program"
+  to = "/programs/semaglutide"
+  status = 301
+
+[[redirects]]
+  from = "/products/sermorelin"
+  to = "/programs/sermorelin"
+  status = 301
+
+[[redirects]]
+  from = "/products/nad-injection"
+  to = "/programs/nad"
+  status = 301
+
+[[redirects]]
+  from = "/products/glutathione-injection"
+  to = "/programs/glutathione"
+  status = 301
+
+[[redirects]]
+  from = "/policies/privacy-policy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/policies/terms-of-service"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/pages/telehealth-consent"
+  to = "/telehealth-consent"
+  status = 301
+
+[[redirects]]
+  from = "/refund-cancellation-policy"
+  to = "/refund-policy"
+  status = 301
+
+[[redirects]]
+  from = "/collections/all"
+  to = "/pricing"
+  status = 301
+
+[[redirects]]
+  from = "/home"
   to = "/"
   status = 301
 
