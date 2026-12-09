@@ -34,6 +34,8 @@ Never write about: city searches such as sermorelin corona, other companies' nam
 
 Since Dec 9 2026, on Dourado's OK, the weekly run reads Search Console itself, read only, through Claude in Chrome in the business Google account firstventuregroupllc@gmail.com, account index 1, property velacorehealth.com. It checks the account button first, changes no setting and presses no button. It needs Chrome open with the Claude extension connected; if not, that week's run says so and goes on without it. No password, key or extra user was added.
 
+Second route, set up Dec 9 2026: a read-only robot user, velacore-seo-reader@velacore-seo.iam.gserviceaccount.com, in the Google Cloud project velacore-seo. Its key file is `.secrets/gsc-key.json`, which git ignores; never open, copy, print or send it. `python tools/gsc_pull.py` pulls full tables into `_audit/gsc/`. The weekly run tries this first and uses Chrome only if it fails. As of Dec 9 Search Console answered "email not found" when Dourado added the robot, a known delay for new robot users; he retries the add as Restricted.
+
 ## Search Console log
 
 Newest first, one dated summary per weekly run.
