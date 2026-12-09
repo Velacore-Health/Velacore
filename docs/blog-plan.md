@@ -34,12 +34,13 @@ Never write about: city searches such as sermorelin corona, other companies' nam
 
 Since Dec 9 2026, on Dourado's OK, the weekly run reads Search Console itself, read only, through Claude in Chrome in the business Google account firstventuregroupllc@gmail.com, account index 1, property velacorehealth.com. It checks the account button first, changes no setting and presses no button. It needs Chrome open with the Claude extension connected; if not, that week's run says so and goes on without it. No password, key or extra user was added.
 
-Second route, set up Dec 9 2026: a read-only robot user, velacore-seo-reader@velacore-seo.iam.gserviceaccount.com, in the Google Cloud project velacore-seo. Its key file is `.secrets/gsc-key.json`, which git ignores; never open, copy, print or send it. `python tools/gsc_pull.py` pulls full tables into `_audit/gsc/`. The weekly run tries this first and uses Chrome only if it fails. As of Dec 9 Search Console answered "email not found" when Dourado added the robot, a known delay for new robot users; he retries the add as Restricted.
+Main route since Dec 9 2026: the Search Console API. `python tools/gsc_pull.py`, plain python, pulls full tables into `_audit/gsc/`, which git ignores. It signs in with Dourado's own read-only pass in `.secrets/gsc-token.json`, made once by `tools/gsc_auth.py` when he clicked Allow himself; the Google Cloud project is velacore-seo, app Velacore SEO, in production so the pass does not expire weekly. It can only view Search Console data. Never open, copy, print or send anything in `.secrets/`. Dourado can cancel the pass at myaccount.google.com under third-party access. A robot user was also made, velacore-seo-reader, but Search Console rejects new robot users with "email not found", a Google bug since about April 2026, so it is unused. Chrome stays the backup route.
 
 ## Search Console log
 
 Newest first, one dated summary per weekly run.
 
+- Dec 9 2026, first API pull, Sep 9 to Dec 7: 4 clicks, 1,433 impressions, average position 41.6, 269 searches, 34 pages. Positions 8 to 20: tirzepatide online 90 seen at 19.3, online tirzepatide 19 at 15.3, order tirzepatide online 10 at 16.4, what is a compounding pharmacy 8 at 9.6, why use a compounding pharmacy 3 at 9.7, sermorelin injections online 3 at 11.7.
 - Dec 9 2026, read by Vale from Dourado's screenshots: 3 months, 4 clicks, all brand, 1,430 impressions, average position 41.6, 29 pages indexed.
 
 ## Monthly AI search check

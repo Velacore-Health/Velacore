@@ -1,7 +1,7 @@
 """Read-only Search Console pull for velacorehealth.com.
 
-Uses the robot key in .secrets/gsc-key.json, which git ignores, with the
-read-only scope. It can never change anything in Search Console.
+Uses Dourado's read-only pass in .secrets/gsc-token.json if present, else
+the robot key in .secrets/gsc-key.json; git ignores both. Read-only scope. It can never change anything in Search Console.
 Run from the repo root WITHOUT -I, because google-auth lives in the user
 site-packages:  python tools/gsc_pull.py [days]
 Writes CSV files to _audit/gsc/, which git ignores, and prints a summary.
@@ -12,10 +12,12 @@ import os
 import sys
 
 from google.auth.transport.requests import AuthorizedSession
+from google.oauth2 import credentials as user_credentials
 from google.oauth2 import service_account
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, ".secrets", "gsc-key.json")
+TOKEN = os.path.join(ROOT, ".secrets", "gsc-token.json")
 OUT = os.path.join(ROOT, "_audit", "gsc")
 SITE = "sc-domain:velacorehealth.com"
 SCOPE = ["https://www.googleapis.com/auth/webmasters.readonly"]
@@ -23,7 +25,12 @@ API = "https://searchconsole.googleapis.com/webmasters/v3"
 
 
 def session():
-    creds = service_account.Credentials.from_service_account_file(KEY, scopes=SCOPE)
+    # Dourado's own read-only pass from tools/gsc_auth.py wins; the robot key
+    # is the fallback, blocked by Google's "email not found" bug since 2026.
+    if os.path.exists(TOKEN):
+        creds = user_credentials.Credentials.from_authorized_user_file(TOKEN, SCOPE)
+    else:
+        creds = service_account.Credentials.from_service_account_file(KEY, scopes=SCOPE)
     return AuthorizedSession(creds)
 
 
@@ -61,16 +68,16 @@ def save(name, dims, rows):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 90
     end = dt.date.today() - dt.timedelta(days=2)
     start = end - dt.timedelta(days=days - 1)
     s = session()
     owned = sites(s)
     if SITE not in owned:
-        print(f"The robot key works, but it has no access to {SITE} yet.")
+        print(f"Signed in to Google, but no access to {SITE} yet.")
         print("Sites it can see:", owned or "none")
-        print("Add velacore-seo-reader@velacore-seo.iam.gserviceaccount.com "
-              "in Search Console as Restricted, then run again.")
+        print("Run python tools/gsc_auth.py to sign in again, read only.")
         sys.exit(2)
     a, b = start.isoformat(), end.isoformat()
     sets = {
