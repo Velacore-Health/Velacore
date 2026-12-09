@@ -60,6 +60,7 @@ Project agents live in `.claude/agents/`. Call them through the Agent tool by na
 - `vc-ads` paid media for Meta and Google: campaign plans, ad copy, tracking, policy checks. Nothing runs on Meta or Google before LegitScript. Local gym screens at Crunch do not wait for LegitScript, Dourado's decision Nov 30 2026; they still run only once the intake links are live and vc-reviewer has passed the ad.
 - `vc-copy` site, legal page, email and ad copy in the Velacore voice.
 - `vc-reviewer` compliance and QA before anything ships. Read-only; returns PASS or BLOCKED.
+- `vc-seo` SEO manager, added Dec 9 2026 with Dourado's objective: make the site rank and be competitive everywhere, Google and AI answers. Research, topics, page improvements, drafts locally; never pushes. The scheduled task `vc-blog-drafts` runs it every Monday at 9 AM and drafts one Learn article every other week from `docs/blog-plan.md`. Each push still needs Dourado's word.
 
 Vale builds the site and coordinates. Hand copy to vc-copy, ads to vc-ads, and everything public through vc-reviewer before it goes to Dourado.
 
