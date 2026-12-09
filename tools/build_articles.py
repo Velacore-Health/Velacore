@@ -106,7 +106,7 @@ def page(a):
   <div class="topbar"><span>A telehealth platform. An independent licensed clinician reviews your health history. Prescription required.</span></div>
   <header class="site-header" id="top">
     <div class="container nav">
-      <a href="../index.html" class="brand" aria-label="Velacore Health home">
+      <a href="/" class="brand" aria-label="Velacore Health home">
         <img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
@@ -115,7 +115,7 @@ def page(a):
         <a href="../learn.html">Learn</a>
         <a href="../clinicians.html">Clinicians</a>
         <a href="../faq.html">FAQ</a>
-        <a href="../index.html#goals" class="btn btn-primary btn-sm" data-find>Find your program</a>
+        <a href="/#goals" class="btn btn-primary btn-sm" data-find>Find your program</a>
       </nav>
       {bp.MENU_BUTTON}
     </div>
@@ -125,7 +125,7 @@ def page(a):
   <main>
     <article class="section art">
       <div class="container art-wrap">
-        <p class="crumbs"><a href="../index.html">Home</a> / <a href="../learn.html">Learn</a> / {a["topic"]}</p>
+        <p class="crumbs"><a href="/">Home</a> / <a href="../learn.html">Learn</a> / {a["topic"]}</p>
         <h1>{a["h1"]}</h1>
         <p class="art-meta">Last updated {nice_date(a["reviewed"])}. Written by Velacore Health and not reviewed by a clinician. General education, not medical advice.</p>
         <p class="art-answer">{a["answer"]}</p>
@@ -141,7 +141,7 @@ def page(a):
         {f'<section class="art-sources"><h2>Sources</h2><ul>{sources}</ul></section>' if sources else ''}
         <p class="edu-note">This article is general education, not medical advice. Compounded medications are not FDA approved and are not reviewed by the FDA for safety or efficacy. Whether any treatment is appropriate for you is decided solely by a licensed clinician.</p>
         <div class="art-next">
-          <a href="../index.html#goals" class="btn btn-primary" data-find>Find your program</a>
+          <a href="/#goals" class="btn btn-primary" data-find>Find your program</a>
           <div class="art-more"><h2>Keep reading</h2><ul>{more}</ul></div>
         </div>
       </div>
@@ -152,7 +152,7 @@ def page(a):
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="../index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
+        <a href="/" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
         <p>A telehealth platform coordinating access to licensed clinicians and compounding pharmacies.</p>
       </div>
       <nav class="footer-col" aria-label="Programs"><h3>Programs</h3>

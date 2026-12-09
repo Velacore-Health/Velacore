@@ -115,7 +115,7 @@ def pages(data, bp):
     """tools/pages.py always holds the first wording. With the newer programs live, return a copy with the launch wording."""
     if not bp.LIVE_DRAFTS:
         return data
-    groups = [f'<a href="index.html#goals-{g}">{name}</a>' for g, name, _ in bp.GOALS]
+    groups = [f'<a href="/#goals-{g}">{name}</a>' for g, name, _ in bp.GOALS]
     about = f'Programs in these groups: {", ".join(groups[:-1])} and {groups[-1]}. Every program is prescription only. Prescription required.'
     seen = set()
 

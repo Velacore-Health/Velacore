@@ -530,9 +530,9 @@ def side_panel(prefix):
     return (f'<!-- panel:start -->\n  <div class="panel-overlay" id="panelOverlay" hidden></div>\n'
             f'  <aside class="panel" id="sidePanel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" hidden>\n'
             f'    <div class="panel-head"><span class="panel-title">Menu</span><button type="button" class="panel-close" id="panelClose" aria-label="Close menu">&#215;</button></div>\n'
-            f'    <a href="{prefix}index.html#goals" class="btn btn-primary btn-block panel-find" data-find>Find your program</a>\n'
+            f'    <a href="/#goals" class="btn btn-primary btn-block panel-find" data-find>Find your program</a>\n'
             f'    <p class="panel-kicker">Programs</p><div class="panel-cats">{"".join(cats)}'
-            f'<a class="panel-cat-link" href="{prefix}index.html#noneedle">{card_img("nad-nasal", prefix)}<span><b>Needle-free options</b><small>Oral and nasal forms</small></span></a></div>\n'
+            f'<a class="panel-cat-link" href="/#noneedle">{card_img("nad-nasal", prefix)}<span><b>Needle-free options</b><small>Oral and nasal forms</small></span></a></div>\n'
             f'    <p class="panel-kicker">More</p><nav class="panel-links" aria-label="Pages">{more}</nav>\n'
             f'    <div class="panel-foot">'
             f'<p>Prescription required. A licensed clinician reviews your intake and decides what is appropriate for you.</p>'
@@ -544,13 +544,13 @@ def goal_band(prefix):
     """The chooser's first question at the foot of a page, Nov 17 2026: three goal rows that open step 2 of the home
     chooser, and one button for the rest. Not on the home page, which has the chooser itself, and not on legal pages."""
     goals = "".join(
-        f'<li><a href="{prefix}index.html#goals-{g}" data-pick-goal="{g}"><img src="{prefix}images/products/thumbs/{GOAL_THUMB[g]}.webp" width="216" height="216" alt="" loading="lazy" />'
+        f'<li><a href="/#goals-{g}" data-pick-goal="{g}"><img src="{prefix}images/products/thumbs/{GOAL_THUMB[g]}.webp" width="216" height="216" alt="" loading="lazy" />'
         f'<span><b>{name}</b><small>{sub}</small></span><i aria-hidden="true"></i></a></li>' for g, name, sub in GOALS)
     return (f'<!-- goalband:start -->\n    <section class="section goal-band on-cream" aria-labelledby="goalBandTitle">\n      <div class="container">\n'
             f'        <h2 id="goalBandTitle">What are you here for?</h2>\n'
             f'        <p class="goal-band-sub">Pick a goal to see its programs and prices. A licensed clinician decides what is appropriate.</p>\n'
             f'        <ol class="hero-menu goal-band-menu" aria-label="Choose a goal">{goals}</ol>\n'
-            f'        <a href="{prefix}index.html#goals" class="btn btn-ghost" data-find>Not sure? Find your program</a>\n'
+            f'        <a href="/#goals" class="btn btn-ghost" data-find>Not sure? Find your program</a>\n'
             f'      </div>\n    </section>\n    <!-- goalband:end -->')
 
 
@@ -570,10 +570,10 @@ def mega_menu(prefix):
             groups.append(f'<h4>{cat}</h4>{"".join(rows)}')
         cols.append(f'<div class="mega-col">{"".join(groups)}</div>')
     # Nov 19 2026: a plain disclosure, not role="menu"; script.js keeps aria-expanded true to what is shown and closes it on Escape.
-    return (f'<div class="nav-item has-mega"><a href="{prefix}index.html#treatments" aria-expanded="false">Treatments</a>'
+    return (f'<div class="nav-item has-mega"><a href="/#treatments" aria-expanded="false">Treatments</a>'
             f'<div class="mega">{"".join(cols)}'
             f'<div class="mega-col mega-cta"><h4>Not sure?</h4><p>Pick a goal to see its programs and prices. A licensed clinician reviews your intake and decides what is appropriate.</p>'
-            f'<a class="btn btn-primary btn-sm" href="{prefix}index.html#goals">Find your program</a><p class="mega-note">{PRODUCT_NOTE}</p></div></div></div>')
+            f'<a class="btn btn-primary btn-sm" href="/#goals">Find your program</a><p class="mega-note">{PRODUCT_NOTE}</p></div></div></div>')
 
 
 GA = """  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2PQL4DLF8"></script>
@@ -960,7 +960,7 @@ def page(p):
   <div class="topbar"><span>A telehealth platform. An independent licensed clinician reviews your health history. Prescription required.</span></div>
   <header class="site-header" id="top">
     <div class="container nav">
-      <a href="../index.html" class="brand" aria-label="Velacore Health home">
+      <a href="/" class="brand" aria-label="Velacore Health home">
         <img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
@@ -980,7 +980,7 @@ def page(p):
     <section class="prog-hero{" has-stage" if stage else ""}">
       {stage}
       <div class="container">
-        <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#treatments">Treatments</a> / {p["name"]}</p>
+        <p class="crumbs"><a href="/">Home</a> / <a href="/#treatments">Treatments</a> / {p["name"]}</p>
         <div class="prog-grid">
           <div class="prog-copy">
             {"" if stage else "<h1>" + p["name"] + "</h1>"}
@@ -1071,7 +1071,7 @@ def page(p):
         </div>
         <div class="intake-card intake-list">
           {start_button(p, "btn btn-primary btn-block")}
-          <a class="btn btn-ghost btn-block" href="../index.html#treatments">See all programs</a>
+          <a class="btn btn-ghost btn-block" href="/#treatments">See all programs</a>
           <p class="intake-fine">{DISCLAIMER}</p>
         </div>
       </div>
@@ -1087,7 +1087,7 @@ def page(p):
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="../index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
+        <a href="/" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
         <p>A telehealth platform coordinating access to licensed clinicians and compounding pharmacies.</p>
       </div>
       <nav class="footer-col" aria-label="Programs"><h3>Programs</h3>
@@ -1213,7 +1213,7 @@ def start_page(p, choice=None):
 <body class="start-page prog-{p["slug"]}">
   <header class="site-header sp-header">
     <div class="container nav">
-      <a href="../index.html" class="brand" aria-label="Velacore Health home">
+      <a href="/" class="brand" aria-label="Velacore Health home">
         <img class="brand-mark" src="../logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
       </a>
       <a class="sp-back" href="../programs/{p["slug"]}.html{'#forms' if suffix else ''}">Back<span class="sp-back-name"> to {p["name"]}</span></a>

@@ -103,7 +103,7 @@ def flow_main(a, faq_html):
       <div class="container">
         <h1>{a["h1"]}</h1>
         <p class="hw-sub">{f["sub"]}</p>
-        <div class="hw-cta"><a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a> <a href="pricing.html" class="btn btn-ghost">See prices</a></div>
+        <div class="hw-cta"><a href="/#goals" class="btn btn-primary" data-find>Find your program</a> <a href="pricing.html" class="btn btn-ghost">See prices</a></div>
         <ol class="hw-glance" aria-label="The four steps">{glance}</ol>
       </div>
     </section>
@@ -129,7 +129,7 @@ def flow_main(a, faq_html):
         <div class="hw-faq">{faq_html}</div>
         <p class="edu-note">{NOTE}</p>
         <div class="art-next">
-          <a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a>
+          <a href="/#goals" class="btn btn-primary" data-find>Find your program</a>
         </div>
       </div>
     </section>
@@ -181,10 +181,10 @@ def clinicians_main(a, faq_html):
       <div class="container">
         <div class="cl-hero">
           <div>
-            <p class="crumbs"><a href="index.html">Home</a> / Clinicians</p>
+            <p class="crumbs"><a href="/">Home</a> / Clinicians</p>
             <h1>{a["h1"]}</h1>
             <p class="hw-sub">{a["lede"]}</p>
-            <div class="hw-cta"><a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a> <a href="how-it-works.html" class="btn btn-ghost">How it works</a></div>
+            <div class="hw-cta"><a href="/#goals" class="btn btn-primary" data-find>Find your program</a> <a href="how-it-works.html" class="btn btn-ghost">How it works</a></div>
           </div>
           {hero}
         </div>
@@ -207,7 +207,7 @@ def clinicians_main(a, faq_html):
         <div class="hw-faq">{faq_html}</div>
         <p class="edu-note">{NOTE}</p>
         <div class="art-next">
-          <a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a>
+          <a href="/#goals" class="btn btn-primary" data-find>Find your program</a>
         </div>
       </div>
     </section>
@@ -362,7 +362,7 @@ def pricing_main(a, faq_html):
       <div class="container">
         <h1>{a["h1"]}</h1>
         <p class="hw-sub">{ls.PRICING_SUB[1 if NEWER else 0]}</p>
-        <div class="hw-cta"><a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a> <a href="how-it-works.html" class="btn btn-ghost">How it works</a></div>
+        <div class="hw-cta"><a href="/#goals" class="btn btn-primary" data-find>Find your program</a> <a href="how-it-works.html" class="btn btn-ghost">How it works</a></div>
       </div>
     </section>
     <section class="section pr-cards">
@@ -406,7 +406,7 @@ def pricing_main(a, faq_html):
         <div class="hw-faq">{faq_html}</div>
         <p class="edu-note">{NOTE}</p>
         <div class="art-next">
-          <a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a>
+          <a href="/#goals" class="btn btn-primary" data-find>Find your program</a>
         </div>
       </div>
     </section>
@@ -435,7 +435,7 @@ def page(a):
     main_html = flow_main(a, faq_html) if a.get("flow") else pricing_main(a, faq_html) if a.get("pricing") else clinicians_main(a, faq_html) if a["slug"] == "clinicians" else f"""  <main>
     <article class="section art">
       <div class="container art-wrap">
-        <p class="crumbs"><a href="index.html">Home</a> / {a["h1"]}</p>
+        <p class="crumbs"><a href="/">Home</a> / {a["h1"]}</p>
         <h1>{a["h1"]}</h1>
         <p class="art-answer">{a["lede"]}</p>
         {hero}
@@ -445,7 +445,7 @@ def page(a):
         {faq_html}
         <p class="edu-note">{NOTE}</p>
         <div class="art-next">
-          <a href="index.html#goals" class="btn btn-primary" data-find>Find your program</a>
+          <a href="/#goals" class="btn btn-primary" data-find>Find your program</a>
         </div>
       </div>
     </article>
@@ -483,7 +483,7 @@ def page(a):
   <div class="topbar"><span>A telehealth platform. An independent licensed clinician reviews your health history. Prescription required.</span></div>
   <header class="site-header" id="top">
     <div class="container nav">
-      <a href="index.html" class="brand" aria-label="Velacore Health home">
+      <a href="/" class="brand" aria-label="Velacore Health home">
         <img class="brand-mark" src="logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
@@ -492,7 +492,7 @@ def page(a):
         <a href="learn.html">Learn</a>
         <a href="clinicians.html">Clinicians</a>
         <a href="faq.html">FAQ</a>
-        <a href="index.html#goals" class="btn btn-primary btn-sm" data-find>Find your program</a>
+        <a href="/#goals" class="btn btn-primary btn-sm" data-find>Find your program</a>
       </nav>
       {bp.MENU_BUTTON}
     </div>
@@ -506,7 +506,7 @@ def page(a):
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
+        <a href="/" class="brand" aria-label="Velacore Health home"><img class="brand-mark" src="logo-mark.svg" width="119" height="128" alt="Velacore Health" /><span class="brand-name">Velacore <span class="brand-accent">Health</span></span></a>
         <p>A telehealth platform coordinating access to licensed clinicians and compounding pharmacies.</p>
       </div>
       <nav class="footer-col" aria-label="Programs"><h3>Programs</h3>

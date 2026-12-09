@@ -21,7 +21,7 @@ PAGES = [
                 {"word": "Intake", "short": "Answer questions online", "title": "Answer a few questions online",
                  "img": "step-visit", "w": 1600, "h": 1194, "alt": "A woman typing on her laptop at her kitchen table",
                  "line": "Pick a program and complete a secure intake about your goals, health history and medications.",
-                 "facts": ['Not sure which program? <a href="index.html#goals" data-find>Find your program</a> sorts them by goal', "The intake runs on our telehealth services partner's secure pages"],
+                 "facts": ['Not sure which program? <a href="/#goals" data-find>Find your program</a> sorts them by goal', "The intake runs on our telehealth services partner's secure pages"],
                  "more": "Online intake"},
                 {"word": "Review", "short": "A clinician reviews it", "title": "A licensed clinician reviews it",
                  "img": "step-clinician", "w": 1600, "h": 1194, "alt": "Hands of a clinician in a white coat writing notes on a patient chart at a clinic desk",
@@ -53,7 +53,7 @@ PAGES = [
                 "Every program is prescription only. Starting a visit is not a guarantee of treatment.",
             ]),
             ("Online intake", [
-                'You start by choosing a program. If you are not sure which one, <a href="index.html#goals">Find your program</a> sorts the programs by goal, with prices. The clinician still makes the final decision on which program, if any, is appropriate.',
+                'You start by choosing a program. If you are not sure which one, <a href="/#goals">Find your program</a> sorts the programs by goal, with prices. The clinician still makes the final decision on which program, if any, is appropriate.',
                 "The intake is a set of questions about your goals, your health history and the medications you take. It runs on our telehealth services partner's secure pages, not on this website, so you will see their name there instead of ours.",
                 "The Semaglutide and Tirzepatide programs are for adults 18 to 74 with a body mass index of 27 or above, or 25 or above with a related health condition. The Microdosing GLP-1 program is for adults 18 to 74 with a body mass index over 20. Each program page states who the program is for.",
             ]),
