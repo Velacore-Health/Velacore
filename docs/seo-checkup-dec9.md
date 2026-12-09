@@ -46,7 +46,31 @@ The 22 not found are old addresses Google remembers from earlier versions of the
 
 A 404 on a dead address costs nothing in ranking. The only thing worth doing is forwarding the ones that have a clear new home, so anyone with an old link or bookmark lands on the right page: the five product paths to their program pages, the policy and consent paths to the matching legal page, and /refund-cancellation-policy to /refund-policy. Leave the junk paths as 404. This is a netlify.toml change, needs your push OK, and is untested. The five program names are already public, so nothing new is named.
 
-Still open: the 1 page blocked by robots.txt. Our robots.txt allows everything, so I need to see which address it is.
+The 1 page blocked by robots.txt is /sf_private_access_tokens, an internal path from the old Shopify store, first noticed Nov 13. Nothing to fix.
+
+Performance screen, last 3 months, Nov 11 to Dec 7: 4 clicks, 1,430 impressions, click rate 0.3 percent, average position 41.6, 269 different searches. Impressions grew from about 10 a day in mid November to about 120 a day on Dec 5. All 4 clicks, as far as the screens show, came from brand searches, mainly velacore, which sits at position 3.5. The Generative AI report shows 32 impressions and 1 click, led by the compounding pharmacy article with 13 and the home page with 10.
+
+Which pages Google shows, position is the average, lower is better:
+
+| Page | Impressions | Position | Clicks |
+|---|---|---|---|
+| Home | 74 | 7.9 | 4 |
+| Tirzepatide program | 381 | 30.9 | 0 |
+| Compounding pharmacy article | 332 | 39.5 | 0 |
+| Semaglutide program | 244 | 43.4 | 0 |
+| NAD+ program | 137 | 66.9 | 0 |
+| Learn hub | 85 | 74.4 | 0 |
+| Sermorelin program | 77 | 53.9 | 0 |
+| Microdosing, Women's HRT, GLP-1 how to article | 12 to 15 each | 59 to 61 | 0 |
+| FAQ, How it works, Clinicians | 5 to 11 each | 7 to 11 | 0 |
+| Glutathione program | 9 | 16.0 | 0 |
+
+What I read from it, as judgment and not measurement:
+- The site is about four weeks old to Google and is being tested on page 3 to 5 for treatment searches. Position 31 for tirzepatide and 43 for semaglutide is normal for a new site against large competitors. A title rewrite will not fix that and the striking distance method does not apply yet, since it targets positions 8 to 20. Do not change the program titles now. Look again in 4 to 6 weeks and log what moved.
+- Old Shopify addresses still show in search and now 404: /medical-disclaimer with 14 impressions, /cart with 3, /collections/all with 2, and /policies/privacy-policy with 1. That makes the forwards in the fix list below worth doing. /medical-disclaimer has no matching page now, so a forward there needs your call, since sending it to an unrelated page is treated by Google as a dead page anyway.
+- A gap with real evidence: about 20 spellings of is GLP-1 a peptide, for example glp 1 s peptide, are glp1s peptides, is glp-1 a peptide, add up to roughly 60 impressions, and the closest page is the Learn hub at position 74. One plain article answering that question is the best single piece of new content. It must stay mechanistic with no outcome claims and go through vc-copy and vc-reviewer.
+- The compounding pharmacy article is the page with the most search interest after the program pages and sits at position 39.5. It is education only and carries no 503A claim for Velacore. Improving it is the next best content job.
+- Do not chase city searches such as sermorelin corona, which are about 160 impressions across three spellings. Velacore is not local. Do not chase searches for other companies with names like ours, or for products Velacore does not list.
 
 ## What to fix, in order
 
@@ -90,8 +114,9 @@ None of this is urgent before LegitScript. Thin pages hurt more than none, so I 
 
 ## Not checked, and why
 
-- Google Search Console. This is the most useful missing piece: how many of the 29 pages Google has indexed, which searches show the site, clicks, and field speed data. It lives under the business Google account and I never sign in for you. If you open it, the three screens worth a screenshot are Pages, Performance and Core Web Vitals, and I can read them from the picture.
+- Google Search Console, Core Web Vitals screen, not yet seen. With this little traffic it will probably say not enough data. Pages and Performance were read from Dourado's screenshots on Dec 9.
 - Bing and other search engines, since nothing says the site was ever submitted there.
+- Search Console query positions per search, since only the page level position was captured.
 - Links from other sites. The marketing connector for that needs your sign in and is not connected.
 - A real phone. All rendering checks ran in a computer browser at 375 and 1280 width.
 - Google's own rich result and mobile friendly testers, which need a browser session I did not open.
@@ -99,7 +124,7 @@ None of this is urgent before LegitScript. Thin pages hurt more than none, so I 
 
 ## Next step
 
-You have Search Console open. The one next step is a screenshot of the Blocked by robots.txt row on the Pages screen, then Performance and Core Web Vitals, one at a time.
+Your word on preparing the small fixes locally: the /index.html forward, the old address forwards and the Refund Policy description. They go through vc-reviewer first and nothing is pushed without your OK.
 
 ## What changed, what was verified
 
