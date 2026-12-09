@@ -114,7 +114,7 @@ None of this is urgent before LegitScript. Thin pages hurt more than none, so I 
 
 ## Not checked, and why
 
-- Google Search Console, Core Web Vitals screen, not yet seen. With this little traffic it will probably say not enough data. Pages and Performance were read from Dourado's screenshots on Dec 9.
+- Real visitor speed data. The Core Web Vitals screen, updated Dec 7, says not enough usage data in the last 90 days for both mobile and desktop, so Google has no field numbers yet. Pages and Performance were read from Dourado's screenshots on Dec 9. A lab test with Google's PageSpeed Insights would fill the gap and was not run.
 - Bing and other search engines, since nothing says the site was ever submitted there.
 - Search Console query positions per search, since only the page level position was captured.
 - Links from other sites. The marketing connector for that needs your sign in and is not connected.
