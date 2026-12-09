@@ -21,3 +21,6 @@ assets-in/
 # Private working notes with vendor file names, never committed
 _private/
 _models/
+
+# Google API key for the Search Console reader, Dec 9 2026. Never committed.
+.secrets/
