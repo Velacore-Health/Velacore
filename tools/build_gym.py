@@ -184,7 +184,7 @@ STEPS = [("Answer questions online", "Pick a program and complete a secure intak
          ("A pharmacy prepares it", "If you are prescribed, a licensed compounding pharmacy prepares your medication and ships it to you.")]
 # The refund, cancel and renewal lines are the refund policy's and the Pricing page's own words; vc-reviewer Dec 1 and Dec 8 2026.
 KNOW = ["Prices are the same for everyone. Velacore Health is a Crunch Fitness Perks partner.",
-        "Declined for a medical reason? Your program payment is refunded in full.",
+        "If the clinician declines for a medical reason, your program payment is refunded in full.",
         "You may cancel at any time, for any reason, by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel.",
         "GLP-1 programs are for adults 18 to 74 to start. Each program page states who the program is for.",
         "3-month plans are charged up front and renew automatically at the end of the 12 weeks unless you change or cancel at least 72 hours before the renewal date.",
