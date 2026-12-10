@@ -8,6 +8,59 @@ The site is in good shape for search. The basics are all correct on every page t
 
 Numbers I could not get without your sign-in are listed at the bottom. Those are the ones that tell us whether Google has actually indexed the pages and who is clicking.
 
+## Update, Dec 9 evening: fixes are live, and the Search Console numbers are now exact
+
+This section is newer than everything below it. Where they differ, trust this one.
+
+### The fixes from the list below are live
+
+The batch went out on your word. I checked the live site again tonight from this computer:
+
+| Check | Result |
+|---|---|
+| / | 200, no forward |
+| /index.html | one permanent 301 to / |
+| /products/nad-injection | one 301 to /programs/nad |
+| /collections/all | one 301 to /pricing |
+| Made up address | true 404 |
+| robots.txt and sitemap | both 200, sitemap lists 29 pages |
+| Home page first byte | 0.26 seconds |
+
+So fix 1 is done for the home page. The other .html twins, for example /faq.html, still answer 200 beside the clean address. The canonical tags settle which copy Google keeps. Leave it. Fix 2, the Refund Policy description, is live. Fixes 3, 4 and 5 are not done and are low value. The 376 links to index.html now point at /, so the forward costs no extra hop.
+
+### Exact numbers, read through Google's API, Sep 9 to Dec 7
+
+This replaces the numbers read from screenshots. They agree. 4 clicks, 1,433 impressions, average position 41.6, 269 different searches, 34 pages. Phones show 251 impressions at position 24.1. Computers show 1,177 at position 45.2. Impressions climbed from about 10 a day in mid November to 104 and 114 on Dec 5 and 6. The last two days Google has finished are Dec 6 and Dec 7, so the newest data is always about two days old.
+
+Searches grouped by topic. Position is the average, weighted by impressions, lower is better:
+
+| Topic | Searches | Impressions | Position |
+|---|---|---|---|
+| Tirzepatide | 62 | 360 | 31.4 |
+| Compounding pharmacy | 78 | 323 | 42.4 |
+| Semaglutide | 26 | 229 | 43.6 |
+| Sermorelin and city searches | 12 | 185 | 72.8 |
+| NAD+ | 25 | 130 | 67.9 |
+| GLP-1 | 43 | 102 | 71.9 |
+| Peptide | 31 | 93 | 70.7 |
+| Brand, velacore | 2 | 34 | 3.4 |
+
+Three findings that were not visible from screenshots:
+
+1. The compounding pharmacy article is on page one for one search and gets no clicks. what is a pharmacy compounding lab shows 106 impressions at position 5.9, all on that article, 0 clicks. what is a compounding pharmacy sits at 9.6. A page one spot with no clicks usually means the title or the description does not match what the searcher typed. This is the best single fix on the site: read that article's title and description against the search words, and adjust them. It is education only, so it stays inside the rules. Draft first, vc-reviewer second, your push OK last.
+2. Tirzepatide online is in striking distance now. 90 impressions at position 19.3, with the nearby spellings online tirzepatide at 15.3, order tirzepatide online at 16.4 and tirzepatide prescription online at 22.5. My earlier note said the method did not apply yet. For this one search it does. Still, do not rewrite the program title. Recheck in 4 to 6 weeks, since the site is new and rankings are still settling. Title wording on a program page is compliance wording and goes through vc-reviewer.
+3. Mobile ranks better than computer, 24.1 against 45.2. Nothing to fix. Most of the ad plan is phone first anyway.
+
+Still true from the earlier read: the biggest gap is a plain article answering is GLP-1 a peptide, about 60 impressions across 20 spellings, nearest page the Learn hub at 74. The first Monday run of the SEO manager, Dec 14, picks that topic. The searches for Corona, 161 impressions across three programs, are not worth chasing. 503A searches show 85 impressions, and the site never claims 503A for Velacore, so the article stays education only.
+
+### What is still not measured
+
+- Real visitor speed. Core Web Vitals needs more traffic first.
+- Bing, since the site was never submitted there. That is the next step for you, one at a time: Bing Webmaster Tools with the sitemap.
+- Links from other sites and the AI answer check. The first run of the SEO manager does the AI check.
+- Whether Google accepted the new forwards. Look again in 4 to 6 weeks along with the program page positions.
+- A real phone.
+
 ## What I measured
 
 Every page in public/ was read by a script, 46 pages in all. 29 are meant to be found and 17 are hidden from search on purpose.
@@ -124,7 +177,7 @@ None of this is urgent before LegitScript. Thin pages hurt more than none, so I 
 
 ## Next step
 
-Your word on preparing the small fixes locally: the /index.html forward, the old address forwards and the Refund Policy description. They go through vc-reviewer first and nothing is pushed without your OK.
+Your word on one job: let the SEO manager look at the title and description of the compounding pharmacy article, the page that sits at position 5.9 with no clicks, and draft a better pair. It goes through vc-reviewer first and nothing is pushed without your OK. The earlier small fixes are already live.
 
 ## What changed, what was verified
 
