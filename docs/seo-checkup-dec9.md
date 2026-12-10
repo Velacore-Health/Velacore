@@ -47,7 +47,7 @@ Searches grouped by topic. Position is the average, weighted by impressions, low
 
 Three findings that were not visible from screenshots:
 
-1. The compounding pharmacy article is on page one for one search and gets no clicks. what is a pharmacy compounding lab shows 106 impressions at position 5.9, all on that article, 0 clicks. what is a compounding pharmacy sits at 9.6. A page one spot with no clicks usually means the title or the description does not match what the searcher typed. This is the best single fix on the site: read that article's title and description against the search words, and adjust them. It is education only, so it stays inside the rules. Draft first, vc-reviewer second, your push OK last.
+1. The compounding pharmacy article shows page one for one search and no clicks, but the tags are not the cause. what is a pharmacy compounding lab shows 106 impressions at position 5.9, 0 clicks. The vc-seo read, later the same evening, found only 5 days of data for it, Dec 2 to Dec 6, desktop and US only, then 0 on Dec 7. The same words without a question mark rank at 91.2 while the question mark spelling ranks at 9.6, so a title cannot be the cause. All seven question mark searches on the site rank between 7 and 17.5 with no clicks, which looks like a different results surface or an automated source. This is judgment, not proven. Decision: tags unchanged. Recheck around Jan 6 2027 with python tools/gsc_pull.py. The better work on this page is fuller education on 503A and 503B, about 85 impressions at positions 20 to 60, through vc-copy and vc-reviewer.
 2. Tirzepatide online is in striking distance now. 90 impressions at position 19.3, with the nearby spellings online tirzepatide at 15.3, order tirzepatide online at 16.4 and tirzepatide prescription online at 22.5. My earlier note said the method did not apply yet. For this one search it does. Still, do not rewrite the program title. Recheck in 4 to 6 weeks, since the site is new and rankings are still settling. Title wording on a program page is compliance wording and goes through vc-reviewer.
 3. Mobile ranks better than computer, 24.1 against 45.2. Nothing to fix. Most of the ad plan is phone first anyway.
 
@@ -177,7 +177,7 @@ None of this is urgent before LegitScript. Thin pages hurt more than none, so I 
 
 ## Next step
 
-Your word on one job: let the SEO manager look at the title and description of the compounding pharmacy article, the page that sits at position 5.9 with no clicks, and draft a better pair. It goes through vc-reviewer first and nothing is pushed without your OK. The earlier small fixes are already live.
+Your word on whether the SEO manager should draft fuller 503A and 503B education for the compounding pharmacy article, through vc-copy and vc-reviewer, nothing pushed without your OK. The tags stay as they are. The earlier small fixes are already live.
 
 ## What changed, what was verified
 
