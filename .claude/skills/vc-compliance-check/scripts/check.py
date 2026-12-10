@@ -19,7 +19,8 @@ ROOT = Path.cwd()
 TEXT_EXT = {".html", ".liquid", ".json", ".js", ".css", ".md", ".csv", ".txt", ".xml", ".yml", ".yaml"}
 # _audit added Dec 10 2026 on Dourado's OK: gitignored audit reports and Search Console exports, never published,
 # which quote what people type into Google, misspelled drug names included.
-SKIP_DIRS = {".git", "01-raw-clips", "02-selects", "03-edits", "04-scheduled", "node_modules", "_audit"}
+SKIP_DIRS = {".git", "01-raw-clips", "02-selects", "03-edits", "04-scheduled", "node_modules"}
+ROOT_SKIP = {"_audit"}  # only the top level folder; a public/_audit would still be scanned
 # Scanned for public-surface rules: claims, coaching, badge text.
 PUBLIC = ("public/", "velacore-preview.html")  # the Shopify theme and CSV were removed Nov 13 2026 when the store closed
 
@@ -75,7 +76,7 @@ def add(level, msg):
 def iter_texts():
     for p in sorted(ROOT.rglob("*")):
         rel = p.relative_to(ROOT).as_posix()
-        if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts) or not p.is_file():
+        if any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts) or p.relative_to(ROOT).parts[0] in ROOT_SKIP or not p.is_file():
             continue
         if rel.startswith(".claude/skills/vc-compliance-check/"):
             continue  # this skill's own pattern lists
@@ -154,7 +155,7 @@ def main():
     # 4. file names
     for p in ROOT.rglob("*"):
         parts = p.relative_to(ROOT).parts
-        if any(x in SKIP_DIRS for x in parts):
+        if any(x in SKIP_DIRS for x in parts) or parts[0] in ROOT_SKIP:
             continue
         # Same rule as the text scan: every part of a hyphenated name is judged, so label-tirzepatide
         # passes and a name that pairs an unapproved word with an approved one still fails.
