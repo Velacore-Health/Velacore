@@ -15,7 +15,7 @@ stated throughout ("Prescription required").
 
 Coaching / "wellness coaching" language has been removed entirely and the site leans fully into
 telehealth (online visit → independent physician review → licensed pharmacy fulfillment → refund if not
-prescribed).
+prescribed for a medical reason).
 
 ## Public treatments — the ONLY products named on the scannable site
 

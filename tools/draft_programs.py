@@ -25,12 +25,12 @@ SWAPS = [
     ("the licensed clinician decides; a licensed pharmacy fills.", "the licensed clinician decides; a licensed pharmacy fills."),
     ("<span>Licensed compounding pharmacies</span>", "<span>Licensed pharmacies</span>"),
     ("<span>Shipping included, no hidden fees</span>", "<span>Prescription only</span>"),
-    ("<li><span class=\"dot\"></span> Refunded in full if not prescribed</li>", "<li><span class=\"dot\"></span> Refund terms to be confirmed by OpenLoop</li>"),
+    ("<li><span class=\"dot\"></span> Refunded in full if not medically eligible</li>", "<li><span class=\"dot\"></span> Refund terms to be confirmed by OpenLoop</li>"),
     # Start page
-    ("Full refund if not prescribed. ", ""),
+    ("Full refund if not medically eligible. ", ""),
     (" Shipping included.</p>", "</p>"),
     ('<p class="sp-price">Shipping included.</p>', ""),   # Dec 1 2026, vc-reviewer: the plan picker's own shipping line
-    ("a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.", "a licensed pharmacy fills your order and ships it to you."),
+    ("a licensed pharmacy fills your order and ships it to you. If the clinician declines for a medical reason, your payment is refunded in full.", "a licensed pharmacy fills your order and ships it to you."),
 ]
 
 DRAFTS = [
@@ -73,7 +73,7 @@ DRAFTS = [
             ("Who is eligible?", "Adults 21 and over. Patients 75 and over are eligible only for single-ingredient medications, which on this page means tadalafil daily. The clinician makes the final decision on every intake."),
             ("Who chooses the medication and dose?", "Your clinician decides the medication, the form and the dose from your intake."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
-            ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
+            ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: if the clinician decides, for a medical reason, not to prescribe, nothing is ordered and the payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911.",
@@ -82,7 +82,7 @@ DRAFTS = [
             "The pharmacy that fills each item, its state licenses, and its LegitScript or NABP status.",
             "Important safety information for each medication, written or approved in writing by OpenLoop's clinical team.",
             "When the patient is charged, before or after clinician review.",
-            "Whether the cancel any time and refund if not prescribed terms apply to this category; the FAQ uses them.",
+            "Whether the cancel any time and refund if declined for a medical reason terms apply to this category; the FAQ uses them.",
             "How often each pack refills and ships.",
             "Whether a video visit on request costs anything.",
             "Whether to show the strength of each formulation; the notes file has them, the page leaves them off.",
@@ -120,7 +120,7 @@ DRAFTS = [
             ("Which medications are offered?", "Estradiol as a pill, patch or gel; estradiol vaginal cream, plus progesterone if needed; or a non-hormonal paroxetine pill or desvenlafaxine pill. Your clinician decides which, if any, is appropriate."),
             ("How am I billed?", "$79 per 4 weeks, charged as $237 every 12 weeks. Labs are not included."),
             ("Do I need labs?", "Your clinician orders labs when they are merited. Labs are not in the program price and are paid by the patient."),
-            ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: nothing is ordered and the payment is refunded in full."),
+            ("What if I am not prescribed?", "Draft placeholder, to be confirmed in writing by OpenLoop: if the clinician decides, for a medical reason, not to prescribe, nothing is ordered and the payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": "Prescription medications have risks and side effects, and they are not right for everyone. Before deciding whether to prescribe, the clinician reviews your health history and every medication and supplement you take, so list them all in your intake. Ask the clinician or the pharmacy about the risks and side effects of anything you are prescribed, and follow the directions you are given. If you think you are having a medical emergency, call 911.",
@@ -180,7 +180,7 @@ NEW_DRAFTS = [
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
@@ -225,7 +225,7 @@ NEW_DRAFTS = [
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, injection supplies and written instructions, clinician reviews, a video visit on request, and patient support 24 hours a day. There is no separate consultation or physician fee."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
@@ -283,7 +283,7 @@ NEW_DRAFTS = [
             ("Who chooses the option and strength?", "Your clinician decides the option, the form and the strength from your intake."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
@@ -345,7 +345,7 @@ NEW_DRAFTS = [
             ("Who chooses the option and strength?", "Your clinician decides the option, the form and the strength from your intake."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("When will a clinician review my intake?", "Clinicians work from 7am to 7pm Central Time, not on holidays. Patient support is available 24 hours a day."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
         "safety": NEW_SAFETY,
@@ -367,8 +367,8 @@ NEW_DRAFTS = [
 ]
 
 HAIR_SWAPS = [s for s in SWAPS if "efund" not in s[0]] + [
-    ("a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
-     "a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full."),
+    ("a licensed pharmacy fills your order and ships it to you. If the clinician declines for a medical reason, your payment is refunded in full.",
+     "a licensed pharmacy fills your order and ships it to you. If the clinician declines for a medical reason, your payment is refunded in full."),
 ]
 for _d in NEW_DRAFTS:
     _d["swaps"] = HAIR_SWAPS if _d["group"] == "Hair" else []

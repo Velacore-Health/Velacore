@@ -65,7 +65,7 @@ ARTICLES = [
             ]),
             ("Where the pharmacy fits at Velacore", [
                 "Velacore Health is a telehealth platform. Velacore coordinates access and education, the independent licensed clinician makes the prescribing decision, and a licensed compounding pharmacy fills the prescription.",
-                "Every program is prescription only. You complete an online intake, a clinician licensed in your state reviews it, and medication is prepared only if that clinician prescribes. If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
+                "Every program is prescription only. You complete an online intake, a clinician licensed in your state reviews it, and medication is prepared only if that clinician prescribes. If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full.",
                 'The steps are set out on the <a href="../how-it-works.html">how it works page</a>.',
             ]),
         ],
@@ -131,7 +131,7 @@ ARTICLES = [
                 "The licensed clinician makes the prescribing decision. You choose the program you want to start with and complete an online intake about your health, history and medications. A clinician licensed in your state reviews it and decides which program, if any, is appropriate.",
                 "Both programs are for adults 18 to 74 with a body mass index of 27 or above, or 25 or above with a related health condition. A video visit is available on request through patient support, and it is required for the first prescription in a few states.",
                 "For both programs, the clinician reviews your progress each month until your dose is steady, then quarterly. Refills ship every four weeks.",
-                "If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full. Velacore coordinates access and education. It does not prescribe.",
+                "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full. Velacore coordinates access and education. It does not prescribe.",
             ]),
         ],
         "faq": [
@@ -188,7 +188,7 @@ ARTICLES = [
             ]),
             ("What we do not say about microdosing", [
                 "You will find many claims online about what a low dose of a GLP-1 medication does. We do not make them. This article describes what the term means and what is in our program. It makes no statement about what the program does for any condition.",
-                "Whether a low dose, a standard dose or no GLP-1 medication at all is appropriate for you is a question for a licensed clinician. If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
+                "Whether a low dose, a standard dose or no GLP-1 medication at all is appropriate for you is a question for a licensed clinician. If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full.",
             ]),
         ],
         "faq": [
@@ -224,7 +224,7 @@ ARTICLES = [
             ("A licensed clinician reviews it and decides", [
                 "A physician or nurse practitioner licensed in your state reviews your intake. The licensed clinician makes the prescribing decision, based solely on clinical judgment. Velacore coordinates access and education and has no say in that decision.",
                 "The clinicians are independent providers, engaged through our telehealth services partner. They are credentialed, background checked and covered by malpractice insurance before they review intakes. Clinician hours are 7am to 7pm Central Time, Monday to Friday, not including holidays.",
-                "A prescription is not guaranteed. Prescriptions are issued only when clinically appropriate. If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
+                "A prescription is not guaranteed. Prescriptions are issued only when clinically appropriate. If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full.",
             ]),
             ("When a video visit is required", [
                 "People often search for a GLP-1 online with no video visit. At Velacore, that depends on the state you live in.",
@@ -254,7 +254,7 @@ ARTICLES = [
         "faq": [
             ("Can I get a GLP-1 prescription online without a video visit?", "In most states, yes. Most reviews happen without a live appointment. A video visit is required for the first prescription in Arkansas, the District of Columbia, Delaware, Kansas, Mississippi, New Mexico, Rhode Island and West Virginia."),
             ("Can I get a GLP-1 online without insurance?", "Insurance is not needed. Programs are paid out of pocket and are not billed to insurance."),
-            ("Will I definitely get a prescription?", "No. A prescription is not guaranteed. If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full."),
+            ("Will I definitely get a prescription?", "No. A prescription is not guaranteed. If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Which states are covered?", "All 50 US states and the District of Columbia. Every prescription requires review by a clinician licensed for your state."),
         ],
         "program": None,

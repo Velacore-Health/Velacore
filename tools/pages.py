@@ -40,7 +40,7 @@ PAGES = [
                  "facts": ["Nothing about your prescription changes without a clinician's review", "Message patient support, who bring in a clinician when needed"],
                  "more": "Ongoing reviews and support"},
             ],
-            "promise": {"title": "Not prescribed? Your program payment is refunded in full.",
+            "promise": {"title": "Not prescribed for a medical reason? Your program payment is refunded in full.",
                         "line": "A prescription is not guaranteed. After you start, you can cancel at any time. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed."},
             "scope": "What Velacore does and does not do",
         },
@@ -76,9 +76,9 @@ PAGES = [
                 "Nothing about your prescription changes without a clinician's review.",
                 "Patient support is available 24 hours a day, every day. You can message patient support or ask for a video visit through your patient portal. If you are experiencing a medical emergency, call 911 or go to the nearest emergency room.",
             ]),
-            ("If the clinician does not prescribe", [
+            ("If the clinician does not prescribe for a medical reason", [
                 "A prescription is not guaranteed. Prescriptions are issued only when the clinician decides one is clinically appropriate.",
-                "If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full to your original payment method.",
+                "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full to your original payment method.",
                 'After you start, you can cancel at any time for any reason. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed, as required by federal and state pharmacy law. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
             ]),
             ("What Velacore does and does not do", [
@@ -169,13 +169,13 @@ PAGES = [
                 "- Whether to hold or change a dose at each review.\n"
                 "- Whether you need labs, and when. For the Semaglutide and Tirzepatide programs, baseline labs the clinician orders are done at a national laboratory at no cost to you.\n"
                 "- For the Semaglutide and Tirzepatide programs, whether to prescribe an optional nausea medication that you pick up and pay for at a local pharmacy.",
-                'If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full. The order of events is set out on the <a href="how-it-works.html">how it works page</a>.',
+                'If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full. The order of events is set out on the <a href="how-it-works.html">how it works page</a>.',
             ]),
         ],
         "faq": [
             ("Are the clinicians employed by Velacore?", "No. They are independent providers engaged through our telehealth services partner. Velacore does not direct their decisions."),
             ("Can I ask for a video visit even if my state does not require one?", "Yes. You can ask patient support for a video visit at any time, at no extra cost."),
-            ("Can the clinician decide on a different program from the one I picked?", "Yes. You choose the program you want to start with, and the clinician decides which program, if any, is appropriate. If the clinician does not prescribe, your program payment is refunded in full."),
+            ("Can the clinician decide on a different program from the one I picked?", "Yes. You choose the program you want to start with, and the clinician decides which program, if any, is appropriate. If the clinician decides, for a medical reason, not to prescribe, your program payment is refunded in full."),
             ("When are clinicians available?", "Clinician hours are 7am to 7pm Central Time, Monday to Friday, not including holidays. Patient support is available 24 hours a day, every day."),
         ],
     },
@@ -216,7 +216,7 @@ PAGES = [
                 "Billing is handled by our telehealth services partner. Its name is the one you will see on your card statement. Velacore does not hold your card details.",
             ]),
             ("Refunds and cancellation", [
-                "If the clinician does not prescribe, nothing is ordered and your program payment is refunded in full.",
+                "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full.",
                 "You can cancel at any time, for any reason, by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Your program continues to the end of the period you paid for.",
                 "Other than a clinician's medical decision, payments are not refunded when you cancel. A 3-month plan, which is 12 weeks, is charged up front. If you cancel it partway it is not refunded, and your program continues to the end of the 12 weeks. A 3-month plan renews at the end of its 12 weeks unless you change or cancel it at least 72 hours before the renewal date.",
                 'Refunds go back to the original payment method. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
@@ -267,7 +267,7 @@ PAGES = [
                 "- Prices shown before you start.\n"
                 "- A plain explanation of each step.\n"
                 "- Cancel any time, for any reason.\n"
-                "- A full refund of your program payment if the clinician does not prescribe.\n"
+                "- A full refund of your program payment if the clinician declines for a medical reason.\n"
                 '- Straight answers by email at <a href="mailto:hello@velacorehealth.com">hello@velacorehealth.com</a>.',
             ]),
             ("Where we serve", [

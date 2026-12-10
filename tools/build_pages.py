@@ -394,7 +394,7 @@ def pricing_main(a, faq_html):
     <section class="section hw-body pr-body">
       <div class="container">
         <div class="hw-promise">
-          <h2>Not prescribed? Your program payment is refunded in full.</h2>
+          <h2>Not prescribed for a medical reason? Your program payment is refunded in full.</h2>
           <p>You can cancel at any time, for any reason. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed.</p>
           {fold("More about refunds and cancellation", "Refunds and cancellation")}
           <a href="refund-policy.html">Refund policy</a>

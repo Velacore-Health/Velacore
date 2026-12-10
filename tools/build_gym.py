@@ -184,7 +184,7 @@ STEPS = [("Answer questions online", "Pick a program and complete a secure intak
          ("A pharmacy prepares it", "If you are prescribed, a licensed compounding pharmacy prepares your medication and ships it to you.")]
 # The refund, cancel and renewal lines are the refund policy's and the Pricing page's own words; vc-reviewer Dec 1 and Dec 8 2026.
 KNOW = ["Prices are the same for everyone. Velacore Health is a Crunch Fitness Perks partner.",
-        "Not prescribed? Your program payment is refunded in full.",
+        "Not prescribed for a medical reason? Your program payment is refunded in full.",
         "You may cancel at any time, for any reason, by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel.",
         "GLP-1 programs are for adults 18 to 74 to start. Each program page states who the program is for.",
         "3-month plans are charged up front and renew automatically at the end of the 12 weeks unless you change or cancel at least 72 hours before the renewal date.",
@@ -211,12 +211,13 @@ def row(slug, allc):
     g = lambda pat: (re.search(pat, c, re.S) or [None, ""])[1]
     name, mech, price, plan = g(r"<h3>(.*?)</h3>"), g(r'<p class="tcard-mech">(.*?)</p>'), g(r'<span class="tcard-price">(.*?)</span><span class="tcard-rx">'), g(r'<p class="tcard-plan">(.*?)</p>')
     more = re.search(r'<a class="tcard-link" href="([^"]+)">(.*?)</a>', c)
-    # Dec 8 2026, Dourado: on this page the Start visit button reads Start your free visit. True as written: OpenLoop
-    # charges no separate physician fee of any kind, docs/openloop-proposal-notes.md line 18. The program price still applies.
+    # Dec 8 2026, Dourado chose Start your free visit here. Dec 10 2026: back to Start visit, per the Dec 8 vc-reviewer rule to pull it
+    # if the terms differ. OpenLoop's Feb 2026 policy refunds in full only for a medical reason, so free said more than the terms.
+    # Restore only if OpenLoop confirms in writing that every case where the clinician does not prescribe is refunded in full.
     btn = re.search(r'<a href="[^"]+" class="btn btn-primary btn-block btn-sm"[^>]*>.*?</a>', c)
     assert name and mech and price and more and btn, slug
     # vc-reviewer Dec 8 2026: free needs its condition beside the button. Labs for Women's HRT are paid by the patient.
-    free = ('<small class="fine">No separate visit fee. The program price applies' + (", and labs are extra" if "hrt" in slug else "") + ". Refunded in full if not prescribed.</small>") if ">Start visit<" in btn.group(0) else ""
+    free = ('<small class="fine">No separate visit fee. The program price applies' + (", and labs are extra" if "hrt" in slug else "") + ". Refunded in full if not medically eligible.</small>") if ">Start visit<" in btn.group(0) else ""
     assert (PUB / "images/products" / f"card-{pic}.webp").exists(), slug
     # Dec 9 2026, Dourado: the saving has to show where the member is choosing, not in a band further down. The figure is
     # read off the plan sentence, never typed, and moves out of the sentence into a badge under the price.
@@ -235,7 +236,7 @@ def row(slug, allc):
     return (f'<article class="cx-row" id="price-{slug}"><div class="pic"><img src="images/products/card-{pic}.webp" width="{w}" height="{h}" alt="" loading="lazy" /></div>'
             f'<div><h3>{name}</h3><p class="mech">{mech}</p></div>'
             f'<div><span class="tcard-price">{price}</span>{off}' + (f'<p class="plan">{plan}</p>' if plan else "") + "</div>"
-            f'<div class="go">{btn.group(0).replace(" btn-block", "").replace(">Start visit<", ">Start your free visit<")}{free}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
+            f'<div class="go">{btn.group(0).replace(" btn-block", "")}{free}<a class="more" href="{more.group(1)}">{more.group(2)}</a></div></article>')
 
 
 PANEL_SRC = ""
@@ -305,7 +306,7 @@ def body():
       </div>
       <figure><img src="images/crunch-trio-hero.webp" width="1100" height="1072" alt="Illustration: three Velacore vials" fetchpriority="high" /></figure>
     </div>
-    <div class="container cx-facts"><ul><li>Independent licensed clinicians</li><li>Shipped to your door</li><li>Cancel any time</li><li>Not prescribed? Refunded in full</li></ul></div>
+    <div class="container cx-facts"><ul><li>Independent licensed clinicians</li><li>Shipped to your door</li><li>Cancel any time</li><li>Refund if medically declined</li></ul></div>
     </section>
     <section class="cx-band cx-pick" id="crunch-programs"><div class="container">
       <h2>What are you here for</h2>

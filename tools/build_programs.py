@@ -62,7 +62,7 @@ PROGRAMS = [
             ("Is this the same as a brand-name medication?", "No. This is a compounded medication prepared by a licensed pharmacy to your clinician's prescription. Compounded medications are not FDA approved. Your clinician will discuss what that means for you."),
             ("How is the dose decided?", "Your clinician sets your starting level and reviews a short update from you each month before any increase. There are five levels. You never move up without a review."),
             ("What does the price include?", "The medication, injection supplies, clinician reviews, baseline labs at a national laboratory when your clinician orders them, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
@@ -100,7 +100,7 @@ PROGRAMS = [
             ("Is this the same as a brand-name medication?", "No. This is a compounded medication prepared by a licensed pharmacy to your clinician's prescription. Compounded medications are not FDA approved. Your clinician will discuss what that means for you."),
             ("How is the dose decided?", "Your clinician sets your starting level and reviews a short update from you each month before any increase. The injection has five levels and the oral form two daily doses. You never move up without a review."),
             ("What does the price include?", "The medication, any supplies your form needs, clinician reviews, baseline labs at a national laboratory when your clinician orders them, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
@@ -134,7 +134,7 @@ PROGRAMS = [
             ("How is this different from the standard semaglutide or tirzepatide programs?", "The GLP-1 dose is lower, it is combined with other ingredients in one preparation, there are oral options, and the clinician reviews on a 12-week cycle rather than monthly. The clinician decides which program fits your intake."),
             ("Which formulation will I get?", "Your clinician chooses from seven, based on your intake. Options include oral and injectable forms with NAD+, B12, L-carnitine, inositol, magnesium, L-theanine, methionine or choline."),
             ("What does the price include?", "The medication, supplies, unlimited clinician consults, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
@@ -169,7 +169,7 @@ PROGRAMS = [
             ("Which form should I choose?", "Your clinician decides the form and dose from your intake. The injection, nasal spray and oral dropper deliver different amounts per dose."),
             ("Do I need labs?", "Not as a rule. Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, supplies, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
@@ -201,7 +201,7 @@ PROGRAMS = [
             ("What form does it come in?", "An injection. Your clinician sets the dose from your intake, and the licensed pharmacy prepares it to that prescription. Your written instructions cover how to use it."),
             ("Do I need labs?", "Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
@@ -233,7 +233,7 @@ PROGRAMS = [
             ("Is sermorelin the same as growth hormone?", "No. Sermorelin is an analog of the releasing hormone, not growth hormone itself. Whether it is appropriate for you is the clinician's decision."),
             ("Do I need labs?", "Not as a rule. Your clinician will tell you if labs are recommended for you."),
             ("What does the price include?", "The medication, injection supplies, clinician reviews, shipping, and patient support around the clock. There is no separate consultation or physician fee."),
-            ("What if I am not prescribed?", "Nothing is ordered and your program payment is refunded in full."),
+            ("What if I am not prescribed?", "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full."),
             ("Can I cancel?", "Yes. Cancel any time for any reason by messaging patient support. Cancel at least 72 hours before your next billing date, or that charge still goes through. Payments already made are not refunded when you cancel, and your program continues to the end of the period you paid for."),
         ],
     },
@@ -743,7 +743,7 @@ def pb_points(p):
     copy already on the site. Draft programs keep only the clinician line until OpenLoop confirms refund and shipping."""
     pts = ["One price with shipping. No consultation fee.",
            "A licensed clinician decides what is appropriate.",
-           "Full refund if not prescribed."]
+           "Full refund if not medically eligible."]
     sw = p.get("swaps") or []
     # a line drops only when a swap actually removes that wording, vc-reviewer Nov 25 2026
     if any("hipping" in a and "hipping" not in b for a, b in sw):
@@ -1064,7 +1064,7 @@ def page(p):
           <p>You complete a secure intake on our telehealth services partner's pages, a licensed clinician reviews it, and if treatment is appropriate your medication ships to your door.</p>
           <ul class="cta-points">
             <li><span class="dot"></span> A licensed clinician makes the prescribing decision</li>
-            <li><span class="dot"></span> Refunded in full if not prescribed</li>
+            <li><span class="dot"></span> Refunded in full if not medically eligible</li>
             <li><span class="dot"></span> Filled by a licensed pharmacy, shipping included</li>
             <li><span class="dot"></span> Cancel any time through patient support</li>
           </ul>
@@ -1115,14 +1115,14 @@ def page(p):
 # Start page copy. Drafted by vc-copy in docs/funnel-copy.md; tokens are filled per program.
 START = {
     "title": "Start your {Program} visit",
-    "meta": "A short online intake on our partner's secure site, then a licensed clinician decides. Full refund if not prescribed. Prescription required.",
+    "meta": "A short online intake on our partner's secure site, then a licensed clinician decides. Full refund if not medically eligible. Prescription required.",
     "h1": "Before you start your {Program} visit",
     "price": "{note} Shipping included.",
     # The intake length is not confirmed by OpenLoop in writing, so this says "a few minutes".
     "steps": [
         "You fill in a secure online intake. It takes a few minutes.",
         "A licensed clinician in your state reviews it and decides whether {Program} is appropriate for you. In a few states the first review is a live video visit.",
-        "If you are prescribed, a licensed pharmacy fills your order and ships it to you. If not, your payment is refunded in full.",
+        "If you are prescribed, a licensed pharmacy fills your order and ships it to you. If the clinician declines for a medical reason, your payment is refunded in full.",
     ],
     "handoff": "The next page is our telehealth services partner's secure site, so you will see their name there instead of ours. You choose your plan there, and you may be asked again for other choices you made here.",
     # Nov 20 2026: on a Start page with a plan picker. The partner's intake link cannot carry a choice, so this says
