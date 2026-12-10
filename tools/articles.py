@@ -12,7 +12,7 @@ ARTICLES = [
         "h1": "What is a compounding pharmacy?",
         "topic": "Pharmacy",
         "published": "2026-11-13",
-        "reviewed": "2026-11-30",
+        "reviewed": "2026-12-09",
         "answer": "A compounding pharmacy prepares a medication by combining, mixing or altering ingredients to a prescription. Federal law sets out two categories. A 503A compounding pharmacy is a state-licensed pharmacy that prepares a medication for one named patient after it receives a valid prescription for that patient. A 503B outsourcing facility registers with the FDA and follows manufacturing rules. The two are named after sections 503A and 503B of the Federal Food, Drug, and Cosmetic Act.",
         "sections": [
             ("What 503A means", [
@@ -24,10 +24,32 @@ ARTICLES = [
                 "The central condition of 503A is the prescription. The FDA states that drugs under this section must be compounded based on the receipt of valid patient-specific prescriptions.",
                 "In plain terms, the pharmacy prepares the medication for one named person, after a licensed prescriber has written a prescription for that person. A 503A pharmacy does not make a batch for general sale and then look for buyers.",
                            ]),
+            ("Why a prescriber might choose a compounded medication", [
+                "The FDA says a drug may be compounded for a patient who cannot be treated with an FDA-approved medication. It gives two examples. One is a patient with a dye allergy. The other is a child or an elderly patient who cannot swallow a tablet or capsule.",
+                "That is the idea behind the FDA's description of compounding: a medication tailored to the needs of an individual patient.",
+                "Whether a compounded medication is appropriate is a clinical decision. The prescriber makes it for the individual patient. The pharmacy does not.",
+                "The FDA also says compounded drugs can serve an important medical need for certain patients, and that they may also pose risks. It adds that compounded drugs should only be used in patients whose medical needs cannot be met by an FDA-approved drug. Compounded medications are not FDA approved, which the FDA says means it does not review their safety, effectiveness or quality before they are marketed.",
+            ]),
+            ("What the FDA says about the ingredients a 503A pharmacy may use", [
+                "Section 503A sets conditions on the ingredients as well as on the prescription. A bulk drug substance is an active ingredient used in compounding. The FDA's page on bulk drug substances under section 503A says a state-licensed pharmacist or physician may only compound drug products using bulk drug substances that meet one of three conditions.",
+                "- If an applicable monograph exists in the United States Pharmacopeia or the National Formulary, it complies with the monograph and with the USP chapter on pharmacy compounding.\n"
+                "- It is a component of an FDA-approved drug product, if no applicable monograph exists.\n"
+                "- It appears on the FDA's list of bulk drug substances that can be used in compounding, if no monograph exists and the substance is not a component of an approved drug.",
+                "Each bulk drug substance must also have a valid certificate of analysis and be manufactured by an establishment registered with the FDA under section 510.",
+                "The FDA is still developing that list. It has asked for nominations, and it consults the Pharmacy Compounding Advisory Committee and the U.S. Pharmacopeia Convention as it evaluates them.",
+                "This article names no ingredient. The FDA's own page is the place to check the current rules and the list.",
+            ]),
             ("What a 503B outsourcing facility is", [
                 "Section 503B was added in 2013 by the Drug Quality and Security Act. It created a voluntary category of compounder called an outsourcing facility.",
                 "The law defines an outsourcing facility as a facility at one geographic location or address that is engaged in the compounding of sterile drugs and has chosen to register with the FDA.",
                 "An outsourcing facility may distribute compounded drugs under a patient-specific prescription. It may also fill an order from a health care provider, such as a hospital, that is not for an identified individual patient. That second route is often called office stock.",
+            ]),
+            ("What a 503B outsourcing facility must meet", [
+                "A compounder chooses to become an outsourcing facility. Once it registers with the FDA, it must comply with the requirements of section 503B.",
+                "Drugs made in an outsourcing facility must meet current good manufacturing practice requirements, often shortened to CGMP. The FDA describes outsourcing facilities as subject to increased quality standards, and it inspects them according to a risk-based schedule.",
+                "An outsourcing facility also reports adverse events to the FDA. It gives the FDA a list of the drugs it compounded during the previous six months, once when it first registers and again each June and December.",
+                "Its drugs can qualify for exemptions from FDA approval requirements and from the requirement to label products with adequate directions for use. They cannot be exempt from CGMP.",
+                "In every setting, other federal law still applies, including the rules about insanitary conditions.",
             ]),
             ("How 503A and 503B differ", [
                 "- <strong>Prescription.</strong> 503A requires a valid prescription for an individual patient. 503B can also supply health care providers without one.\n"
@@ -51,6 +73,10 @@ ARTICLES = [
             ("Is a 503A pharmacy regulated by the FDA?", "Mostly by its state. State boards of pharmacy have primary responsibility for day-to-day oversight, and the FDA carries out surveillance and for-cause inspections."),
             ("Does a 503A pharmacy need a prescription for each patient?", "Yes. Drugs under section 503A must be compounded based on a valid patient-specific prescription."),
             ("Are medications from a 503B facility FDA approved?", "No. The FDA states that compounded drugs are not FDA approved, and that covers both categories."),
+            ("Why would a prescriber choose a compounded medication?", "The FDA says a drug may be compounded for a patient who cannot be treated with an FDA-approved medication, for example a patient with a dye allergy. The FDA also says compounded drugs should only be used in patients whose medical needs cannot be met by an FDA-approved drug. The prescriber makes that clinical decision for the individual patient."),
+            ("What ingredients can a 503A pharmacy use?", "The FDA says a 503A pharmacy may only compound using bulk drug substances that meet one of three conditions. If an applicable monograph exists, the substance complies with it and with the USP chapter on pharmacy compounding. If no monograph exists, it is a component of an FDA-approved drug product. If no monograph exists and it is not a component of an approved drug, it appears on the FDA's list of bulk drug substances that can be used in compounding. Each substance also needs a valid certificate of analysis and must be made by an establishment registered with the FDA."),
+            ("Is a compounded drug the same as a generic drug?", "No. The FDA approves generic drugs, and compounded drugs are not FDA approved."),
+            ("How often does the FDA inspect a 503B outsourcing facility?", "The FDA inspects outsourcing facilities according to a risk-based schedule. It also says they are subject to increased quality standards."),
             ("Who fills Velacore prescriptions?", "Prescriptions written by the independent clinicians are filled by licensed compounding pharmacies. Every program is prescription only."),
         ],
         "program": None,
@@ -59,6 +85,7 @@ ARTICLES = [
             ("FDA, Human Drug Compounding Laws", "https://www.fda.gov/drugs/human-drug-compounding/human-drug-compounding-laws"),
             ("FDA, Compounding and the FDA: Questions and Answers", "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers"),
             ("FDA, Information for Outsourcing Facilities", "https://www.fda.gov/drugs/human-drug-compounding/information-outsourcing-facilities"),
+            ("FDA, Bulk Drug Substances Used in Compounding Under Section 503A", "https://www.fda.gov/drugs/human-drug-compounding/bulk-drug-substances-used-compounding-under-section-503a-fdc-act"),
         ],
     },
     {
