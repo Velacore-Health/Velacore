@@ -40,7 +40,7 @@ PAGES = [
                  "facts": ["Nothing about your prescription changes without a clinician's review", "Message patient support, who bring in a clinician when needed"],
                  "more": "Ongoing reviews and support"},
             ],
-            "promise": {"title": "Not prescribed for a medical reason? Your program payment is refunded in full.",
+            "promise": {"title": "Declined for a medical reason? Your program payment is refunded in full.",
                         "line": "A prescription is not guaranteed. After you start, you can cancel at any time. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed."},
             "scope": "What Velacore does and does not do",
         },
@@ -76,7 +76,7 @@ PAGES = [
                 "Nothing about your prescription changes without a clinician's review.",
                 "Patient support is available 24 hours a day, every day. You can message patient support or ask for a video visit through your patient portal. If you are experiencing a medical emergency, call 911 or go to the nearest emergency room.",
             ]),
-            ("If the clinician does not prescribe for a medical reason", [
+            ("If the clinician declines for a medical reason", [
                 "A prescription is not guaranteed. Prescriptions are issued only when the clinician decides one is clinically appropriate.",
                 "If the clinician decides, for a medical reason, not to prescribe, nothing is ordered and your program payment is refunded in full to your original payment method.",
                 'After you start, you can cancel at any time for any reason. Payments already made are not refunded when you cancel. Medications are non-returnable once dispensed, as required by federal and state pharmacy law. The full terms are in the <a href="refund-policy.html">refund policy</a>.',
