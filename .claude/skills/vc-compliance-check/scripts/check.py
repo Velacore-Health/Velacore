@@ -17,7 +17,9 @@ from pathlib import Path
 
 ROOT = Path.cwd()
 TEXT_EXT = {".html", ".liquid", ".json", ".js", ".css", ".md", ".csv", ".txt", ".xml", ".yml", ".yaml"}
-SKIP_DIRS = {".git", "01-raw-clips", "02-selects", "03-edits", "04-scheduled", "node_modules"}
+# _audit added Dec 10 2026 on Dourado's OK: gitignored audit reports and Search Console exports, never published,
+# which quote what people type into Google, misspelled drug names included.
+SKIP_DIRS = {".git", "01-raw-clips", "02-selects", "03-edits", "04-scheduled", "node_modules", "_audit"}
 # Scanned for public-surface rules: claims, coaching, badge text.
 PUBLIC = ("public/", "velacore-preview.html")  # the Shopify theme and CSV were removed Nov 13 2026 when the store closed
 
